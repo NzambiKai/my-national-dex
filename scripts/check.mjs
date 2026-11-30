@@ -32,7 +32,7 @@ import { shinySpriteRecord } from "../js/model/sprites.js";
 import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
 import { boxHeading, boxTitle, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
 import { scrubPreferences } from "../js/state/store.js";
-import { BOX_ICONS } from "../js/ui/box-menu.js";
+import { BOX_ICONS, nextGridPosition } from "../js/ui/box-menu.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -171,6 +171,10 @@ expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle
 expect(boxTitle(box1, "shiny") === "S 0001-0030", "shiny standard box title");
 expect(boxTitle(alt1) === "Alolan Forms" && boxTitle(alt1, "shiny") === "S Alolan Forms", "alt box title");
 expect(boxTitle(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box title");
+expect(nextGridPosition([30], { group: 0, offset: 5 }, "ArrowRight").offset === 6, "menu arrow moves to the next row");
+expect(nextGridPosition([30], { group: 0, offset: 0 }, "ArrowDown").offset === 6, "menu arrow moves down a column");
+expect(nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").group === 1 && nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").offset === 4, "menu arrow crosses into Alt Forms");
+expect(nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").group === 0 && nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").offset === 0, "menu arrow crosses back to Standard");
 const keptPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
 expect(keptPrefs.boxId === "standard-01" && keptPrefs.selectedId === "0001" && keptPrefs.mode === "shiny", "preference fields are kept");
 expect(keptPrefs.filter === undefined && keptPrefs.gameId === undefined && keptPrefs.boxView === undefined, "legacy preference keys are ignored");

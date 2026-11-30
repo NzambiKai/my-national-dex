@@ -3,6 +3,7 @@ import { normalizeMode, isShinyMode } from "./model/mode.js";
 import { searchEntries } from "./model/search.js";
 import { loadPreferences, savePreferences } from "./state/store.js";
 import { renderBox } from "./ui/box.js";
+import { menuItemForKey, showMenuSpace } from "./ui/box-menu.js";
 import { renderDetail } from "./ui/detail.js";
 import { renderProgress } from "./ui/progress.js";
 import { renderSearchResults } from "./ui/search.js";
@@ -189,6 +190,14 @@ function bind() {
       stepBox(1);
       return;
     }
+    const step = event.target.closest("[data-space-step]");
+    if (step) {
+      event.preventDefault();
+      event.stopPropagation();
+      const menu = step.closest(".box-menu-panel");
+      showMenuSpace(menu, Number(menu?.dataset.space || 1) + Number(step.dataset.spaceStep));
+      return;
+    }
     const picked = event.target.closest("[data-box-id]");
     if (picked) {
       goToBox(picked.dataset.boxId);
@@ -200,13 +209,54 @@ function bind() {
     if (entry) selectEntry(entry, { pulse: true });
   });
 
+  window.addEventListener("keydown", (event) => {
+    const menu = event.target.closest?.(".box-menu-panel");
+    if (!menu?.classList.contains("show")) return;
+    const key = event.key;
+    if (key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      const toggle = menu.parentElement?.querySelector("[data-bs-toggle='dropdown']");
+      window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+      toggle?.focus();
+      return;
+    }
+    if (key === "Enter") {
+      const current = event.target.closest(".box-menu-item");
+      if (!current) return;
+      event.preventDefault();
+      event.stopPropagation();
+      current.click();
+      return;
+    }
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) return;
+    const current = event.target.closest(".box-menu-item");
+    event.preventDefault();
+    event.stopPropagation();
+    if (!current) {
+      if (key !== "ArrowDown") return;
+      const page = menu.querySelector("[data-space-page]:not([hidden])");
+      (page?.querySelector("[aria-current='true']") || page?.querySelector(".box-menu-item"))?.focus();
+      return;
+    }
+    menuItemForKey(menu, current, key)?.focus();
+  }, true);
+
   document.addEventListener("shown.bs.dropdown", (event) => {
     const menu = event.target.closest(".box-menu")?.querySelector(".box-menu-panel");
-    const current = menu?.querySelector("[aria-current='true']");
-    if (!menu || !current) return;
-    const itemTop = current.getBoundingClientRect().top;
-    const menuTop = menu.getBoundingClientRect().top;
-    menu.scrollTop += itemTop - menuTop - 36;
+    if (!menu) return;
+    const margin = 10;
+    const rect = menu.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - margin) {
+      menu.style.maxHeight = `${Math.max(180, rect.height - (rect.bottom - (window.innerHeight - margin)))}px`;
+    }
+    const current = menu.querySelector("[data-space-page]:not([hidden]) [aria-current='true']");
+    current?.focus();
+  });
+
+  document.addEventListener("hidden.bs.dropdown", (event) => {
+    const menu = event.target.closest(".box-menu")?.querySelector(".box-menu-panel");
+    if (menu) menu.style.maxHeight = "";
   });
 
   for (const host of [$("#detail-desktop"), $("#detail-offcanvas")]) {

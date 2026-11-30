@@ -34,7 +34,7 @@ Search by name or Dex number, then press Enter. A Dex number returns every form 
 
 On a wide screen, search sits in the detail column, directly above the detail card. On a narrow screen it sits above the box. Uncaught slots use a darker desaturated sprite.
 
-The box header is the box title, with previous and next arrows on either side. A standard box is its National Dex range, such as `0001 - 0030`. An alt box is its box-order title, such as Alolan Forms. Shiny mode keeps the `S ` prefix. The title opens a menu of every box, grouped by Box Space, with Standard and Alt Forms headings. Each row shows that box's icon: an open lid when nothing in it is caught, a Poké Ball when some are caught, and a closed box when it is finished. The icon fills from the bottom with that box's completion. The caught count is the row's accessible name, not a number in the row. With the menu open, the up and down arrow keys move between boxes and Escape closes it.
+The box header is the box title, with previous and next arrows on either side. A standard box is its National Dex range, such as `0001 - 0030`. An alt box is its box-order title, such as Alolan Forms. Shiny mode keeps the `S ` prefix. The title opens one Box Space at a time: a 6-column grid of box icons, up to five rows, with the box title under each icon. Small arrows in the menu move between Box Spaces. Standard and Alt Forms are labelled inside the space. An icon is an open lid when nothing in that box is caught, a Poké Ball when some are caught, and a closed box when it is finished. The icon fills from the bottom with that box's completion. The caught count is the icon's accessible name, not a number on the icon. Arrow keys move through the grid, Enter opens the focused box, and Escape closes the menu.
 
 ## Layout
 
@@ -45,7 +45,7 @@ The box header is the box title, with previous and next arrows on either side. A
 - `js/model/` loads that data and owns slot math, Box Spaces, search, Living Dex mode, and sprite paths. Search text is indexed once when the catalog loads.
 - `js/state/store.js` persists the box, the selected Pokémon, and the Normal / Shiny mode. It ignores leftover `filter`, `gameId`, and `boxView` keys from older saves.
 - `js/ui/box.js` is the box header and the 6×5 grid. Slot images use `loading="lazy"`.
-- `js/ui/box-menu.js` is the box menu. Each row uses the box icon meter. `boxMeter` in `js/model/catalog.js` is the caught count for one box in the current mode.
+- `js/ui/box-menu.js` is the box menu. Each Box Space is a 6-column grid of box icons. `boxMeter` in `js/model/catalog.js` is the caught count for one box in the current mode.
 - `assets/icons/boxes/` holds the open, in-progress, and closed box icons.
 - `assets/sprites/` holds the Pokémon HOME PNGs. A sprite id is the file stem: a Pokémon id such as `201`, a female difference `<id>-f` such as `25-f`, or a form-named file such as `201-b` when that form has no Pokémon id of its own. `assets/sprites/shiny/` holds the shiny HOME PNGs under the same stems.
 
