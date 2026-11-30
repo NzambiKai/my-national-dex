@@ -2,7 +2,7 @@
 
 A static, Pokémon HOME–inspired tracker for the full National Living Dex. It is a plain site for GitHub Pages: Bootstrap 5.3.9 and Nunito come from a CDN, and every sprite and Pokédex record is stored in this repository. Nothing calls PokéAPI, or any other sprite host, while you browse.
 
-The address bar stays on the site URL. The last box, the selected Pokémon, and the Normal / Shiny mode are saved in `localStorage`. Older saves may still contain a status filter or a Switch game filter; those keys are ignored.
+The address bar stays on the site URL. The last box, the selected Pokémon, the Normal / Shiny mode, and the Box / Box List view are saved in `localStorage`. Older saves may still contain a status filter or a Switch game filter; those keys are ignored.
 
 ## What is in the dex
 
@@ -34,6 +34,8 @@ Search by name or Dex number, then press Enter. A Dex number returns every form 
 
 The Box Space control and the search field share one row. From the `xl` breakpoint up, that row uses the same columns as the box and the detail card: Box Space over the box, search over the detail. Below that they stack, Box Space first. Uncaught slots use a darker desaturated sprite.
 
+A Box / Box List switch sits at the top of the box card. Box List replaces the 6×5 grid with every box in the current Box Space, in the same order as the Box Space picker. The Box Space arrows page that grid. Each box is an icon with its name underneath: alt boxes use the box-order title, such as Alolan Forms, and standard boxes use the National Dex range. Shiny mode keeps the `S ` prefix. An empty box shows the open lid, a box with some of its Pokémon caught shows the Poké Ball on the lid, and a finished box is closed. The icon itself fills from the bottom with that completion. The caught count is the button's accessible name, not a number on the icon. Choosing an icon, a Box Space tile, or a search result opens that box. Search, the detail panel, and the Box Space picker stay available in both views.
+
 ## Layout
 
 - `data/dex.json` is every card. `data/boxes.json` is the box map. `data/games.json` is the ten Switch games. `data/collection.json` is the Normal and Shiny caught lists.
@@ -41,8 +43,10 @@ The Box Space control and the search field share one row. From the `xl` breakpoi
 - `data/sprite-fallbacks.json` lists forms that have no dedicated HOME file in PokeAPI/sprites and which local sprite is used instead.
 - `data/shiny-sprites.json` maps each sprite id to a local shiny HOME file, or to a recorded fallback.
 - `js/model/` loads that data and owns slot math, Box Spaces, search, Living Dex mode, and sprite paths. Search text is indexed once when the catalog loads.
-- `js/state/store.js` persists the box, the selected Pokémon, and the Normal / Shiny mode. It ignores leftover `filter` and `gameId` keys from older saves.
+- `js/state/store.js` persists the box, the selected Pokémon, the Normal / Shiny mode, and the Box / Box List view. It ignores leftover `filter` and `gameId` keys from older saves.
 - `js/ui/box.js` is the Box Space bar, the box picker, and the 6×5 grid. Slot images use `loading="lazy"`.
+- `js/ui/box-list.js` is the Box / Box List switch and the icon grid. `boxMeter` in `js/model/catalog.js` is the caught count for one box in the current mode.
+- `assets/icons/boxes/` holds the open, in-progress, and closed box icons.
 - `assets/sprites/` holds the Pokémon HOME PNGs. A sprite id is the file stem: a Pokémon id such as `201`, a female difference `<id>-f` such as `25-f`, or a form-named file such as `201-b` when that form has no Pokémon id of its own. `assets/sprites/shiny/` holds the shiny HOME PNGs under the same stems.
 
 ## Sprites and data

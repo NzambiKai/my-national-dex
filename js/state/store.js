@@ -1,8 +1,12 @@
 const STORAGE_KEY = "nld.preferences";
 
 // UI state stays in localStorage so the address bar can stay on the site URL.
-// Fields: boxId, selectedId, mode ("normal" | "shiny").
+// Fields: boxId, selectedId, mode ("normal" | "shiny"), boxView ("box" | "list").
 // Older saves may still contain filter and gameId. Those keys are ignored.
+
+export function normalizeBoxView(value) {
+  return value === "list" ? "list" : "box";
+}
 const IGNORED_KEYS = ["filter", "gameId"];
 
 export function loadPreferences() {

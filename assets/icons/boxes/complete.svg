@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">
+  <polygon points="34.8942144 69.4456591 6.8942708 53.2103977 6.8942708 20.7398749 34.8942144 36.9751363 34.8942144 69.4456591" fill="#b4ea34"/>
+  <polygon points="34.7765675 69.4456591 62.7765111 53.2103977 62.7765111 20.7398749 34.7765675 36.9751363 34.7765675 69.4456591" fill="#b4ea34"/>
+  <g>
+    <ellipse cx="20.8942426" cy="45.092767" rx="8.1037389" ry="12.3626638" transform="translate(-16.1186557 11.9269356) rotate(-23.2765268)" fill="none" stroke="#fff" stroke-miterlimit="10"/>
+    <ellipse cx="20.7755872" cy="44.7210155" rx="3.1490098" ry="4.9721872" transform="translate(-15.9814085 11.8497892) rotate(-23.2765268)" fill="none" stroke="#fff" stroke-miterlimit="10"/>
+    <line x1="12.3942597" y1="45.092767" x2="17.2783291" y2="45.092767" fill="none" stroke="#fff" stroke-miterlimit="10"/>
+    <line x1="24.2728452" y1="44.7210155" x2="29.1569146" y2="44.7210155" fill="none" stroke="#fff" stroke-miterlimit="10"/>
+  </g>
+  <polygon points="34.7765675 36.9751363 6.8942708 20.7398749 34.7765675 4.5436141 62.7765111 20.7398749 34.7765675 36.9751363" fill="#80b100"/>
+</svg>

@@ -37,6 +37,15 @@ export function spaceTileName(box, mode = "normal") {
   return String(box.number);
 }
 
+// Name under a Box List icon. Alt boxes use the box-order title. Standard
+// boxes use the National Dex range, which is the name that distinguishes them.
+export function boxListName(box, mode = "normal") {
+  if (!box) return "";
+  if (isShinyMode(mode)) return shinyBoxName(box);
+  if (box.group === "alt") return altBoxName(box);
+  return homeRange(box);
+}
+
 function altSpanLabel(alt, shiny) {
   const name = (box) => (shiny ? `S ${altBoxName(box)}` : altBoxName(box));
   if (alt.length === 1) return name(alt[0]);

@@ -107,7 +107,7 @@ function slotButton(entry, { selected, highlighted, mode }) {
   `;
 }
 
-export function renderBox(root, { box, entries, selectedId, highlightId, mode = "normal" }) {
+export function renderBox(root, { box, entries, selectedId, highlightId, mode = "normal", viewSwitch = "" }) {
   const caughtCount = entries.filter((entry) => caughtIn(entry, mode)).length;
   const progress = entries.length ? `${caughtCount}/${entries.length}` : "—";
   const heading = boxHeading(box, mode);
@@ -132,6 +132,7 @@ export function renderBox(root, { box, entries, selectedId, highlightId, mode = 
     root.innerHTML = `
       <section class="card box-card">
         <div class="card-body">
+          ${viewSwitch}
           ${header}
           <div class="pending">
             <p class="eyebrow">Catalog pending</p>
@@ -155,6 +156,7 @@ export function renderBox(root, { box, entries, selectedId, highlightId, mode = 
   root.innerHTML = `
     <section class="card box-card">
       <div class="card-body">
+        ${viewSwitch}
         ${header}
         <div class="box-tray">
           <div class="box-grid">${cells}</div>

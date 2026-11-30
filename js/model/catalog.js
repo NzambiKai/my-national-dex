@@ -94,3 +94,21 @@ export function boxProgress(entries, boxId, mode = "normal") {
   const caught = list.filter((entry) => caughtIn(entry, mode)).length;
   return { caught, total: list.length };
 }
+
+// Icon shown on the Box List. Caught counts follow the active mode.
+export const BOX_METER_STATE = {
+  notStarted: "not-started",
+  inProgress: "in-progress",
+  complete: "complete",
+};
+
+export function boxMeter(entries, boxId, mode = "normal") {
+  const progress = boxProgress(entries, boxId, mode);
+  const caught = progress?.caught ?? 0;
+  const total = progress?.total ?? 0;
+  const ratio = total === 0 ? 0 : caught / total;
+  let state = BOX_METER_STATE.inProgress;
+  if (caught <= 0 || total === 0) state = BOX_METER_STATE.notStarted;
+  else if (caught >= total) state = BOX_METER_STATE.complete;
+  return { caught, total, ratio, state };
+}
