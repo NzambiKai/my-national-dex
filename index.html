@@ -30,27 +30,24 @@
 
     <main class="container-xxl app-shell">
       <div id="app-error" class="alert alert-danger" role="alert" hidden></div>
-      <div id="progress-root" aria-live="polite"></div>
-      <div class="row g-4 align-items-center toolbar">
-        <div class="col-xl-8" id="strip-root"></div>
-        <div class="col-xl-4 search-wrap" id="search-wrap">
-          <label class="visually-hidden" for="search-input">Search by Pokémon name or Dex number</label>
-          <div class="search-field">
-            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
-              <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
-            </svg>
-            <input id="search-input" class="form-control" type="search" placeholder="Search name or Dex number" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
-          </div>
-          <div id="search-results" class="search-results" hidden></div>
-        </div>
-      </div>
       <div class="row g-4 align-items-start">
-        <div class="col-xl-8" id="box-root">
+        <div class="col-12" id="progress-root" aria-live="polite"></div>
+        <div class="col-xl-8 order-2 order-xl-1" id="box-root">
           <p class="loading-copy">Loading the Living Dex…</p>
         </div>
-        <div class="col-xl-4 d-none d-xl-block">
-          <aside id="detail-desktop" class="detail-card" aria-live="polite"></aside>
+        <div class="col-xl-4 order-1 order-xl-2 detail-column">
+          <div class="search-wrap" id="search-wrap">
+            <label class="visually-hidden" for="search-input">Search by Pokémon name or Dex number</label>
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+                <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+              <input id="search-input" class="form-control" type="search" placeholder="Search name or Dex number" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
+            </div>
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <aside id="detail-desktop" class="detail-card d-none d-xl-block" aria-live="polite"></aside>
         </div>
       </div>
     </main>

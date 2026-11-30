@@ -1,10 +1,8 @@
 import { entriesInBox, loadCatalog } from "./model/catalog.js";
 import { normalizeMode, isShinyMode } from "./model/mode.js";
-import { spaceIndexForBox } from "./model/spaces.js";
 import { searchEntries } from "./model/search.js";
-import { loadPreferences, normalizeBoxView, savePreferences } from "./state/store.js";
-import { renderBox, renderStrip } from "./ui/box.js";
-import { boxViewSwitchHtml, renderBoxList } from "./ui/box-list.js";
+import { loadPreferences, savePreferences } from "./state/store.js";
+import { renderBox } from "./ui/box.js";
 import { renderDetail } from "./ui/detail.js";
 import { renderProgress } from "./ui/progress.js";
 import { renderSearchResults } from "./ui/search.js";
@@ -32,17 +30,11 @@ function remember() {
     boxId: state.boxId,
     selectedId: state.selectedId,
     mode: state.mode,
-    boxView: state.boxView,
   });
 }
 
 function applyModeClass() {
   document.body.classList.toggle("is-shiny-mode", isShinyMode(state.mode));
-}
-
-function viewedSpaceIndex() {
-  if (Number.isInteger(state.spaceCursor)) return state.spaceCursor;
-  return spaceIndexForBox(catalog.spaces, state.boxId);
 }
 
 function closeSearch() {
@@ -57,32 +49,16 @@ function paint({ scrollSlot = false } = {}) {
   const restoreAction = document.activeElement?.dataset?.action;
   const box = currentBox();
   const entries = entriesInBox(catalog.entries, box.id);
-  const viewSwitch = boxViewSwitchHtml(state.boxView);
   renderProgress($("#progress-root"), catalog, state.mode);
-  renderStrip($("#strip-root"), catalog, {
-    boxId: state.boxId,
-    spaceIndex: viewedSpaceIndex(),
-    open: state.spaceOpen,
+  renderBox($("#box-root"), {
+    box,
+    entries,
+    spaces: catalog.spaces,
+    catalogEntries: catalog.entries,
+    selectedId: state.selectedId,
+    highlightId: state.highlightId,
     mode: state.mode,
   });
-  if (state.boxView === "list") {
-    renderBoxList($("#box-root"), {
-      space: catalog.spaces[viewedSpaceIndex()],
-      entries: catalog.entries,
-      currentBoxId: state.boxId,
-      mode: state.mode,
-      viewSwitch,
-    });
-  } else {
-    renderBox($("#box-root"), {
-      box,
-      entries,
-      selectedId: state.selectedId,
-      highlightId: state.highlightId,
-      mode: state.mode,
-      viewSwitch,
-    });
-  }
 
   const html = renderDetail(selectedEntry(), state.mode);
   $("#detail-desktop").innerHTML = html;
@@ -90,8 +66,8 @@ function paint({ scrollSlot = false } = {}) {
   const selected = selectedEntry();
   $("#detail-offcanvas-title").textContent = selected ? selected.title : "Pokémon";
 
-  if (restoreAction && ["space-prev", "space-next", "toggle-spaces"].includes(restoreAction)) {
-    $("#strip-root").querySelector(`[data-action="${restoreAction}"]`)?.focus();
+  if (restoreAction === "prev" || restoreAction === "next") {
+    $("#box-root").querySelector(`[data-action="${restoreAction}"]`)?.focus();
   }
   if (scrollSlot && state.highlightId) {
     const slot = document.querySelector(`[data-mon-id="${CSS.escape(state.highlightId)}"]`);
@@ -107,8 +83,6 @@ function goToBox(boxId) {
   state.boxId = boxId;
   state.highlightId = null;
   state.selectedId = keepSelection ? state.selectedId : (entries[0]?.id ?? null);
-  state.spaceOpen = false;
-  state.spaceCursor = null;
   remember();
   paint();
 }
@@ -119,38 +93,10 @@ function stepBox(delta) {
   goToBox(ids[(index + delta + ids.length) % ids.length]);
 }
 
-function stepSpace(delta) {
-  const next = viewedSpaceIndex() + delta;
-  if (next < 0 || next >= catalog.spaces.length) return;
-  state.spaceCursor = next;
-  if (state.boxView !== "list") state.spaceOpen = true;
-  paint();
-}
-
-function toggleSpaces() {
-  state.spaceOpen = !state.spaceOpen;
-  if (!state.spaceOpen && state.boxView !== "list") state.spaceCursor = null;
-  paint();
-}
-
-function setBoxView(view) {
-  const next = normalizeBoxView(view);
-  if (next === state.boxView) return;
-  state.boxView = next;
-  state.spaceOpen = false;
-  state.spaceCursor = null;
-  remember();
-  paint();
-  document.querySelector(`[data-box-view="${state.boxView}"]`)?.focus();
-}
-
 function selectEntry(entry, { pulse = false } = {}) {
   state.selectedId = entry.id;
   state.boxId = entry.boxId;
-  state.boxView = "box";
   state.highlightId = pulse ? entry.id : state.highlightId;
-  state.spaceOpen = false;
-  state.spaceCursor = null;
   remember();
   closeSearch();
   paint({ scrollSlot: pulse });
@@ -226,11 +172,6 @@ function bind() {
       $("#search-results").hidden = true;
       $("#search-input").setAttribute("aria-expanded", "false");
     }
-    if (state.spaceOpen && !event.composedPath().includes($("#strip-root"))) {
-      state.spaceOpen = false;
-      if (state.boxView !== "list") state.spaceCursor = null;
-      paint();
-    }
   });
 
   $("#progress-root").addEventListener("click", (event) => {
@@ -239,40 +180,7 @@ function bind() {
     setMode(button.dataset.mode);
   });
 
-  $("#strip-root").addEventListener("click", (event) => {
-    if (event.target.closest("[data-action='space-prev']")) {
-      stepSpace(-1);
-      return;
-    }
-    if (event.target.closest("[data-action='space-next']")) {
-      stepSpace(1);
-      return;
-    }
-    if (event.target.closest("[data-action='toggle-spaces']")) {
-      toggleSpaces();
-      return;
-    }
-    const button = event.target.closest("[data-box-id]");
-    if (button) {
-      state.boxView = "box";
-      goToBox(button.dataset.boxId);
-    }
-  });
-
   $("#box-root").addEventListener("click", (event) => {
-    const viewButton = event.target.closest("[data-box-view]");
-    if (viewButton) {
-      setBoxView(viewButton.dataset.boxView);
-      return;
-    }
-    if (state.boxView === "list") {
-      const listed = event.target.closest("[data-box-id]");
-      if (listed) {
-        state.boxView = "box";
-        goToBox(listed.dataset.boxId);
-      }
-      return;
-    }
     if (event.target.closest("[data-action='prev']")) {
       stepBox(-1);
       return;
@@ -281,10 +189,24 @@ function bind() {
       stepBox(1);
       return;
     }
+    const picked = event.target.closest("[data-box-id]");
+    if (picked) {
+      goToBox(picked.dataset.boxId);
+      return;
+    }
     const slot = event.target.closest("[data-mon-id]");
     if (!slot) return;
     const entry = catalog.entries.find((item) => item.id === slot.dataset.monId);
     if (entry) selectEntry(entry, { pulse: true });
+  });
+
+  document.addEventListener("shown.bs.dropdown", (event) => {
+    const menu = event.target.closest(".box-menu")?.querySelector(".box-menu-panel");
+    const current = menu?.querySelector("[aria-current='true']");
+    if (!menu || !current) return;
+    const itemTop = current.getBoundingClientRect().top;
+    const menuTop = menu.getBoundingClientRect().top;
+    menu.scrollTop += itemTop - menuTop - 36;
   });
 
   for (const host of [$("#detail-desktop"), $("#detail-offcanvas")]) {
@@ -300,12 +222,6 @@ function bind() {
     if (event.key === "/" && !typing) {
       event.preventDefault();
       input.focus();
-      return;
-    }
-    if (event.key === "Escape" && state.spaceOpen) {
-      state.spaceOpen = false;
-      if (state.boxView !== "list") state.spaceCursor = null;
-      paint();
       return;
     }
     if (typing || event.altKey || event.metaKey || event.ctrlKey) return;
@@ -350,9 +266,6 @@ async function start() {
     boxId: view.boxId,
     selectedId: view.selectedId,
     mode: normalizeMode(prefs.mode),
-    boxView: normalizeBoxView(prefs.boxView),
-    spaceOpen: false,
-    spaceCursor: null,
     highlightId: null,
     query: "",
     results: [],

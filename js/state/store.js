@@ -1,29 +1,28 @@
 const STORAGE_KEY = "nld.preferences";
 
 // UI state stays in localStorage so the address bar can stay on the site URL.
-// Fields: boxId, selectedId, mode ("normal" | "shiny"), boxView ("box" | "list").
-// Older saves may still contain filter and gameId. Those keys are ignored.
+// Fields: boxId, selectedId, mode ("normal" | "shiny").
+// Older saves may still contain filter, gameId, and boxView. Those keys are ignored.
+const IGNORED_KEYS = ["filter", "gameId", "boxView"];
 
-export function normalizeBoxView(value) {
-  return value === "list" ? "list" : "box";
+export function scrubPreferences(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const next = { ...value };
+  for (const key of IGNORED_KEYS) delete next[key];
+  return next;
 }
-const IGNORED_KEYS = ["filter", "gameId"];
 
 export function loadPreferences() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object") return {};
-    for (const key of IGNORED_KEYS) delete parsed[key];
-    return parsed;
+    return scrubPreferences(JSON.parse(raw));
   } catch {
     return {};
   }
 }
 
 export function savePreferences(partial) {
-  const next = { ...loadPreferences(), ...partial };
-  for (const key of IGNORED_KEYS) delete next[key];
+  const next = scrubPreferences({ ...loadPreferences(), ...partial });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
 }

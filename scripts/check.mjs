@@ -30,9 +30,9 @@ import { locationText, slotPosition, standardPlacement } from "../js/model/locat
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
 import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
-import { boxHeading, boxListName, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
-import { normalizeBoxView } from "../js/state/store.js";
-import { BOX_ICONS } from "../js/ui/box-list.js";
+import { boxHeading, boxTitle, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
+import { scrubPreferences } from "../js/state/store.js";
+import { BOX_ICONS } from "../js/ui/box-menu.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -167,11 +167,14 @@ const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(spaceLabel(spaces[0], "shiny") === "S 0001-0900", `shiny space 1 label drifted: ${spaceLabel(spaces[0], "shiny")}`);
 expect(spaceLabel(spaces[1], "shiny") === `S 0901-1025 · S ${ALT_BOX_NAMES[0]}–S ${ALT_BOX_NAMES.at(-1)}`, `shiny space 2 label drifted: ${spaceLabel(spaces[1], "shiny")}`);
-expect(boxListName(box1) === "0001 - 0030", `standard Box List name drifted: ${boxListName(box1)}`);
-expect(boxListName(box1, "shiny") === "S 0001-0030", "shiny standard Box List name");
-expect(boxListName(alt1) === "Alolan Forms" && boxListName(alt1, "shiny") === "S Alolan Forms", "alt Box List name");
-expect(boxListName(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt Box List name");
-expect(normalizeBoxView("list") === "list" && normalizeBoxView("box") === "box" && normalizeBoxView("tiles") === "box", "box view preference");
+expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);
+expect(boxTitle(box1, "shiny") === "S 0001-0030", "shiny standard box title");
+expect(boxTitle(alt1) === "Alolan Forms" && boxTitle(alt1, "shiny") === "S Alolan Forms", "alt box title");
+expect(boxTitle(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box title");
+const keptPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
+expect(keptPrefs.boxId === "standard-01" && keptPrefs.selectedId === "0001" && keptPrefs.mode === "shiny", "preference fields are kept");
+expect(keptPrefs.filter === undefined && keptPrefs.gameId === undefined && keptPrefs.boxView === undefined, "legacy preference keys are ignored");
+expect(Object.keys(scrubPreferences(null)).length === 0 && Object.keys(scrubPreferences(["boxView"])).length === 0, "preference scrub rejects non-objects");
 
 const meterEntries = [
   { id: "a", boxId: "sample", slot: 1, caught: true, shinyCaught: false },

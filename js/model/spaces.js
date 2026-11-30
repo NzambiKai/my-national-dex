@@ -37,9 +37,9 @@ export function spaceTileName(box, mode = "normal") {
   return String(box.number);
 }
 
-// Name under a Box List icon. Alt boxes use the box-order title. Standard
-// boxes use the National Dex range, which is the name that distinguishes them.
-export function boxListName(box, mode = "normal") {
+// Short title for the box header and the box menu. Alt boxes use the
+// box-order title. Standard boxes use the National Dex range.
+export function boxTitle(box, mode = "normal") {
   if (!box) return "";
   if (isShinyMode(mode)) return shinyBoxName(box);
   if (box.group === "alt") return altBoxName(box);
