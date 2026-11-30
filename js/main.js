@@ -1,9 +1,9 @@
 import { entriesInBox, loadCatalog } from "./model/catalog.js";
 import { normalizeMode, isShinyMode } from "./model/mode.js";
-import { spaceIndexForBox } from "./model/spaces.js";
 import { searchEntries } from "./model/search.js";
 import { loadPreferences, savePreferences } from "./state/store.js";
-import { renderBox, renderStrip } from "./ui/box.js";
+import { renderBox } from "./ui/box.js";
+import { menuItemForKey, showMenuSpace } from "./ui/box-menu.js";
 import { renderDetail } from "./ui/detail.js";
 import { renderProgress } from "./ui/progress.js";
 import { renderSearchResults } from "./ui/search.js";
@@ -38,11 +38,6 @@ function applyModeClass() {
   document.body.classList.toggle("is-shiny-mode", isShinyMode(state.mode));
 }
 
-function viewedSpaceIndex() {
-  if (Number.isInteger(state.spaceCursor)) return state.spaceCursor;
-  return spaceIndexForBox(catalog.spaces, state.boxId);
-}
-
 function closeSearch() {
   state.query = "";
   state.results = [];
@@ -56,15 +51,11 @@ function paint({ scrollSlot = false } = {}) {
   const box = currentBox();
   const entries = entriesInBox(catalog.entries, box.id);
   renderProgress($("#progress-root"), catalog, state.mode);
-  renderStrip($("#strip-root"), catalog, {
-    boxId: state.boxId,
-    spaceIndex: viewedSpaceIndex(),
-    open: state.spaceOpen,
-    mode: state.mode,
-  });
   renderBox($("#box-root"), {
     box,
     entries,
+    spaces: catalog.spaces,
+    catalogEntries: catalog.entries,
     selectedId: state.selectedId,
     highlightId: state.highlightId,
     mode: state.mode,
@@ -76,8 +67,8 @@ function paint({ scrollSlot = false } = {}) {
   const selected = selectedEntry();
   $("#detail-offcanvas-title").textContent = selected ? selected.title : "Pokémon";
 
-  if (restoreAction && ["space-prev", "space-next", "toggle-spaces"].includes(restoreAction)) {
-    $("#strip-root").querySelector(`[data-action="${restoreAction}"]`)?.focus();
+  if (restoreAction === "prev" || restoreAction === "next") {
+    $("#box-root").querySelector(`[data-action="${restoreAction}"]`)?.focus();
   }
   if (scrollSlot && state.highlightId) {
     const slot = document.querySelector(`[data-mon-id="${CSS.escape(state.highlightId)}"]`);
@@ -93,8 +84,6 @@ function goToBox(boxId) {
   state.boxId = boxId;
   state.highlightId = null;
   state.selectedId = keepSelection ? state.selectedId : (entries[0]?.id ?? null);
-  state.spaceOpen = false;
-  state.spaceCursor = null;
   remember();
   paint();
 }
@@ -105,26 +94,10 @@ function stepBox(delta) {
   goToBox(ids[(index + delta + ids.length) % ids.length]);
 }
 
-function stepSpace(delta) {
-  const next = viewedSpaceIndex() + delta;
-  if (next < 0 || next >= catalog.spaces.length) return;
-  state.spaceCursor = next;
-  state.spaceOpen = true;
-  paint();
-}
-
-function toggleSpaces() {
-  state.spaceOpen = !state.spaceOpen;
-  if (!state.spaceOpen) state.spaceCursor = null;
-  paint();
-}
-
 function selectEntry(entry, { pulse = false } = {}) {
   state.selectedId = entry.id;
   state.boxId = entry.boxId;
   state.highlightId = pulse ? entry.id : state.highlightId;
-  state.spaceOpen = false;
-  state.spaceCursor = null;
   remember();
   closeSearch();
   paint({ scrollSlot: pulse });
@@ -200,34 +173,12 @@ function bind() {
       $("#search-results").hidden = true;
       $("#search-input").setAttribute("aria-expanded", "false");
     }
-    if (state.spaceOpen && !event.composedPath().includes($("#strip-root"))) {
-      state.spaceOpen = false;
-      state.spaceCursor = null;
-      paint();
-    }
   });
 
   $("#progress-root").addEventListener("click", (event) => {
     const button = event.target.closest("[data-mode]");
     if (!button) return;
     setMode(button.dataset.mode);
-  });
-
-  $("#strip-root").addEventListener("click", (event) => {
-    if (event.target.closest("[data-action='space-prev']")) {
-      stepSpace(-1);
-      return;
-    }
-    if (event.target.closest("[data-action='space-next']")) {
-      stepSpace(1);
-      return;
-    }
-    if (event.target.closest("[data-action='toggle-spaces']")) {
-      toggleSpaces();
-      return;
-    }
-    const button = event.target.closest("[data-box-id]");
-    if (button) goToBox(button.dataset.boxId);
   });
 
   $("#box-root").addEventListener("click", (event) => {
@@ -239,10 +190,73 @@ function bind() {
       stepBox(1);
       return;
     }
+    const step = event.target.closest("[data-space-step]");
+    if (step) {
+      event.preventDefault();
+      event.stopPropagation();
+      const menu = step.closest(".box-menu-panel");
+      showMenuSpace(menu, Number(menu?.dataset.space || 1) + Number(step.dataset.spaceStep));
+      return;
+    }
+    const picked = event.target.closest("[data-box-id]");
+    if (picked) {
+      goToBox(picked.dataset.boxId);
+      return;
+    }
     const slot = event.target.closest("[data-mon-id]");
     if (!slot) return;
     const entry = catalog.entries.find((item) => item.id === slot.dataset.monId);
     if (entry) selectEntry(entry, { pulse: true });
+  });
+
+  window.addEventListener("keydown", (event) => {
+    const menu = event.target.closest?.(".box-menu-panel");
+    if (!menu?.classList.contains("show")) return;
+    const key = event.key;
+    if (key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      const toggle = menu.parentElement?.querySelector("[data-bs-toggle='dropdown']");
+      window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+      toggle?.focus();
+      return;
+    }
+    if (key === "Enter") {
+      const current = event.target.closest(".box-menu-item");
+      if (!current) return;
+      event.preventDefault();
+      event.stopPropagation();
+      current.click();
+      return;
+    }
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) return;
+    const current = event.target.closest(".box-menu-item");
+    event.preventDefault();
+    event.stopPropagation();
+    if (!current) {
+      if (key !== "ArrowDown") return;
+      const page = menu.querySelector("[data-space-page]:not([hidden])");
+      (page?.querySelector("[aria-current='true']") || page?.querySelector(".box-menu-item"))?.focus();
+      return;
+    }
+    menuItemForKey(menu, current, key)?.focus();
+  }, true);
+
+  document.addEventListener("shown.bs.dropdown", (event) => {
+    const menu = event.target.closest(".box-menu")?.querySelector(".box-menu-panel");
+    if (!menu) return;
+    const margin = 10;
+    const rect = menu.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - margin) {
+      menu.style.maxHeight = `${Math.max(180, rect.height - (rect.bottom - (window.innerHeight - margin)))}px`;
+    }
+    const current = menu.querySelector("[data-space-page]:not([hidden]) [aria-current='true']");
+    current?.focus();
+  });
+
+  document.addEventListener("hidden.bs.dropdown", (event) => {
+    const menu = event.target.closest(".box-menu")?.querySelector(".box-menu-panel");
+    if (menu) menu.style.maxHeight = "";
   });
 
   for (const host of [$("#detail-desktop"), $("#detail-offcanvas")]) {
@@ -258,12 +272,6 @@ function bind() {
     if (event.key === "/" && !typing) {
       event.preventDefault();
       input.focus();
-      return;
-    }
-    if (event.key === "Escape" && state.spaceOpen) {
-      state.spaceOpen = false;
-      state.spaceCursor = null;
-      paint();
       return;
     }
     if (typing || event.altKey || event.metaKey || event.ctrlKey) return;
@@ -308,8 +316,6 @@ async function start() {
     boxId: view.boxId,
     selectedId: view.selectedId,
     mode: normalizeMode(prefs.mode),
-    spaceOpen: false,
-    spaceCursor: null,
     highlightId: null,
     query: "",
     results: [],

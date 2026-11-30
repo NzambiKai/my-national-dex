@@ -25,12 +25,14 @@ import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
-import { caughtIn } from "../js/model/catalog.js";
+import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
 import { locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
 import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
-import { boxHeading, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
+import { boxHeading, boxTitle, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
+import { scrubPreferences } from "../js/state/store.js";
+import { BOX_ICONS, nextGridPosition } from "../js/ui/box-menu.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -165,6 +167,46 @@ const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(spaceLabel(spaces[0], "shiny") === "S 0001-0900", `shiny space 1 label drifted: ${spaceLabel(spaces[0], "shiny")}`);
 expect(spaceLabel(spaces[1], "shiny") === `S 0901-1025 · S ${ALT_BOX_NAMES[0]}–S ${ALT_BOX_NAMES.at(-1)}`, `shiny space 2 label drifted: ${spaceLabel(spaces[1], "shiny")}`);
+expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);
+expect(boxTitle(box1, "shiny") === "S 0001-0030", "shiny standard box title");
+expect(boxTitle(alt1) === "Alolan Forms" && boxTitle(alt1, "shiny") === "S Alolan Forms", "alt box title");
+expect(boxTitle(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box title");
+expect(nextGridPosition([30], { group: 0, offset: 5 }, "ArrowRight").offset === 6, "menu arrow moves to the next row");
+expect(nextGridPosition([30], { group: 0, offset: 0 }, "ArrowDown").offset === 6, "menu arrow moves down a column");
+expect(nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").group === 1 && nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").offset === 4, "menu arrow crosses into Alt Forms");
+expect(nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").group === 0 && nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").offset === 0, "menu arrow crosses back to Standard");
+const keptPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
+expect(keptPrefs.boxId === "standard-01" && keptPrefs.selectedId === "0001" && keptPrefs.mode === "shiny", "preference fields are kept");
+expect(keptPrefs.filter === undefined && keptPrefs.gameId === undefined && keptPrefs.boxView === undefined, "legacy preference keys are ignored");
+expect(Object.keys(scrubPreferences(null)).length === 0 && Object.keys(scrubPreferences(["boxView"])).length === 0, "preference scrub rejects non-objects");
+
+const meterEntries = [
+  { id: "a", boxId: "sample", slot: 1, caught: true, shinyCaught: false },
+  { id: "b", boxId: "sample", slot: 2, caught: false, shinyCaught: true },
+  { id: "c", boxId: "sample", slot: 3, caught: false, shinyCaught: false },
+];
+const partialMeter = boxMeter(meterEntries, "sample");
+const shinyMeter = boxMeter(meterEntries, "sample", "shiny");
+const emptyMeter = boxMeter(meterEntries.map((entry) => ({ ...entry, caught: false })), "sample");
+const fullMeter = boxMeter(meterEntries.map((entry) => ({ ...entry, shinyCaught: true })), "sample", "shiny");
+expect(partialMeter.state === BOX_METER_STATE.inProgress && partialMeter.caught === 1 && partialMeter.total === 3 && partialMeter.ratio > 0 && partialMeter.ratio < 1, "partial box meter");
+expect(shinyMeter.state === BOX_METER_STATE.inProgress && shinyMeter.caught === 1 && shinyMeter.total === 3, "shiny box meter reads shinyCaught");
+expect(emptyMeter.state === BOX_METER_STATE.notStarted && emptyMeter.caught === 0 && emptyMeter.ratio === 0, "empty box meter");
+expect(fullMeter.state === BOX_METER_STATE.complete && fullMeter.caught === 3 && fullMeter.ratio === 1, "complete box meter");
+expect(boxMeter(meterEntries, "missing").state === BOX_METER_STATE.notStarted && boxMeter(meterEntries, "missing").total === 0, "unknown box meter");
+expect(Object.keys(BOX_ICONS).join() === Object.values(BOX_METER_STATE).join(), `box icon states drifted: ${Object.keys(BOX_ICONS).join()}`);
+for (const [stateName, iconPath] of Object.entries(BOX_ICONS)) {
+  expect(!iconPath.includes("..") && iconPath.startsWith("assets/icons/boxes/"), `${stateName} icon path is not a local box icon`);
+  let svg = "";
+  try {
+    svg = await readFile(join(root, iconPath), "utf8");
+  } catch {
+    expect(false, `missing box icon ${iconPath}`);
+  }
+  expect(svg.includes("<svg") && svg.includes("</svg>"), `${stateName} icon is not an svg`);
+  expect(!/<!--/.test(svg) && !/illustrator/i.test(svg), `${stateName} icon still has an Illustrator comment`);
+  expect(!/\sid\s*=/i.test(svg), `${stateName} icon still has an id`);
+}
 expect(standardPlacement(1025).boxNumber === 35 && standardPlacement(1025).slot === 5, "final box");
 
 const prepared = dex.entries.map((entry) => ({
