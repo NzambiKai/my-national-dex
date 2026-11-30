@@ -5,10 +5,12 @@
  * Source files:
  *   sprites/pokemon/other/home/shiny/<id>.png
  *   sprites/pokemon/other/home/shiny/female/<id>.png
+ *   sprites/pokemon/other/home/shiny/<national dex>-<form slug>.png
  *
- * Dedicated art is saved at assets/sprites/shiny/<spriteId>.png
- * (female differences keep the local `<id>-f` name). A form with no shiny
- * HOME file uses the base species' shiny HOME sprite when that file exists,
+ * Dedicated art is saved at assets/sprites/shiny/<spriteId>.png.
+ * Female differences keep the local `<id>-f` name. A form-named file keeps
+ * its stem (`201-b`, and `201-f` for Unown F). A form with no shiny HOME
+ * file uses the base species' shiny HOME sprite when that file exists,
  * and otherwise the normal sprite already stored in assets/sprites/.
  * data/shiny-sprites.json records every decision. The site never requests
  * these URLs itself.
@@ -20,27 +22,16 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadHomeFormFiles } from "./lib/home-index.mjs";
+import { compareSpriteIds, homeSpritePath, spriteIdText } from "./lib/sprites.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const force = process.argv.includes("--force");
 const shinyDir = join(root, "assets/sprites/shiny");
 const shinyBase = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny";
 
-function spriteSort(a, b) {
-  const female = (id) => (String(id).endsWith("-f") ? 1 : 0);
-  const numeric = (id) => Number(String(id).replace(/-f$/, ""));
-  return numeric(a) - numeric(b) || female(a) - female(b);
-}
-
-function parseSpriteId(spriteId) {
-  const text = String(spriteId);
-  if (!/^\d+(-f)?$/.test(text)) throw new Error(`Unexpected sprite id ${text}`);
-  return text;
-}
-
-function dedicatedUrl(spriteId) {
-  if (spriteId.endsWith("-f")) return `${shinyBase}/female/${spriteId.slice(0, -2)}.png`;
-  return `${shinyBase}/${spriteId}.png`;
+function dedicatedUrl(spriteId, formFiles) {
+  return `${shinyBase}/${homeSpritePath(spriteId, formFiles)}`;
 }
 
 function relativeShiny(spriteId) {
@@ -93,10 +84,11 @@ async function mapPool(items, limit, task) {
 }
 
 const dex = JSON.parse(await readFile(join(root, "data/dex.json"), "utf8"));
+const { formFiles } = await loadHomeFormFiles();
 const speciesBySprite = new Map();
 const entriesBySprite = new Map();
 for (const entry of dex.entries) {
-  const spriteId = parseSpriteId(entry.spriteId);
+  const spriteId = spriteIdText(entry.spriteId);
   const speciesId = String(entry.nationalDex);
   const known = speciesBySprite.get(spriteId);
   if (known && known !== speciesId) {
@@ -108,7 +100,7 @@ for (const entry of dex.entries) {
   else entriesBySprite.set(spriteId, [entry.id]);
 }
 
-const spriteIds = [...speciesBySprite.keys()].sort(spriteSort);
+const spriteIds = [...speciesBySprite.keys()].sort((a, b) => compareSpriteIds(a, b, formFiles));
 await mkdir(shinyDir, { recursive: true });
 
 const dedicated = new Map();
@@ -118,7 +110,7 @@ await mapPool(spriteIds, 12, async (spriteId) => {
   if (!force && (await exists(destination))) {
     dedicated.set(spriteId, true);
   } else {
-    const bytes = await fetchPng(dedicatedUrl(spriteId));
+    const bytes = await fetchPng(dedicatedUrl(spriteId, formFiles));
     if (bytes) {
       await writeFile(destination, bytes);
       dedicated.set(spriteId, true);
@@ -173,7 +165,7 @@ for (const spriteId of spriteIds) {
 }
 
 const manifest = {
-  note: "Local Pokémon HOME shiny sprites from PokeAPI/sprites (sprites/pokemon/other/home/shiny and shiny/female). kind \"dedicated\" is that sprite's own shiny file under assets/sprites/shiny/. kind \"species\" reuses the base species' shiny HOME file. kind \"normal\" reuses the bundled normal HOME sprite because PokeAPI has no shiny HOME art for that form or its species. The site reads only these local paths.",
+  note: "Local Pokémon HOME shiny sprites from PokeAPI/sprites (sprites/pokemon/other/home/shiny, shiny/female, and form-named files such as 201-b.png). kind \"dedicated\" is that sprite's own shiny file under assets/sprites/shiny/. kind \"species\" reuses the base species' shiny HOME file. kind \"normal\" reuses the bundled normal HOME sprite because PokeAPI has no shiny HOME art for that form or its species. The site reads only these local paths.",
   source: "https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/home/shiny",
   counts,
   fallbacks,

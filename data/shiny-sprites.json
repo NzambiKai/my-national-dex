@@ -1,11 +1,11 @@
 {
-  "note": "Local Pokémon HOME shiny sprites from PokeAPI/sprites (sprites/pokemon/other/home/shiny and shiny/female). kind \"dedicated\" is that sprite's own shiny file under assets/sprites/shiny/. kind \"species\" reuses the base species' shiny HOME file. kind \"normal\" reuses the bundled normal HOME sprite because PokeAPI has no shiny HOME art for that form or its species. The site reads only these local paths.",
+  "note": "Local Pokémon HOME shiny sprites from PokeAPI/sprites (sprites/pokemon/other/home/shiny, shiny/female, and form-named files such as 201-b.png). kind \"dedicated\" is that sprite's own shiny file under assets/sprites/shiny/. kind \"species\" reuses the base species' shiny HOME file. kind \"normal\" reuses the bundled normal HOME sprite because PokeAPI has no shiny HOME art for that form or its species. The site reads only these local paths.",
   "source": "https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/home/shiny",
   "counts": {
-    "dedicated": 1239,
+    "dedicated": 1378,
     "species": 7,
     "normal": 0,
-    "total": 1246
+    "total": 1385
   },
   "fallbacks": [
     {
@@ -4814,6 +4814,114 @@
       "kind": "dedicated",
       "file": "assets/sprites/shiny/198-f.png"
     },
+    "201-b": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-b.png"
+    },
+    "201-c": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-c.png"
+    },
+    "201-d": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-d.png"
+    },
+    "201-e": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-e.png"
+    },
+    "201-exclamation": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-exclamation.png"
+    },
+    "201-f": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-f.png"
+    },
+    "201-g": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-g.png"
+    },
+    "201-h": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-h.png"
+    },
+    "201-i": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-i.png"
+    },
+    "201-j": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-j.png"
+    },
+    "201-k": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-k.png"
+    },
+    "201-l": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-l.png"
+    },
+    "201-m": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-m.png"
+    },
+    "201-n": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-n.png"
+    },
+    "201-o": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-o.png"
+    },
+    "201-p": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-p.png"
+    },
+    "201-q": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-q.png"
+    },
+    "201-question": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-question.png"
+    },
+    "201-r": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-r.png"
+    },
+    "201-s": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-s.png"
+    },
+    "201-t": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-t.png"
+    },
+    "201-u": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-u.png"
+    },
+    "201-v": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-v.png"
+    },
+    "201-w": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-w.png"
+    },
+    "201-x": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-x.png"
+    },
+    "201-y": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-y.png"
+    },
+    "201-z": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/201-z.png"
+    },
     "202-f": {
       "kind": "dedicated",
       "file": "assets/sprites/shiny/202-f.png"
@@ -4978,6 +5086,14 @@
       "kind": "dedicated",
       "file": "assets/sprites/shiny/407-f.png"
     },
+    "412-sandy": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/412-sandy.png"
+    },
+    "412-trash": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/412-trash.png"
+    },
     "415-f": {
       "kind": "dedicated",
       "file": "assets/sprites/shiny/415-f.png"
@@ -4993,6 +5109,14 @@
     "419-f": {
       "kind": "dedicated",
       "file": "assets/sprites/shiny/419-f.png"
+    },
+    "422-east": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/422-east.png"
+    },
+    "423-east": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/423-east.png"
     },
     "424-f": {
       "kind": "dedicated",
@@ -5062,6 +5186,30 @@
       "kind": "dedicated",
       "file": "assets/sprites/shiny/521-f.png"
     },
+    "585-autumn": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/585-autumn.png"
+    },
+    "585-summer": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/585-summer.png"
+    },
+    "585-winter": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/585-winter.png"
+    },
+    "586-autumn": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/586-autumn.png"
+    },
+    "586-summer": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/586-summer.png"
+    },
+    "586-winter": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/586-winter.png"
+    },
     "592-f": {
       "kind": "dedicated",
       "file": "assets/sprites/shiny/592-f.png"
@@ -5070,9 +5218,417 @@
       "kind": "dedicated",
       "file": "assets/sprites/shiny/593-f.png"
     },
+    "666-archipelago": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-archipelago.png"
+    },
+    "666-continental": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-continental.png"
+    },
+    "666-elegant": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-elegant.png"
+    },
+    "666-fancy": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-fancy.png"
+    },
+    "666-garden": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-garden.png"
+    },
+    "666-high-plains": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-high-plains.png"
+    },
+    "666-icy-snow": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-icy-snow.png"
+    },
+    "666-jungle": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-jungle.png"
+    },
+    "666-marine": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-marine.png"
+    },
+    "666-modern": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-modern.png"
+    },
+    "666-monsoon": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-monsoon.png"
+    },
+    "666-ocean": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-ocean.png"
+    },
+    "666-poke-ball": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-poke-ball.png"
+    },
+    "666-polar": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-polar.png"
+    },
+    "666-river": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-river.png"
+    },
+    "666-sandstorm": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-sandstorm.png"
+    },
+    "666-savanna": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-savanna.png"
+    },
+    "666-sun": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-sun.png"
+    },
+    "666-tundra": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/666-tundra.png"
+    },
     "668-f": {
       "kind": "dedicated",
       "file": "assets/sprites/shiny/668-f.png"
+    },
+    "669-blue": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/669-blue.png"
+    },
+    "669-orange": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/669-orange.png"
+    },
+    "669-white": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/669-white.png"
+    },
+    "669-yellow": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/669-yellow.png"
+    },
+    "670-blue": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/670-blue.png"
+    },
+    "670-orange": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/670-orange.png"
+    },
+    "670-white": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/670-white.png"
+    },
+    "670-yellow": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/670-yellow.png"
+    },
+    "671-blue": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/671-blue.png"
+    },
+    "671-orange": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/671-orange.png"
+    },
+    "671-white": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/671-white.png"
+    },
+    "671-yellow": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/671-yellow.png"
+    },
+    "676-dandy": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-dandy.png"
+    },
+    "676-debutante": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-debutante.png"
+    },
+    "676-diamond": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-diamond.png"
+    },
+    "676-heart": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-heart.png"
+    },
+    "676-kabuki": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-kabuki.png"
+    },
+    "676-la-reine": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-la-reine.png"
+    },
+    "676-matron": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-matron.png"
+    },
+    "676-pharaoh": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-pharaoh.png"
+    },
+    "676-star": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/676-star.png"
+    },
+    "869-caramel-swirl-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-berry-sweet.png"
+    },
+    "869-caramel-swirl-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-clover-sweet.png"
+    },
+    "869-caramel-swirl-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-flower-sweet.png"
+    },
+    "869-caramel-swirl-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-love-sweet.png"
+    },
+    "869-caramel-swirl-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-ribbon-sweet.png"
+    },
+    "869-caramel-swirl-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-star-sweet.png"
+    },
+    "869-caramel-swirl-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-caramel-swirl-strawberry-sweet.png"
+    },
+    "869-lemon-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-berry-sweet.png"
+    },
+    "869-lemon-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-clover-sweet.png"
+    },
+    "869-lemon-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-flower-sweet.png"
+    },
+    "869-lemon-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-love-sweet.png"
+    },
+    "869-lemon-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-ribbon-sweet.png"
+    },
+    "869-lemon-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-star-sweet.png"
+    },
+    "869-lemon-cream-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-lemon-cream-strawberry-sweet.png"
+    },
+    "869-matcha-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-berry-sweet.png"
+    },
+    "869-matcha-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-clover-sweet.png"
+    },
+    "869-matcha-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-flower-sweet.png"
+    },
+    "869-matcha-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-love-sweet.png"
+    },
+    "869-matcha-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-ribbon-sweet.png"
+    },
+    "869-matcha-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-star-sweet.png"
+    },
+    "869-matcha-cream-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-matcha-cream-strawberry-sweet.png"
+    },
+    "869-mint-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-berry-sweet.png"
+    },
+    "869-mint-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-clover-sweet.png"
+    },
+    "869-mint-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-flower-sweet.png"
+    },
+    "869-mint-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-love-sweet.png"
+    },
+    "869-mint-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-ribbon-sweet.png"
+    },
+    "869-mint-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-star-sweet.png"
+    },
+    "869-mint-cream-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-mint-cream-strawberry-sweet.png"
+    },
+    "869-rainbow-swirl-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-berry-sweet.png"
+    },
+    "869-rainbow-swirl-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-clover-sweet.png"
+    },
+    "869-rainbow-swirl-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-flower-sweet.png"
+    },
+    "869-rainbow-swirl-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-love-sweet.png"
+    },
+    "869-rainbow-swirl-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-ribbon-sweet.png"
+    },
+    "869-rainbow-swirl-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-star-sweet.png"
+    },
+    "869-rainbow-swirl-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-rainbow-swirl-strawberry-sweet.png"
+    },
+    "869-ruby-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-berry-sweet.png"
+    },
+    "869-ruby-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-clover-sweet.png"
+    },
+    "869-ruby-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-flower-sweet.png"
+    },
+    "869-ruby-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-love-sweet.png"
+    },
+    "869-ruby-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-ribbon-sweet.png"
+    },
+    "869-ruby-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-star-sweet.png"
+    },
+    "869-ruby-cream-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-cream-strawberry-sweet.png"
+    },
+    "869-ruby-swirl-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-berry-sweet.png"
+    },
+    "869-ruby-swirl-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-clover-sweet.png"
+    },
+    "869-ruby-swirl-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-flower-sweet.png"
+    },
+    "869-ruby-swirl-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-love-sweet.png"
+    },
+    "869-ruby-swirl-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-ribbon-sweet.png"
+    },
+    "869-ruby-swirl-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-star-sweet.png"
+    },
+    "869-ruby-swirl-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-ruby-swirl-strawberry-sweet.png"
+    },
+    "869-salted-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-berry-sweet.png"
+    },
+    "869-salted-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-clover-sweet.png"
+    },
+    "869-salted-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-flower-sweet.png"
+    },
+    "869-salted-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-love-sweet.png"
+    },
+    "869-salted-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-ribbon-sweet.png"
+    },
+    "869-salted-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-star-sweet.png"
+    },
+    "869-salted-cream-strawberry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-salted-cream-strawberry-sweet.png"
+    },
+    "869-vanilla-cream-berry-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-berry-sweet.png"
+    },
+    "869-vanilla-cream-clover-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-clover-sweet.png"
+    },
+    "869-vanilla-cream-flower-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-flower-sweet.png"
+    },
+    "869-vanilla-cream-love-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-love-sweet.png"
+    },
+    "869-vanilla-cream-ribbon-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-ribbon-sweet.png"
+    },
+    "869-vanilla-cream-star-sweet": {
+      "kind": "dedicated",
+      "file": "assets/sprites/shiny/869-vanilla-cream-star-sweet.png"
     },
     "10235-f": {
       "kind": "dedicated",
