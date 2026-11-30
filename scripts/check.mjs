@@ -64,12 +64,46 @@ expect(standard.length === 1025, `expected 1025 standard Pokémon, got ${standar
 expect(alt.length === 513, `expected 513 Alt Forms / Variants, got ${alt.length}`);
 expect(standardBoxes.length === 35 && altBoxes.length === 21 && boxes.boxes.length === 56, `expected 35 standard + 21 alt boxes, got ${standardBoxes.length}+${altBoxes.length}`);
 expect(boxes.boxes.every((box) => box.catalogued), "every box should be catalogued");
-expect(altBoxes[0]?.title === "Alolan Forms" && altBoxes.at(-1)?.title === "Alcremie Forms", "alt section order drifted");
+
+const ALT_BOX_NAMES = [
+  "Alolan Forms",
+  "Galarian Forms",
+  "Hisuian Forms",
+  "Paldean Forms",
+  "Gender Forms 1",
+  "Gender Forms 2",
+  "Gender Forms 3",
+  "Gender Forms 4",
+  "Gender Forms 5",
+  "Gender Forms 6",
+  "Gender Forms 7",
+  "Alt Forms 1",
+  "Alt Forms 2",
+  "Alt Forms 3",
+  "Alt Forms 4",
+  "Alt Forms 5",
+  "Unown Forms",
+  "Vivillon Forms",
+  "Alcremie Forms 1",
+  "Alcremie Forms 2",
+  "Alcremie Forms 3",
+];
+const layoutAltLabels = [];
+const seenLayoutBoxes = new Set();
+for (const slot of expected) {
+  if (slot.boxSection === "national" || seenLayoutBoxes.has(slot.boxId)) continue;
+  seenLayoutBoxes.add(slot.boxId);
+  layoutAltLabels.push(slot.boxLabel);
+}
+expect(layoutAltLabels.join("\n") === ALT_BOX_NAMES.join("\n"), `box-order alt labels drifted: ${layoutAltLabels.join(", ")}`);
+expect(altBoxes.map((box) => box.title).join("\n") === ALT_BOX_NAMES.join("\n"), `alt box titles drifted: ${altBoxes.map((box) => box.title).join(", ")}`);
+expect(altBoxes.every((box) => box.rangeLabel === box.title), "alt range labels should match box titles");
 
 const spaces = buildBoxSpaces(boxes.boxes);
+const altSpan = `${ALT_BOX_NAMES[0]}–${ALT_BOX_NAMES.at(-1)}`;
 expect(spaces.length === 2, `expected 2 Box Spaces, got ${spaces.length}`);
 expect(spaces[0].label === "0001 - 0900" && spaces[0].boxes.length === 30, `space 1 drifted: ${spaces[0].label}`);
-expect(spaces[1].label === "0901 - 1025 · Alt 1–21" && spaces[1].boxes.length === 26, `space 2 drifted: ${spaces[1].label}`);
+expect(spaces[1].label === `0901 - 1025 · ${altSpan}` && spaces[1].boxes.length === 26, `space 2 drifted: ${spaces[1].label}`);
 expect(spaces[1].boxes.filter((box) => box.group === "standard").length === 5, "space 2 should keep the last standard boxes ahead of Alt Forms");
 expect(spaces[1].boxes.filter((box) => box.group === "alt").length === 21, "space 2 should include every Alt Forms box");
 expect(spaceIndexForBox(spaces, "standard-01") === 0 && spaceIndexForBox(spaces, "alt-01") === 1, "box space lookup drifted");
@@ -121,12 +155,16 @@ const box1 = boxes.boxes.find((box) => box.id === "standard-01");
 const alt1 = boxes.boxes.find((box) => box.id === "alt-01");
 expect(boxHeading(box1) === "Box 1 · 0001 - 0030", "normal box heading");
 expect(boxHeading(box1, "shiny") === "S 0001-0030", "shiny box heading");
-expect(boxHeading(alt1, "shiny") === "S Alt 1", "shiny alt box heading");
-expect(spaceTileName(box1, "shiny") === "S 0001-0030" && spaceTileName(alt1, "shiny") === "S Alt 1", "shiny Box Space tile labels");
+expect(boxHeading(alt1) === "Alolan Forms", "alt box heading");
+expect(boxHeading(alt1, "shiny") === "S Alolan Forms", "shiny alt box heading");
+expect(spaceTileName(box1, "shiny") === "S 0001-0030" && spaceTileName(alt1) === "Alolan Forms" && spaceTileName(alt1, "shiny") === "S Alolan Forms", "Box Space tile labels");
 expect(locationText(box1, 23, "shiny") === "S 0001-0030 · Row 4, Col 5 (Slot 23)", "shiny location text");
-expect(locationText(alt1, 17, "shiny") === "S Alt 1 · Row 3, Col 5 (Slot 17)", "shiny alt location text");
+expect(locationText(alt1, 17) === "Alolan Forms · Row 3, Col 5 (Slot 17)", "alt location text");
+expect(locationText(alt1, 17, "shiny") === "S Alolan Forms · Row 3, Col 5 (Slot 17)", "shiny alt location text");
+const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
+expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(spaceLabel(spaces[0], "shiny") === "S 0001-0900", `shiny space 1 label drifted: ${spaceLabel(spaces[0], "shiny")}`);
-expect(spaceLabel(spaces[1], "shiny") === "S 0901-1025 · S Alt 1–21", `shiny space 2 label drifted: ${spaceLabel(spaces[1], "shiny")}`);
+expect(spaceLabel(spaces[1], "shiny") === `S 0901-1025 · S ${ALT_BOX_NAMES[0]}–S ${ALT_BOX_NAMES.at(-1)}`, `shiny space 2 label drifted: ${spaceLabel(spaces[1], "shiny")}`);
 expect(standardPlacement(1025).boxNumber === 35 && standardPlacement(1025).slot === 5, "final box");
 
 const prepared = dex.entries.map((entry) => ({

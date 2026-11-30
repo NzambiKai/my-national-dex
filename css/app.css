@@ -401,6 +401,10 @@ body {
   gap: 0.35rem;
 }
 
+.space-grid.is-alt {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .space-alt-label {
   margin: 0.65rem 0.15rem 0.35rem;
   font-size: 0.68rem;
@@ -434,12 +438,22 @@ body {
 .space-tile.is-alt {
   background: #f3f6ff;
   border-color: #c5d0ea;
+  padding: 0.4rem 0.35rem 0.32rem;
+  text-align: center;
 }
 
 .space-tile-num {
   display: block;
   font-size: 0.82rem;
   line-height: 1.1;
+}
+
+.space-tile.is-alt .space-tile-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: normal;
 }
 
 .space-tile-bar {
@@ -867,6 +881,12 @@ body {
   font-size: 0.62rem;
   letter-spacing: -0.045em;
   line-height: 1.05;
+}
+
+.is-shiny-mode .space-tile.is-alt .space-tile-num {
+  font-size: 0.72rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .is-shiny-mode .detail-hero {

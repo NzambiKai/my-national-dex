@@ -1,5 +1,5 @@
 import { isShinyMode } from "./mode.js";
-import { shinyBoxName } from "./spaces.js";
+import { altBoxName, shinyBoxName } from "./spaces.js";
 
 export const COLUMNS = 6;
 export const SLOTS_PER_BOX = 30;
@@ -20,7 +20,7 @@ export function standardPlacement(nationalDex) {
 }
 
 export function boxLabel(box) {
-  return box.group === "alt" ? `Alt Box ${box.number}` : `Box ${box.number}`;
+  return box.group === "alt" ? altBoxName(box) : `Box ${box.number}`;
 }
 
 export function locationText(box, slot, mode = "normal") {

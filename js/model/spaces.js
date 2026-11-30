@@ -11,9 +11,15 @@ export function homeRange(box) {
   return `${padDex(box.dexStart)} - ${padDex(box.dexEnd)}`;
 }
 
+// Title written by the box-order display labels (Alolan Forms, Gender Forms 1, …).
+export function altBoxName(box) {
+  if (!box) return "";
+  return box.title || box.rangeLabel || `Alt ${box.number}`;
+}
+
 export function shinyBoxName(box) {
   if (!box) return "";
-  if (box.group === "alt") return `S Alt ${box.number}`;
+  if (box.group === "alt") return `S ${altBoxName(box)}`;
   if (box.dexStart == null || box.dexEnd == null) return `S ${box.rangeLabel ?? box.title ?? box.number}`;
   return `S ${padDex(box.dexStart)}-${padDex(box.dexEnd)}`;
 }
@@ -21,14 +27,20 @@ export function shinyBoxName(box) {
 export function boxHeading(box, mode = "normal") {
   if (!box) return "";
   if (isShinyMode(mode)) return shinyBoxName(box);
-  if (box.group === "alt") return `Alt ${box.number}`;
+  if (box.group === "alt") return altBoxName(box);
   return `Box ${box.number} · ${homeRange(box)}`;
 }
 
 export function spaceTileName(box, mode = "normal") {
   if (isShinyMode(mode)) return shinyBoxName(box);
-  if (box.group === "alt") return `Alt ${box.number}`;
+  if (box.group === "alt") return altBoxName(box);
   return String(box.number);
+}
+
+function altSpanLabel(alt, shiny) {
+  const name = (box) => (shiny ? `S ${altBoxName(box)}` : altBoxName(box));
+  if (alt.length === 1) return name(alt[0]);
+  return `${name(alt[0])}–${name(alt.at(-1))}`;
 }
 
 function spaceSummary(boxes, mode = "normal") {
@@ -41,11 +53,7 @@ function spaceSummary(boxes, mode = "normal") {
     const end = padDex(standard[standard.length - 1].dexEnd);
     parts.push(shiny ? `S ${start}-${end}` : `${start} - ${end}`);
   }
-  if (alt.length === 1) parts.push(shiny ? `S Alt ${alt[0].number}` : `Alt ${alt[0].number}`);
-  else if (alt.length > 1) {
-    const span = `${alt[0].number}–${alt[alt.length - 1].number}`;
-    parts.push(shiny ? `S Alt ${span}` : `Alt ${span}`);
-  }
+  if (alt.length) parts.push(altSpanLabel(alt, shiny));
   return parts.join(" · ");
 }
 

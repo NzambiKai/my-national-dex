@@ -13,7 +13,7 @@ The catalog follows the original box-order reference. That reference does not pu
 
 `scripts/lib/box-order.mjs` is that packing. `scripts/sync-data.mjs` reads the snapshot at `data/sources/dexdb.js` and writes one row per card. `node scripts/check.mjs` rebuilds the layout from that snapshot and checks `data/dex.json` slot for slot. To refresh the snapshot, or to run `node scripts/check.mjs --live`, set `DEXDB_URL` or put the address in the gitignored file `data/sources/dexdb.url`.
 
-Boxes are grouped the way Pokémon HOME groups them: Box Spaces of 30. Standards come first, then Alt Forms, with the Alt Forms block labelled on its own inside the Box Space picker. The current catalog is 1,025 standard Pokémon and 513 alt forms, 1,538 cards in 56 boxes and 2 Box Spaces.
+Boxes are grouped the way Pokémon HOME groups them: Box Spaces of 30. Standards come first, then Alt Forms, with the Alt Forms block labelled on its own inside the Box Space picker. Alt boxes use the group names Alolan Forms, Galarian Forms, Hisuian Forms, Paldean Forms, Gender Forms 1–7, Alt Forms 1–5, Unown Forms, Vivillon Forms, and Alcremie Forms 1–3. The current catalog is 1,025 standard Pokémon and 513 alt forms, 1,538 cards in 56 boxes and 2 Box Spaces.
 
 Each row has its National Dex number, name, form label, types, Box / Row / Col / Slot, and the Nintendo Switch main-series games where that exact form is obtainable in-game (wild, permanent gift, or evolution). The games are Let's Go Pikachu, Let's Go Eevee, Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, and Legends: Z-A. Pokémon GO and pre-Switch games are omitted. A form with an empty game list is not currently catchable on Switch, and the detail panel says why. Version exclusives list one version. Walking Wake and Iron Leaves stay empty because their Tera Raid events are not active.
 
@@ -24,7 +24,7 @@ Each row has its National Dex number, name, form label, types, Box / Row / Col /
 - `"caught"` is the Normal Living Dex.
 - `"shinyCaught"` is the Shiny Living Dex, kept in box/slot order.
 
-Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that mode. Everything not listed is missing. A segmented Normal / Shiny control above the boxes switches which list the progress, sprites, and box labels use. Shiny boxes use Pokémon HOME's `S ` labels, such as `S 0001-0030` and `S Alt 1`. Caught and missing slots are told apart by colour in both modes.
+Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that mode. Everything not listed is missing. A segmented Normal / Shiny control above the boxes switches which list the progress, sprites, and box labels use. Those labels are the box header, the Box Space tiles, and the place line in search. Shiny mode keeps the `S ` prefix, such as `S 0001-0030` and `S Alolan Forms`. Caught and missing slots are told apart by colour in both modes.
 
 ## Run it
 
