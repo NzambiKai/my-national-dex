@@ -11,6 +11,8 @@
  *
  * Sprites: https://github.com/PokeAPI/sprites sprites/pokemon/other/home
  * Downloads happen here, at build time. The site only reads assets/sprites.
+ * Numbered files and female/ files are the Pokémon id. Form-named files
+ * (<national dex>-<form slug>.png) fill in forms that have no Pokémon id.
  * Shiny HOME art is bundled separately by scripts/sync-shiny-sprites.mjs.
  *
  *   node scripts/sync-data.mjs
@@ -27,7 +29,8 @@ import { assignGames } from "./lib/games.mjs";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
-import { resolveSprite } from "./lib/sprites.mjs";
+import { loadHomeFormFiles } from "./lib/home-index.mjs";
+import { homeSpritePath, matchFormSprite, resolveSprite } from "./lib/sprites.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const force = process.argv.includes("--force");
@@ -432,29 +435,45 @@ async function ensureSprite(spriteId, url) {
   return spriteJobs.get(key);
 }
 
-async function spriteFor(slot, sources) {
+function formSpriteId(slot, resolved, formFiles) {
+  if (!resolved.speciesFallback) return null;
+  const match = matchFormSprite(slot, resolved, formFiles);
+  if (match.ambiguous.length) {
+    console.warn(`Ambiguous HOME form file for ${slot.speciesSlug} ${slot.formSuffix}: ${match.ambiguous.join(", ")}`);
+  }
+  return match.id;
+}
+
+async function spriteFor(slot, sources, formFiles) {
   const fallback = [...sources.byIdentifier.values()].find((row) => row.id === sources.defaultBySpecies.get(slot.nationalDex)) ?? null;
   const resolved = resolveSprite(slot, sources.byIdentifier, fallback);
+  const formId = formSpriteId(slot, resolved, formFiles);
   if (skipSprites) {
+    if (formId) return { spriteId: formId, pokemonId: resolved.pokemonId, note: null };
     return {
       spriteId: resolved.female ? `${resolved.pokemonId}-f` : resolved.pokemonId,
       pokemonId: resolved.pokemonId,
       note: resolved.note,
     };
   }
+  if (formId) {
+    const form = await ensureSprite(formId, `${spriteBase}/${homeSpritePath(formId, formFiles)}`);
+    if (form) return { spriteId: formId, pokemonId: resolved.pokemonId, note: null };
+  }
   const notes = [];
   if (resolved.female) {
-    const female = await ensureSprite(`${resolved.pokemonId}-f`, `${spriteBase}/female/${resolved.pokemonId}.png`);
-    if (female) return { spriteId: `${resolved.pokemonId}-f`, pokemonId: resolved.pokemonId, note: null };
+    const femaleId = `${resolved.pokemonId}-f`;
+    const female = await ensureSprite(femaleId, `${spriteBase}/${homeSpritePath(femaleId, formFiles)}`);
+    if (female) return { spriteId: femaleId, pokemonId: resolved.pokemonId, note: null };
     notes.push(`No female HOME sprite for ${resolved.identifier}; using the default HOME sprite.`);
   } else if (resolved.note) {
     notes.push(resolved.note);
   }
-  const own = await ensureSprite(resolved.pokemonId, `${spriteBase}/${resolved.pokemonId}.png`);
+  const own = await ensureSprite(resolved.pokemonId, `${spriteBase}/${homeSpritePath(resolved.pokemonId, formFiles)}`);
   if (own) return { spriteId: resolved.pokemonId, pokemonId: resolved.pokemonId, note: notes.join(" ") || null };
   const speciesId = sources.defaultBySpecies.get(slot.nationalDex);
   if (speciesId && speciesId !== resolved.pokemonId) {
-    const species = await ensureSprite(speciesId, `${spriteBase}/${speciesId}.png`);
+    const species = await ensureSprite(speciesId, `${spriteBase}/${homeSpritePath(speciesId, formFiles)}`);
     if (species) {
       notes.push(`No HOME sprite for ${resolved.identifier}; using ${sources.byIdentifier.get(slot.speciesSlug)?.identifier ?? "the species"} (#${speciesId}).`);
       return { spriteId: speciesId, pokemonId: speciesId, note: notes.join(" ") };
@@ -514,9 +533,10 @@ const drafts = slots.map((slot) => {
 });
 
 await mkdir(spriteDir, { recursive: true });
+const { formFiles } = await loadHomeFormFiles();
 let finished = 0;
 await mapPool(drafts, skipSprites ? 1 : 8, async (draft) => {
-  const art = await spriteFor(draft.slot, sources);
+  const art = await spriteFor(draft.slot, sources, formFiles);
   draft.entry.spriteId = art.spriteId;
   draft.entry.types = typesFor(sources, art.pokemonId);
   if (art.note) draft.entry.spriteNote = art.note;

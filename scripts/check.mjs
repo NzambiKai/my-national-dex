@@ -29,6 +29,7 @@ import { caughtIn } from "../js/model/catalog.js";
 import { locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
+import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
 import { boxHeading, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -162,6 +163,7 @@ expect(caughtIn({ caught: false, shinyCaught: true }, "shiny") && !caughtIn({ ca
 let missingSprites = 0;
 let badSprites = 0;
 for (const entry of dex.entries) {
+  expect(SPRITE_ID_PATTERN.test(String(entry.spriteId)), `${entry.id} sprite id ${entry.spriteId} is not a HOME file stem`);
   const path = join(root, "assets/sprites", `${entry.spriteId}.png`);
   try {
     await access(path);

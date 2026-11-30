@@ -43,15 +43,17 @@ The Box Space control and the search field share one row. From the `xl` breakpoi
 - `js/model/` loads that data and owns slot math, Box Spaces, search, Living Dex mode, and sprite paths. Search text is indexed once when the catalog loads.
 - `js/state/store.js` persists the box, the selected Pokémon, and the Normal / Shiny mode. It ignores leftover `filter` and `gameId` keys from older saves.
 - `js/ui/box.js` is the Box Space bar, the box picker, and the 6×5 grid. Slot images use `loading="lazy"`.
-- `assets/sprites/` holds the Pokémon HOME PNGs. Female differences that are not their own Pokémon id are stored as `<id>-f.png`. `assets/sprites/shiny/` holds the shiny HOME PNGs.
+- `assets/sprites/` holds the Pokémon HOME PNGs. A sprite id is the file stem: a Pokémon id such as `201`, a female difference `<id>-f` such as `25-f`, or a form-named file such as `201-b` when that form has no Pokémon id of its own. `assets/sprites/shiny/` holds the shiny HOME PNGs under the same stems.
 
 ## Sprites and data
 
 `scripts/sync-data.mjs` rebuilds the JSON and downloads any missing HOME PNG from the PokeAPI sprites repository:
 
-`sprites/pokemon/other/home/<id>.png` and `sprites/pokemon/other/home/female/<id>.png`
+`sprites/pokemon/other/home/<id>.png`, `sprites/pokemon/other/home/female/<id>.png`, and form-named files such as `sprites/pokemon/other/home/201-b.png`.
 
-`scripts/sync-shiny-sprites.mjs` downloads the matching shiny files from `sprites/pokemon/other/home/shiny/` (and `shiny/female/`). A form with no shiny HOME file falls back to the base species' shiny HOME sprite, then to the normal local sprite. Those choices are recorded in `data/shiny-sprites.json`. Re-running either script keeps the ids already listed in `data/collection.json`.
+The form slug is the PokéAPI form name with the species prefix removed (`201-exclamation.png`, `869-vanilla-cream-berry-sweet.png`). Sync reads the HOME directory with the GitHub git trees API and uses a form-named file when that form would otherwise reuse the base species sprite. A stem like `201-f` is Unown F when that form file exists, and a female sprite otherwise.
+
+`scripts/sync-shiny-sprites.mjs` downloads the matching shiny files from `sprites/pokemon/other/home/shiny/` (including `shiny/female/` and the same form-named stems). A form with no shiny HOME file falls back to the base species' shiny HOME sprite, then to the normal local sprite. Those choices are recorded in `data/shiny-sprites.json`. Re-running either script keeps the ids already listed in `data/collection.json`.
 
 ```bash
 node scripts/sync-data.mjs

@@ -32919,7 +32919,7 @@
       "types": [
         "bug"
       ],
-      "spriteId": 412,
+      "spriteId": "412-sandy",
       "boxId": "alt-12",
       "slot": 18,
       "row": 3,
@@ -32931,8 +32931,7 @@
       ],
       "aliases": [
         "sandy cloak"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using burmy."
+      ]
     },
     {
       "id": "0412-trash",
@@ -32945,7 +32944,7 @@
       "types": [
         "bug"
       ],
-      "spriteId": 412,
+      "spriteId": "412-trash",
       "boxId": "alt-12",
       "slot": 19,
       "row": 4,
@@ -32957,8 +32956,7 @@
       ],
       "aliases": [
         "trash cloak"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using burmy."
+      ]
     },
     {
       "id": "0413-plant",
@@ -33078,7 +33076,7 @@
       "types": [
         "water"
       ],
-      "spriteId": 422,
+      "spriteId": "422-east",
       "boxId": "alt-12",
       "slot": 24,
       "row": 4,
@@ -33094,8 +33092,7 @@
       ],
       "aliases": [
         "east sea"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using shellos."
+      ]
     },
     {
       "id": "0423-west",
@@ -33139,7 +33136,7 @@
         "water",
         "ground"
       ],
-      "spriteId": 423,
+      "spriteId": "423-east",
       "boxId": "alt-12",
       "slot": 26,
       "row": 5,
@@ -33155,8 +33152,7 @@
       ],
       "aliases": [
         "east sea"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using gastrodon."
+      ]
     },
     {
       "id": "0479-normal",
@@ -33503,7 +33499,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 585,
+      "spriteId": "585-summer",
       "boxId": "alt-13",
       "slot": 9,
       "row": 2,
@@ -33514,8 +33510,7 @@
       ],
       "aliases": [
         "summer"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using deerling."
+      ]
     },
     {
       "id": "0585-autumn",
@@ -33529,7 +33524,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 585,
+      "spriteId": "585-autumn",
       "boxId": "alt-13",
       "slot": 10,
       "row": 2,
@@ -33540,8 +33535,7 @@
       ],
       "aliases": [
         "autumn"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using deerling."
+      ]
     },
     {
       "id": "0585-winter",
@@ -33555,7 +33549,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 585,
+      "spriteId": "585-winter",
       "boxId": "alt-13",
       "slot": 11,
       "row": 2,
@@ -33566,8 +33560,7 @@
       ],
       "aliases": [
         "winter"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using deerling."
+      ]
     },
     {
       "id": "0586-spring",
@@ -33606,7 +33599,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 586,
+      "spriteId": "586-summer",
       "boxId": "alt-13",
       "slot": 13,
       "row": 3,
@@ -33617,8 +33610,7 @@
       ],
       "aliases": [
         "summer"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using sawsbuck."
+      ]
     },
     {
       "id": "0586-autumn",
@@ -33632,7 +33624,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 586,
+      "spriteId": "586-autumn",
       "boxId": "alt-13",
       "slot": 14,
       "row": 3,
@@ -33643,8 +33635,7 @@
       ],
       "aliases": [
         "autumn"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using sawsbuck."
+      ]
     },
     {
       "id": "0586-winter",
@@ -33658,7 +33649,7 @@
         "normal",
         "grass"
       ],
-      "spriteId": 586,
+      "spriteId": "586-winter",
       "boxId": "alt-13",
       "slot": 15,
       "row": 3,
@@ -33669,8 +33660,7 @@
       ],
       "aliases": [
         "winter"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using sawsbuck."
+      ]
     },
     {
       "id": "0641-incarnate",
@@ -33955,7 +33945,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 669,
+      "spriteId": "669-yellow",
       "boxId": "alt-13",
       "slot": 27,
       "row": 5,
@@ -33967,8 +33957,7 @@
       ],
       "aliases": [
         "yellow"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using flabebe."
+      ]
     },
     {
       "id": "0669-orange",
@@ -33981,7 +33970,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 669,
+      "spriteId": "669-orange",
       "boxId": "alt-13",
       "slot": 28,
       "row": 5,
@@ -33993,8 +33982,7 @@
       ],
       "aliases": [
         "orange"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using flabebe."
+      ]
     },
     {
       "id": "0669-blue",
@@ -34007,7 +33995,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 669,
+      "spriteId": "669-blue",
       "boxId": "alt-13",
       "slot": 29,
       "row": 5,
@@ -34019,8 +34007,7 @@
       ],
       "aliases": [
         "blue"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using flabebe."
+      ]
     },
     {
       "id": "0669-white",
@@ -34033,7 +34020,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 669,
+      "spriteId": "669-white",
       "boxId": "alt-13",
       "slot": 30,
       "row": 5,
@@ -34045,8 +34032,7 @@
       ],
       "aliases": [
         "white"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using flabebe."
+      ]
     },
     {
       "id": "0670-red",
@@ -34084,7 +34070,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 670,
+      "spriteId": "670-yellow",
       "boxId": "alt-14",
       "slot": 2,
       "row": 1,
@@ -34096,8 +34082,7 @@
       ],
       "aliases": [
         "yellow"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using floette."
+      ]
     },
     {
       "id": "0670-orange",
@@ -34110,7 +34095,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 670,
+      "spriteId": "670-orange",
       "boxId": "alt-14",
       "slot": 3,
       "row": 1,
@@ -34122,8 +34107,7 @@
       ],
       "aliases": [
         "orange"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using floette."
+      ]
     },
     {
       "id": "0670-blue",
@@ -34136,7 +34120,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 670,
+      "spriteId": "670-blue",
       "boxId": "alt-14",
       "slot": 4,
       "row": 1,
@@ -34148,8 +34132,7 @@
       ],
       "aliases": [
         "blue"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using floette."
+      ]
     },
     {
       "id": "0670-white",
@@ -34162,7 +34145,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 670,
+      "spriteId": "670-white",
       "boxId": "alt-14",
       "slot": 5,
       "row": 1,
@@ -34174,8 +34157,7 @@
       ],
       "aliases": [
         "white"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using floette."
+      ]
     },
     {
       "id": "0671-red",
@@ -34213,7 +34195,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 671,
+      "spriteId": "671-yellow",
       "boxId": "alt-14",
       "slot": 7,
       "row": 2,
@@ -34225,8 +34207,7 @@
       ],
       "aliases": [
         "yellow"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using florges."
+      ]
     },
     {
       "id": "0671-orange",
@@ -34239,7 +34220,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 671,
+      "spriteId": "671-orange",
       "boxId": "alt-14",
       "slot": 8,
       "row": 2,
@@ -34251,8 +34232,7 @@
       ],
       "aliases": [
         "orange"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using florges."
+      ]
     },
     {
       "id": "0671-blue",
@@ -34265,7 +34245,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 671,
+      "spriteId": "671-blue",
       "boxId": "alt-14",
       "slot": 9,
       "row": 2,
@@ -34277,8 +34257,7 @@
       ],
       "aliases": [
         "blue"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using florges."
+      ]
     },
     {
       "id": "0671-white",
@@ -34291,7 +34270,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 671,
+      "spriteId": "671-white",
       "boxId": "alt-14",
       "slot": 10,
       "row": 2,
@@ -34303,8 +34282,7 @@
       ],
       "aliases": [
         "white"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using florges."
+      ]
     },
     {
       "id": "0676-natural",
@@ -34340,7 +34318,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-heart",
       "boxId": "alt-14",
       "slot": 12,
       "row": 2,
@@ -34350,8 +34328,7 @@
       ],
       "aliases": [
         "heart trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-star",
@@ -34364,7 +34341,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-star",
       "boxId": "alt-14",
       "slot": 13,
       "row": 3,
@@ -34374,8 +34351,7 @@
       ],
       "aliases": [
         "star trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-diamond",
@@ -34388,7 +34364,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-diamond",
       "boxId": "alt-14",
       "slot": 14,
       "row": 3,
@@ -34398,8 +34374,7 @@
       ],
       "aliases": [
         "diamond trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-debutante",
@@ -34412,7 +34387,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-debutante",
       "boxId": "alt-14",
       "slot": 15,
       "row": 3,
@@ -34422,8 +34397,7 @@
       ],
       "aliases": [
         "debutante trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-matron",
@@ -34436,7 +34410,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-matron",
       "boxId": "alt-14",
       "slot": 16,
       "row": 3,
@@ -34446,8 +34420,7 @@
       ],
       "aliases": [
         "matron trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-dandy",
@@ -34460,7 +34433,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-dandy",
       "boxId": "alt-14",
       "slot": 17,
       "row": 3,
@@ -34470,8 +34443,7 @@
       ],
       "aliases": [
         "dandy trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-la-reine",
@@ -34484,7 +34456,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-la-reine",
       "boxId": "alt-14",
       "slot": 18,
       "row": 3,
@@ -34494,8 +34466,7 @@
       ],
       "aliases": [
         "la reine trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-kabuki",
@@ -34508,7 +34479,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-kabuki",
       "boxId": "alt-14",
       "slot": 19,
       "row": 4,
@@ -34518,8 +34489,7 @@
       ],
       "aliases": [
         "kabuki trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0676-pharaoh",
@@ -34532,7 +34502,7 @@
       "types": [
         "normal"
       ],
-      "spriteId": 676,
+      "spriteId": "676-pharaoh",
       "boxId": "alt-14",
       "slot": 20,
       "row": 4,
@@ -34542,8 +34512,7 @@
       ],
       "aliases": [
         "pharaoh trim"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using furfrou."
+      ]
     },
     {
       "id": "0710-small",
@@ -36123,7 +36092,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-b",
       "boxId": "alt-17",
       "slot": 2,
       "row": 1,
@@ -36135,8 +36104,7 @@
       ],
       "aliases": [
         "unown b"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-c",
@@ -36149,7 +36117,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-c",
       "boxId": "alt-17",
       "slot": 3,
       "row": 1,
@@ -36161,8 +36129,7 @@
       ],
       "aliases": [
         "unown c"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-d",
@@ -36175,7 +36142,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-d",
       "boxId": "alt-17",
       "slot": 4,
       "row": 1,
@@ -36187,8 +36154,7 @@
       ],
       "aliases": [
         "unown d"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-e",
@@ -36201,7 +36167,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-e",
       "boxId": "alt-17",
       "slot": 5,
       "row": 1,
@@ -36213,8 +36179,7 @@
       ],
       "aliases": [
         "unown e"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-f",
@@ -36227,7 +36192,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-f",
       "boxId": "alt-17",
       "slot": 6,
       "row": 1,
@@ -36239,8 +36204,7 @@
       ],
       "aliases": [
         "unown f"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-g",
@@ -36253,7 +36217,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-g",
       "boxId": "alt-17",
       "slot": 7,
       "row": 2,
@@ -36265,8 +36229,7 @@
       ],
       "aliases": [
         "unown g"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-h",
@@ -36279,7 +36242,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-h",
       "boxId": "alt-17",
       "slot": 8,
       "row": 2,
@@ -36291,8 +36254,7 @@
       ],
       "aliases": [
         "unown h"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-i",
@@ -36305,7 +36267,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-i",
       "boxId": "alt-17",
       "slot": 9,
       "row": 2,
@@ -36317,8 +36279,7 @@
       ],
       "aliases": [
         "unown i"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-j",
@@ -36331,7 +36292,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-j",
       "boxId": "alt-17",
       "slot": 10,
       "row": 2,
@@ -36343,8 +36304,7 @@
       ],
       "aliases": [
         "unown j"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-k",
@@ -36357,7 +36317,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-k",
       "boxId": "alt-17",
       "slot": 11,
       "row": 2,
@@ -36369,8 +36329,7 @@
       ],
       "aliases": [
         "unown k"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-l",
@@ -36383,7 +36342,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-l",
       "boxId": "alt-17",
       "slot": 12,
       "row": 2,
@@ -36395,8 +36354,7 @@
       ],
       "aliases": [
         "unown l"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-m",
@@ -36409,7 +36367,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-m",
       "boxId": "alt-17",
       "slot": 13,
       "row": 3,
@@ -36421,8 +36379,7 @@
       ],
       "aliases": [
         "unown m"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-n",
@@ -36435,7 +36392,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-n",
       "boxId": "alt-17",
       "slot": 14,
       "row": 3,
@@ -36447,8 +36404,7 @@
       ],
       "aliases": [
         "unown n"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-o",
@@ -36461,7 +36417,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-o",
       "boxId": "alt-17",
       "slot": 15,
       "row": 3,
@@ -36473,8 +36429,7 @@
       ],
       "aliases": [
         "unown o"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-p",
@@ -36487,7 +36442,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-p",
       "boxId": "alt-17",
       "slot": 16,
       "row": 3,
@@ -36499,8 +36454,7 @@
       ],
       "aliases": [
         "unown p"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-q",
@@ -36513,7 +36467,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-q",
       "boxId": "alt-17",
       "slot": 17,
       "row": 3,
@@ -36525,8 +36479,7 @@
       ],
       "aliases": [
         "unown q"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-r",
@@ -36539,7 +36492,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-r",
       "boxId": "alt-17",
       "slot": 18,
       "row": 3,
@@ -36551,8 +36504,7 @@
       ],
       "aliases": [
         "unown r"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-s",
@@ -36565,7 +36517,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-s",
       "boxId": "alt-17",
       "slot": 19,
       "row": 4,
@@ -36577,8 +36529,7 @@
       ],
       "aliases": [
         "unown s"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-t",
@@ -36591,7 +36542,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-t",
       "boxId": "alt-17",
       "slot": 20,
       "row": 4,
@@ -36603,8 +36554,7 @@
       ],
       "aliases": [
         "unown t"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-u",
@@ -36617,7 +36567,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-u",
       "boxId": "alt-17",
       "slot": 21,
       "row": 4,
@@ -36629,8 +36579,7 @@
       ],
       "aliases": [
         "unown u"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-v",
@@ -36643,7 +36592,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-v",
       "boxId": "alt-17",
       "slot": 22,
       "row": 4,
@@ -36655,8 +36604,7 @@
       ],
       "aliases": [
         "unown v"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-w",
@@ -36669,7 +36617,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-w",
       "boxId": "alt-17",
       "slot": 23,
       "row": 4,
@@ -36681,8 +36629,7 @@
       ],
       "aliases": [
         "unown w"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-x",
@@ -36695,7 +36642,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-x",
       "boxId": "alt-17",
       "slot": 24,
       "row": 4,
@@ -36707,8 +36654,7 @@
       ],
       "aliases": [
         "unown x"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-y",
@@ -36721,7 +36667,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-y",
       "boxId": "alt-17",
       "slot": 25,
       "row": 5,
@@ -36733,8 +36679,7 @@
       ],
       "aliases": [
         "unown y"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-z",
@@ -36747,7 +36692,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-z",
       "boxId": "alt-17",
       "slot": 26,
       "row": 5,
@@ -36759,8 +36704,7 @@
       ],
       "aliases": [
         "unown z"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-em",
@@ -36773,7 +36717,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-exclamation",
       "boxId": "alt-17",
       "slot": 27,
       "row": 5,
@@ -36785,8 +36729,7 @@
       ],
       "aliases": [
         "unown !"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0201-qm",
@@ -36799,7 +36742,7 @@
       "types": [
         "psychic"
       ],
-      "spriteId": 201,
+      "spriteId": "201-question",
       "boxId": "alt-17",
       "slot": 28,
       "row": 5,
@@ -36811,8 +36754,7 @@
       ],
       "aliases": [
         "unown ?"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using unown."
+      ]
     },
     {
       "id": "0666-icy-snow",
@@ -36826,7 +36768,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-icy-snow",
       "boxId": "alt-18",
       "slot": 1,
       "row": 1,
@@ -36835,8 +36777,7 @@
       "aliases": [
         "icy snow"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-polar",
@@ -36850,7 +36791,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-polar",
       "boxId": "alt-18",
       "slot": 2,
       "row": 1,
@@ -36859,8 +36800,7 @@
       "aliases": [
         "polar"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-tundra",
@@ -36874,7 +36814,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-tundra",
       "boxId": "alt-18",
       "slot": 3,
       "row": 1,
@@ -36883,8 +36823,7 @@
       "aliases": [
         "tundra"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-continental",
@@ -36898,7 +36837,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-continental",
       "boxId": "alt-18",
       "slot": 4,
       "row": 1,
@@ -36907,8 +36846,7 @@
       "aliases": [
         "continental"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-garden",
@@ -36922,7 +36860,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-garden",
       "boxId": "alt-18",
       "slot": 5,
       "row": 1,
@@ -36932,8 +36870,7 @@
       ],
       "aliases": [
         "garden"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      ]
     },
     {
       "id": "0666-elegant",
@@ -36947,7 +36884,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-elegant",
       "boxId": "alt-18",
       "slot": 6,
       "row": 1,
@@ -36956,8 +36893,7 @@
       "aliases": [
         "elegant"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-meadow",
@@ -36995,7 +36931,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-modern",
       "boxId": "alt-18",
       "slot": 8,
       "row": 2,
@@ -37004,8 +36940,7 @@
       "aliases": [
         "modern"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-marine",
@@ -37019,7 +36954,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-marine",
       "boxId": "alt-18",
       "slot": 9,
       "row": 2,
@@ -37029,8 +36964,7 @@
       ],
       "aliases": [
         "marine"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      ]
     },
     {
       "id": "0666-archipelago",
@@ -37044,7 +36978,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-archipelago",
       "boxId": "alt-18",
       "slot": 10,
       "row": 2,
@@ -37053,8 +36987,7 @@
       "aliases": [
         "archipelago"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-high-plains",
@@ -37068,7 +37001,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-high-plains",
       "boxId": "alt-18",
       "slot": 11,
       "row": 2,
@@ -37077,8 +37010,7 @@
       "aliases": [
         "high plains"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-sandstorm",
@@ -37092,7 +37024,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-sandstorm",
       "boxId": "alt-18",
       "slot": 12,
       "row": 2,
@@ -37101,8 +37033,7 @@
       "aliases": [
         "sandstorm"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-river",
@@ -37116,7 +37047,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-river",
       "boxId": "alt-18",
       "slot": 13,
       "row": 3,
@@ -37125,8 +37056,7 @@
       "aliases": [
         "river"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-monsoon",
@@ -37140,7 +37070,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-monsoon",
       "boxId": "alt-18",
       "slot": 14,
       "row": 3,
@@ -37149,8 +37079,7 @@
       "aliases": [
         "monsoon"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-savanna",
@@ -37164,7 +37093,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-savanna",
       "boxId": "alt-18",
       "slot": 15,
       "row": 3,
@@ -37173,8 +37102,7 @@
       "aliases": [
         "savanna"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-sun",
@@ -37188,7 +37116,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-sun",
       "boxId": "alt-18",
       "slot": 16,
       "row": 3,
@@ -37197,8 +37125,7 @@
       "aliases": [
         "sun"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-ocean",
@@ -37212,7 +37139,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-ocean",
       "boxId": "alt-18",
       "slot": 17,
       "row": 3,
@@ -37221,8 +37148,7 @@
       "aliases": [
         "ocean"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-jungle",
@@ -37236,7 +37162,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-jungle",
       "boxId": "alt-18",
       "slot": 18,
       "row": 3,
@@ -37245,8 +37171,7 @@
       "aliases": [
         "jungle"
       ],
-      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "Not currently catchable in any Nintendo Switch main-series game."
     },
     {
       "id": "0666-fancy",
@@ -37260,7 +37185,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-fancy",
       "boxId": "alt-18",
       "slot": 19,
       "row": 4,
@@ -37269,8 +37194,7 @@
       "aliases": [
         "fancy"
       ],
-      "availabilityNote": "This Vivillon pattern was an event distribution and is not currently available on Nintendo Switch.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "This Vivillon pattern was an event distribution and is not currently available on Nintendo Switch."
     },
     {
       "id": "0666-poke-ball",
@@ -37284,7 +37208,7 @@
         "bug",
         "flying"
       ],
-      "spriteId": 666,
+      "spriteId": "666-poke-ball",
       "boxId": "alt-18",
       "slot": 20,
       "row": 4,
@@ -37293,8 +37217,7 @@
       "aliases": [
         "pokéball"
       ],
-      "availabilityNote": "This Vivillon pattern was an event distribution and is not currently available on Nintendo Switch.",
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using vivillon."
+      "availabilityNote": "This Vivillon pattern was an event distribution and is not currently available on Nintendo Switch."
     },
     {
       "id": "0869-vanilla-cream-strawberry",
@@ -37333,7 +37256,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-berry-sweet",
       "boxId": "alt-19",
       "slot": 2,
       "row": 1,
@@ -37346,8 +37269,7 @@
       ],
       "aliases": [
         "vanilla cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-vanilla-cream-love",
@@ -37360,7 +37282,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-love-sweet",
       "boxId": "alt-19",
       "slot": 3,
       "row": 1,
@@ -37373,8 +37295,7 @@
       ],
       "aliases": [
         "vanilla cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-vanilla-cream-star",
@@ -37387,7 +37308,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-star-sweet",
       "boxId": "alt-19",
       "slot": 4,
       "row": 1,
@@ -37400,8 +37321,7 @@
       ],
       "aliases": [
         "vanilla cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-vanilla-cream-clover",
@@ -37414,7 +37334,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-clover-sweet",
       "boxId": "alt-19",
       "slot": 5,
       "row": 1,
@@ -37427,8 +37347,7 @@
       ],
       "aliases": [
         "vanilla cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-vanilla-cream-flower",
@@ -37441,7 +37360,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-flower-sweet",
       "boxId": "alt-19",
       "slot": 6,
       "row": 1,
@@ -37454,8 +37373,7 @@
       ],
       "aliases": [
         "vanilla cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-vanilla-cream-ribbon",
@@ -37468,7 +37386,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-vanilla-cream-ribbon-sweet",
       "boxId": "alt-19",
       "slot": 7,
       "row": 2,
@@ -37481,8 +37399,7 @@
       ],
       "aliases": [
         "vanilla cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-strawberry",
@@ -37495,7 +37412,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-strawberry-sweet",
       "boxId": "alt-19",
       "slot": 8,
       "row": 2,
@@ -37508,8 +37425,7 @@
       ],
       "aliases": [
         "ruby cream strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-berry",
@@ -37522,7 +37438,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-berry-sweet",
       "boxId": "alt-19",
       "slot": 9,
       "row": 2,
@@ -37535,8 +37451,7 @@
       ],
       "aliases": [
         "ruby cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-love",
@@ -37549,7 +37464,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-love-sweet",
       "boxId": "alt-19",
       "slot": 10,
       "row": 2,
@@ -37562,8 +37477,7 @@
       ],
       "aliases": [
         "ruby cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-star",
@@ -37576,7 +37490,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-star-sweet",
       "boxId": "alt-19",
       "slot": 11,
       "row": 2,
@@ -37589,8 +37503,7 @@
       ],
       "aliases": [
         "ruby cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-clover",
@@ -37603,7 +37516,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-clover-sweet",
       "boxId": "alt-19",
       "slot": 12,
       "row": 2,
@@ -37616,8 +37529,7 @@
       ],
       "aliases": [
         "ruby cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-flower",
@@ -37630,7 +37542,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-flower-sweet",
       "boxId": "alt-19",
       "slot": 13,
       "row": 3,
@@ -37643,8 +37555,7 @@
       ],
       "aliases": [
         "ruby cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-cream-ribbon",
@@ -37657,7 +37568,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-cream-ribbon-sweet",
       "boxId": "alt-19",
       "slot": 14,
       "row": 3,
@@ -37670,8 +37581,7 @@
       ],
       "aliases": [
         "ruby cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-strawberry",
@@ -37684,7 +37594,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-strawberry-sweet",
       "boxId": "alt-19",
       "slot": 15,
       "row": 3,
@@ -37697,8 +37607,7 @@
       ],
       "aliases": [
         "matcha cream strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-berry",
@@ -37711,7 +37620,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-berry-sweet",
       "boxId": "alt-19",
       "slot": 16,
       "row": 3,
@@ -37724,8 +37633,7 @@
       ],
       "aliases": [
         "matcha cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-love",
@@ -37738,7 +37646,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-love-sweet",
       "boxId": "alt-19",
       "slot": 17,
       "row": 3,
@@ -37751,8 +37659,7 @@
       ],
       "aliases": [
         "matcha cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-star",
@@ -37765,7 +37672,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-star-sweet",
       "boxId": "alt-19",
       "slot": 18,
       "row": 3,
@@ -37778,8 +37685,7 @@
       ],
       "aliases": [
         "matcha cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-clover",
@@ -37792,7 +37698,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-clover-sweet",
       "boxId": "alt-19",
       "slot": 19,
       "row": 4,
@@ -37805,8 +37711,7 @@
       ],
       "aliases": [
         "matcha cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-flower",
@@ -37819,7 +37724,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-flower-sweet",
       "boxId": "alt-19",
       "slot": 20,
       "row": 4,
@@ -37832,8 +37737,7 @@
       ],
       "aliases": [
         "matcha cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-matcha-cream-ribbon",
@@ -37846,7 +37750,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-matcha-cream-ribbon-sweet",
       "boxId": "alt-19",
       "slot": 21,
       "row": 4,
@@ -37859,8 +37763,7 @@
       ],
       "aliases": [
         "matcha cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-strawberry",
@@ -37873,7 +37776,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-strawberry-sweet",
       "boxId": "alt-19",
       "slot": 22,
       "row": 4,
@@ -37886,8 +37789,7 @@
       ],
       "aliases": [
         "mint cream strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-berry",
@@ -37900,7 +37802,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-berry-sweet",
       "boxId": "alt-19",
       "slot": 23,
       "row": 4,
@@ -37913,8 +37815,7 @@
       ],
       "aliases": [
         "mint cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-love",
@@ -37927,7 +37828,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-love-sweet",
       "boxId": "alt-19",
       "slot": 24,
       "row": 4,
@@ -37940,8 +37841,7 @@
       ],
       "aliases": [
         "mint cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-star",
@@ -37954,7 +37854,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-star-sweet",
       "boxId": "alt-19",
       "slot": 25,
       "row": 5,
@@ -37967,8 +37867,7 @@
       ],
       "aliases": [
         "mint cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-clover",
@@ -37981,7 +37880,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-clover-sweet",
       "boxId": "alt-19",
       "slot": 26,
       "row": 5,
@@ -37994,8 +37893,7 @@
       ],
       "aliases": [
         "mint cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-flower",
@@ -38008,7 +37906,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-flower-sweet",
       "boxId": "alt-19",
       "slot": 27,
       "row": 5,
@@ -38021,8 +37919,7 @@
       ],
       "aliases": [
         "mint cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-mint-cream-ribbon",
@@ -38035,7 +37932,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-mint-cream-ribbon-sweet",
       "boxId": "alt-19",
       "slot": 28,
       "row": 5,
@@ -38048,8 +37945,7 @@
       ],
       "aliases": [
         "mint cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-strawberry",
@@ -38062,7 +37958,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-strawberry-sweet",
       "boxId": "alt-19",
       "slot": 29,
       "row": 5,
@@ -38075,8 +37971,7 @@
       ],
       "aliases": [
         "lemon cream strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-berry",
@@ -38089,7 +37984,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-berry-sweet",
       "boxId": "alt-19",
       "slot": 30,
       "row": 5,
@@ -38102,8 +37997,7 @@
       ],
       "aliases": [
         "lemon cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-love",
@@ -38116,7 +38010,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-love-sweet",
       "boxId": "alt-20",
       "slot": 1,
       "row": 1,
@@ -38129,8 +38023,7 @@
       ],
       "aliases": [
         "lemon cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-star",
@@ -38143,7 +38036,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-star-sweet",
       "boxId": "alt-20",
       "slot": 2,
       "row": 1,
@@ -38156,8 +38049,7 @@
       ],
       "aliases": [
         "lemon cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-clover",
@@ -38170,7 +38062,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-clover-sweet",
       "boxId": "alt-20",
       "slot": 3,
       "row": 1,
@@ -38183,8 +38075,7 @@
       ],
       "aliases": [
         "lemon cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-flower",
@@ -38197,7 +38088,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-flower-sweet",
       "boxId": "alt-20",
       "slot": 4,
       "row": 1,
@@ -38210,8 +38101,7 @@
       ],
       "aliases": [
         "lemon cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-lemon-cream-ribbon",
@@ -38224,7 +38114,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-lemon-cream-ribbon-sweet",
       "boxId": "alt-20",
       "slot": 5,
       "row": 1,
@@ -38237,8 +38127,7 @@
       ],
       "aliases": [
         "lemon cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-strawberry",
@@ -38251,7 +38140,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-strawberry-sweet",
       "boxId": "alt-20",
       "slot": 6,
       "row": 1,
@@ -38264,8 +38153,7 @@
       ],
       "aliases": [
         "salted cream strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-berry",
@@ -38278,7 +38166,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-berry-sweet",
       "boxId": "alt-20",
       "slot": 7,
       "row": 2,
@@ -38291,8 +38179,7 @@
       ],
       "aliases": [
         "salted cream berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-love",
@@ -38305,7 +38192,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-love-sweet",
       "boxId": "alt-20",
       "slot": 8,
       "row": 2,
@@ -38318,8 +38205,7 @@
       ],
       "aliases": [
         "salted cream love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-star",
@@ -38332,7 +38218,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-star-sweet",
       "boxId": "alt-20",
       "slot": 9,
       "row": 2,
@@ -38345,8 +38231,7 @@
       ],
       "aliases": [
         "salted cream star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-clover",
@@ -38359,7 +38244,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-clover-sweet",
       "boxId": "alt-20",
       "slot": 10,
       "row": 2,
@@ -38372,8 +38257,7 @@
       ],
       "aliases": [
         "salted cream clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-flower",
@@ -38386,7 +38270,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-flower-sweet",
       "boxId": "alt-20",
       "slot": 11,
       "row": 2,
@@ -38399,8 +38283,7 @@
       ],
       "aliases": [
         "salted cream flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-salted-cream-ribbon",
@@ -38413,7 +38296,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-salted-cream-ribbon-sweet",
       "boxId": "alt-20",
       "slot": 12,
       "row": 2,
@@ -38426,8 +38309,7 @@
       ],
       "aliases": [
         "salted cream ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-strawberry",
@@ -38440,7 +38322,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-strawberry-sweet",
       "boxId": "alt-20",
       "slot": 13,
       "row": 3,
@@ -38453,8 +38335,7 @@
       ],
       "aliases": [
         "ruby swirl strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-berry",
@@ -38467,7 +38348,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-berry-sweet",
       "boxId": "alt-20",
       "slot": 14,
       "row": 3,
@@ -38480,8 +38361,7 @@
       ],
       "aliases": [
         "ruby swirl berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-love",
@@ -38494,7 +38374,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-love-sweet",
       "boxId": "alt-20",
       "slot": 15,
       "row": 3,
@@ -38507,8 +38387,7 @@
       ],
       "aliases": [
         "ruby swirl love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-star",
@@ -38521,7 +38400,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-star-sweet",
       "boxId": "alt-20",
       "slot": 16,
       "row": 3,
@@ -38534,8 +38413,7 @@
       ],
       "aliases": [
         "ruby swirl star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-clover",
@@ -38548,7 +38426,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-clover-sweet",
       "boxId": "alt-20",
       "slot": 17,
       "row": 3,
@@ -38561,8 +38439,7 @@
       ],
       "aliases": [
         "ruby swirl clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-flower",
@@ -38575,7 +38452,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-flower-sweet",
       "boxId": "alt-20",
       "slot": 18,
       "row": 3,
@@ -38588,8 +38465,7 @@
       ],
       "aliases": [
         "ruby swirl flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-ruby-swirl-ribbon",
@@ -38602,7 +38478,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-ruby-swirl-ribbon-sweet",
       "boxId": "alt-20",
       "slot": 19,
       "row": 4,
@@ -38615,8 +38491,7 @@
       ],
       "aliases": [
         "ruby swirl ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-strawberry",
@@ -38629,7 +38504,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-strawberry-sweet",
       "boxId": "alt-20",
       "slot": 20,
       "row": 4,
@@ -38642,8 +38517,7 @@
       ],
       "aliases": [
         "caramel swirl strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-berry",
@@ -38656,7 +38530,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-berry-sweet",
       "boxId": "alt-20",
       "slot": 21,
       "row": 4,
@@ -38669,8 +38543,7 @@
       ],
       "aliases": [
         "caramel swirl berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-love",
@@ -38683,7 +38556,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-love-sweet",
       "boxId": "alt-20",
       "slot": 22,
       "row": 4,
@@ -38696,8 +38569,7 @@
       ],
       "aliases": [
         "caramel swirl love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-star",
@@ -38710,7 +38582,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-star-sweet",
       "boxId": "alt-20",
       "slot": 23,
       "row": 4,
@@ -38723,8 +38595,7 @@
       ],
       "aliases": [
         "caramel swirl star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-clover",
@@ -38737,7 +38608,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-clover-sweet",
       "boxId": "alt-20",
       "slot": 24,
       "row": 4,
@@ -38750,8 +38621,7 @@
       ],
       "aliases": [
         "caramel swirl clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-flower",
@@ -38764,7 +38634,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-flower-sweet",
       "boxId": "alt-20",
       "slot": 25,
       "row": 5,
@@ -38777,8 +38647,7 @@
       ],
       "aliases": [
         "caramel swirl flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-caramel-swirl-ribbon",
@@ -38791,7 +38660,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-caramel-swirl-ribbon-sweet",
       "boxId": "alt-20",
       "slot": 26,
       "row": 5,
@@ -38804,8 +38673,7 @@
       ],
       "aliases": [
         "caramel swirl ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-strawberry",
@@ -38818,7 +38686,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-strawberry-sweet",
       "boxId": "alt-20",
       "slot": 27,
       "row": 5,
@@ -38831,8 +38699,7 @@
       ],
       "aliases": [
         "rainbow swirl strawberry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-berry",
@@ -38845,7 +38712,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-berry-sweet",
       "boxId": "alt-20",
       "slot": 28,
       "row": 5,
@@ -38858,8 +38725,7 @@
       ],
       "aliases": [
         "rainbow swirl berry"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-love",
@@ -38872,7 +38738,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-love-sweet",
       "boxId": "alt-20",
       "slot": 29,
       "row": 5,
@@ -38885,8 +38751,7 @@
       ],
       "aliases": [
         "rainbow swirl love"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-star",
@@ -38899,7 +38764,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-star-sweet",
       "boxId": "alt-20",
       "slot": 30,
       "row": 5,
@@ -38912,8 +38777,7 @@
       ],
       "aliases": [
         "rainbow swirl star"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-clover",
@@ -38926,7 +38790,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-clover-sweet",
       "boxId": "alt-21",
       "slot": 1,
       "row": 1,
@@ -38939,8 +38803,7 @@
       ],
       "aliases": [
         "rainbow swirl clover"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-flower",
@@ -38953,7 +38816,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-flower-sweet",
       "boxId": "alt-21",
       "slot": 2,
       "row": 1,
@@ -38966,8 +38829,7 @@
       ],
       "aliases": [
         "rainbow swirl flower"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     },
     {
       "id": "0869-rainbow-swirl-ribbon",
@@ -38980,7 +38842,7 @@
       "types": [
         "fairy"
       ],
-      "spriteId": 869,
+      "spriteId": "869-rainbow-swirl-ribbon-sweet",
       "boxId": "alt-21",
       "slot": 3,
       "row": 1,
@@ -38993,8 +38855,7 @@
       ],
       "aliases": [
         "rainbow swirl ribbon"
-      ],
-      "spriteNote": "No dedicated HOME sprite in PokeAPI/sprites; using alcremie."
+      ]
     }
   ]
 }
