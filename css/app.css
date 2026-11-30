@@ -93,6 +93,16 @@ body {
   padding: 1.1rem 1.15rem 1.2rem;
 }
 
+.box-card {
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.box-card .card-body {
+  padding: 0.75rem 0.8rem 0.8rem;
+}
+
 .progress-count {
   font-size: 1.15rem;
   font-weight: 700;
@@ -332,10 +342,11 @@ body {
 
 .box-header {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto auto auto;
+  justify-content: start;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.55rem;
 }
 
 .box-menu {
@@ -486,8 +497,10 @@ body {
 }
 
 .box-tray {
+  width: fit-content;
+  max-width: 100%;
   border-radius: 22px;
-  padding: 0.85rem;
+  padding: 0.55rem;
   background:
     radial-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px),
     linear-gradient(180deg, #fbfffe, #f3faf8);
@@ -496,9 +509,14 @@ body {
 }
 
 .box-grid {
+  --slot-gap: 0.35rem;
+  /* Five rows of sprite + dex + name + form stay inside a short desktop window. */
+  --slot-size: clamp(2.35rem, (100dvh - 35.6rem) / 5, 5.5rem);
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: var(--slot-gap);
+  width: calc(6 * var(--slot-size) + 5 * var(--slot-gap));
+  max-width: 100%;
 }
 
 .slot {
@@ -508,9 +526,9 @@ body {
   align-items: center;
   justify-content: flex-start;
   min-width: 0;
-  padding: 0.3rem 0.15rem 0.4rem;
+  padding: 0.16rem 0.08rem 0.22rem;
   border: 1.5px solid #d7e8e4;
-  border-radius: 16px;
+  border-radius: 12px;
   background: linear-gradient(180deg, #ffffff, #f7fbfa);
   box-shadow: inset 0 1px 0 #fff, 0 6px 14px rgba(20, 60, 58, 0.05);
   color: inherit;
@@ -573,24 +591,24 @@ body {
 
 .slot-dex {
   display: block;
-  font-size: 0.68rem;
-  line-height: 1.1;
+  font-size: 0.62rem;
+  line-height: 1.05;
 }
 
 .slot-name,
 .slot-form {
   display: none;
   overflow: hidden;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.05;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .slot-form {
   color: var(--home-muted);
-  font-size: 0.64rem;
+  font-size: 0.58rem;
   font-weight: 700;
 }
 
@@ -869,12 +887,12 @@ body {
   }
 
   .box-grid {
-    gap: 0.32rem;
+    --slot-gap: 0.28rem;
   }
 
   .slot {
-    border-radius: 12px;
-    padding: 0.15rem 0.05rem 0.25rem;
+    border-radius: 10px;
+    padding: 0.1rem 0.04rem 0.16rem;
   }
 
   .progress-tools {
@@ -890,12 +908,21 @@ body {
 }
 
 @media (min-width: 768px) {
-  .box-grid {
-    gap: 0.7rem;
+  .slot {
+    border-radius: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .row > #box-root {
+    flex: 0 0 auto;
+    width: auto;
   }
 
-  .slot {
-    border-radius: 18px;
+  .row > .detail-column {
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
   }
 }
 
