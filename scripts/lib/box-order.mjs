@@ -9,7 +9,7 @@
  *     1. Regional forms, one region at a time: Alolan, Galarian, Hisuian, Paldean.
  *        Each region walks dexData and keeps species whose flag is true. A new box
  *        opens every 30 forms, and the next region always starts a new box.
- *     2. Gender-specific forms. Each flagged species contributes Male then Female.
+ *     2. Gender forms. Each flagged species contributes Male then Female.
  *        Sneasel (#215) contributes four: Male, Female, Hisuian Male, Hisuian Female.
  *        A new box opens whenever the running count is divisible by 30.
  *     3. Other alt forms (`alts`), skipping Unown (#201), Vivillon (#666), and
@@ -18,6 +18,10 @@
  *        (`dexData[dexID]` in printDex.js).
  *     4. Species boxes, in this order: Unown, Vivillon, then Alcremie.
  *        Alcremie (non-shiny) is `flavors × toppings` in the array order in the reference.
+ *
+ * Display labels follow those sections. A section that fills more than one box
+ * is numbered (`Gender Forms 1`, `Alt Forms 1`, `Alcremie Forms 1`). A section
+ * that fits in one box keeps its name (`Alolan Forms`, `Unown Forms`).
  *
  * Shiny boxes repeat the same order and are not part of this tracker.
  * Mega Evolution and Gigantamax flags are stored on dexData but printDex.js never
@@ -49,6 +53,23 @@ function slot(pokemon, extra) {
     speciesSlug: pokemon.name,
     ...extra,
   };
+}
+
+// Number a section only after empty trailing boxes are dropped, so a section
+// that still fits in one box keeps a single name.
+function withDisplayLabels(boxes) {
+  const totals = new Map();
+  for (const box of boxes) {
+    if (box.section === "national") continue;
+    totals.set(box.section, (totals.get(box.section) ?? 0) + 1);
+  }
+  const index = new Map();
+  return boxes.map((box) => {
+    if ((totals.get(box.section) ?? 0) < 2) return box;
+    const next = (index.get(box.section) ?? 0) + 1;
+    index.set(box.section, next);
+    return { ...box, label: `${box.label} ${next}` };
+  });
 }
 
 export function layoutFromDexData(dexData) {
@@ -103,7 +124,7 @@ export function layoutFromDexData(dexData) {
   }
 
   let genderCount = 0;
-  current = open("gender", "Gender-Specific Forms");
+  current = open("gender", "Gender Forms");
   for (const pokemon of dexData) {
     if (!pokemon.gender) continue;
     const dexId = Number(pokemon.id);
@@ -131,7 +152,7 @@ export function layoutFromDexData(dexData) {
       );
     }
     genderCount += genders.length;
-    if (genderCount % 30 === 0) current = open("gender", "Gender-Specific Forms");
+    if (genderCount % 30 === 0) current = open("gender", "Gender Forms");
   }
 
   const speciesSkip = new Set(SPECIES_BOXES);
@@ -201,7 +222,7 @@ export function layoutFromDexData(dexData) {
     }
   }
 
-  return boxes.filter((box) => box.slots.length > 0);
+  return withDisplayLabels(boxes.filter((box) => box.slots.length > 0));
 }
 
 export function flattenLayout(boxes) {

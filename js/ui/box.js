@@ -25,9 +25,9 @@ function spaceTile(box, entries, currentBoxId, mode) {
   const tip = count ? `${range} · ${count}` : range;
   const name = spaceTileName(box, mode);
   const kind = box.group === "alt" ? "is-alt" : "";
-  const aria = shiny
+  const aria = shiny || box.group === "alt"
     ? (count ? `${boxHeading(box, mode)}, ${count} caught` : boxHeading(box, mode))
-    : (box.group === "alt" ? `Alt box ${box.number}, ${tip}` : `Box ${box.number}, ${tip}`);
+    : `Box ${box.number}, ${tip}`;
   return `
     <button type="button" class="space-tile${current ? " is-current" : ""}${progress ? "" : " is-pending"} ${kind}" data-box-id="${escapeHtml(box.id)}" title="${escapeHtml(tip)}" aria-current="${current ? "true" : "false"}" aria-label="${escapeHtml(aria)}">
       <span class="space-tile-num">${escapeHtml(name)}</span>
@@ -51,7 +51,8 @@ function spaceRuns(space, entries, currentBoxId, mode) {
       const label = run.group === "alt" ? `<p class="space-alt-label">${section}</p>` : "";
       const tiles = run.boxes.map((box) => spaceTile(box, entries, currentBoxId, mode)).join("");
       const groupLabel = run.group === "alt" ? `${section} boxes` : (shiny ? "Shiny National Dex boxes" : "National Dex boxes");
-      return `${label}<div class="space-grid" role="group" aria-label="${groupLabel}">${tiles}</div>`;
+      const gridClass = run.group === "alt" ? "space-grid is-alt" : "space-grid";
+      return `${label}<div class="${gridClass}" role="group" aria-label="${groupLabel}">${tiles}</div>`;
     })
     .join("");
 }
