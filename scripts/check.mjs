@@ -35,6 +35,7 @@ import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
 import { boxHeading, boxIdOfView, boxTitle, buildBoxSpaces, spaceIndexForView, spaceLabel, spaceTileName, variantOfView, viewIdFor } from "../js/model/spaces.js";
 import { scrubPreferences } from "../js/state/store.js";
 import { BOX_ICONS, boxMenuHtml, nextGridOffset } from "../js/ui/box-menu.js";
+import { renderDetail } from "../js/ui/detail.js";
 import { progressPhrase } from "../js/ui/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -202,6 +203,21 @@ expect(bulbasaurPlace.boxName === "0001 - 0030" && bulbasaurPlace.place === "Row
 const shinyEkans = locationDetail(box1, 23, "shiny");
 expect(shinyEkans.boxName === "S 0001-0030" && shinyEkans.place === "Row 4, Col 5 · Slot 23", "shiny detail box location");
 expect(locationDetail(alt1, 17).boxName === "Alolan Forms" && locationDetail(alt1, 17, "shiny").boxName === "S Alolan Forms", "alt detail box location uses the box name");
+const gameById = new Map(games.games.map((game) => [game.id, game]));
+function detailHtml(entry) {
+  return renderDetail({
+    ...entry,
+    box: boxById.get(entry.boxId),
+    gamesResolved: entry.games.map((id) => gameById.get(id)).filter(Boolean),
+  });
+}
+const bulbasaurDetail = detailHtml(dex.entries.find((entry) => entry.id === "0001"));
+const celebiDetail = detailHtml(dex.entries.find((entry) => entry.id === "0251"));
+expect(bulbasaurDetail.includes("<h3>Box location</h3>") && bulbasaurDetail.includes("<h3>Catchable on</h3>"), "catchable heading uses the box location heading");
+expect(!bulbasaurDetail.includes("Catchable on:") && !bulbasaurDetail.includes("catchable-label"), "catchable heading has no colon and no separate class");
+expect(celebiDetail.includes("<h3>Catchable on</h3>") && !celebiDetail.includes("catchable-label"), "empty catchable state uses the same heading");
+const detailCss = await readFile(join(root, "css/app.css"), "utf8");
+expect(!detailCss.includes("catchable-label"), "catchable heading reuses the box location heading style");
 const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);
