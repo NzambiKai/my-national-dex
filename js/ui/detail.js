@@ -25,7 +25,7 @@ function gamesSection(entry) {
   if (entry.gamesResolved.length === 0) {
     return `
       <section class="detail-section">
-        <h3>Catchable on Nintendo Switch</h3>
+        <h3 class="catchable-label">Catchable on:</h3>
         <div class="unavailable">
           <strong>Not currently catchable in any Nintendo Switch main-series game.</strong>
           ${entry.availabilityNote ? `<p>${escapeHtml(entry.availabilityNote)}</p>` : ""}
@@ -36,7 +36,7 @@ function gamesSection(entry) {
 
   return `
     <section class="detail-section">
-      <h3>Catchable on Nintendo Switch</h3>
+      <h3 class="catchable-label">Catchable on:</h3>
       <div class="game-list">${entry.gamesResolved.map(gamePill).join("")}</div>
       ${entry.availabilityNote ? `<p class="detail-note">${escapeHtml(entry.availabilityNote)}</p>` : ""}
     </section>

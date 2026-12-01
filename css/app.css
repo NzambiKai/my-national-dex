@@ -699,6 +699,10 @@ body {
   color: var(--home-muted);
 }
 
+.detail-section h3.catchable-label {
+  text-transform: none;
+}
+
 .location-callout {
   display: flex;
   flex-direction: column;
