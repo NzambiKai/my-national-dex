@@ -28,7 +28,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./lib/csv.mjs";
 import { entryId } from "./lib/entry-id.mjs";
 import { buildFrlgAvailability } from "./lib/frlg.mjs";
-import { assignGames } from "./lib/games.mjs";
+import { assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
@@ -130,15 +130,6 @@ function unionSprites(maps) {
     }
   }
   return map;
-}
-
-function imageNumbers(html) {
-  const numbers = new Set();
-  for (const match of html.matchAll(/\/small\/(\d{3,4})(?:-[a-z0-9]+)?\.png/g)) {
-    const dex = Number(match[1]);
-    if (dex >= 1 && dex <= 1025) numbers.add(dex);
-  }
-  return numbers;
 }
 
 function exclusiveMap(html) {
@@ -272,10 +263,14 @@ async function loadSources() {
     ["v", exclusiveMap(sectionByTitle(html.svEx, /Violet/))],
   ]);
 
-  const sinnoh = imageNumbers(html.bdspSinnoh);
-  const other = imageNumbers(html.bdspOther);
-  const transfer = imageNumbers(html.bdspTransfer);
-  const unobtainable = imageNumbers(html.bdspUnobtainable);
+  // Transfer-only and unobtainable pages now use icon sprites. Form suffixes
+  // stay out of this set so an Alolan or Galarian icon does not drop the
+  // base species. Mythicals that these pages still call available are
+  // removed by the mythical rule in assignGames.
+  const sinnoh = baseDexesFromSprites(html.bdspSinnoh);
+  const other = baseDexesFromSprites(html.bdspOther);
+  const transfer = baseDexesFromSprites(html.bdspTransfer);
+  const unobtainable = baseDexesFromSprites(html.bdspUnobtainable);
   const bdsp = new Set([...sinnoh, ...other].filter((dex) => !transfer.has(dex) && !unobtainable.has(dex)));
 
   const regional = new Map([

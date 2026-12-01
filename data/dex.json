@@ -4438,14 +4438,9 @@
       "slot": 1,
       "row": 1,
       "column": 1,
-      "games": [
-        "lgp",
-        "lge",
-        "bd",
-        "sp"
-      ],
+      "games": [],
       "aliases": [],
-      "availabilityNote": "In Let's Go, Mew is obtained from a Poké Ball Plus."
+      "availabilityNote": "Mew is not caught in a Nintendo Switch game. Let's Go only redeems it from a Poké Ball Plus, and Brilliant Diamond and Shining Pearl require save data from Let's Go."
     },
     {
       "id": "0152",
@@ -7073,11 +7068,9 @@
       "slot": 11,
       "row": 2,
       "column": 5,
-      "games": [
-        "bd",
-        "sp"
-      ],
-      "aliases": []
+      "games": [],
+      "aliases": [],
+      "availabilityNote": "Celebi is not catchable in a Nintendo Switch game. Brilliant Diamond and Shining Pearl only receive it by transfer, and its other distributions are events."
     },
     {
       "id": "0252",
@@ -10441,11 +10434,9 @@
       "slot": 25,
       "row": 5,
       "column": 1,
-      "games": [
-        "bd",
-        "sp"
-      ],
-      "aliases": []
+      "games": [],
+      "aliases": [],
+      "availabilityNote": "Jirachi is not catchable in a Nintendo Switch game. Brilliant Diamond and Shining Pearl require save data from Sword or Shield."
     },
     {
       "id": "0386",
@@ -13164,8 +13155,6 @@
       "row": 2,
       "column": 4,
       "games": [
-        "bd",
-        "sp",
         "la"
       ],
       "aliases": []
@@ -13187,11 +13176,9 @@
       "row": 2,
       "column": 5,
       "games": [
-        "la",
         "za"
       ],
-      "aliases": [],
-      "availabilityNote": "In Legends: Arceus this Pokémon is a save-data bonus from Brilliant Diamond, Shining Pearl, or Sword and Shield. It is not in the Brilliant Diamond or Shining Pearl dex as a catch."
+      "aliases": []
     },
     {
       "id": "0492",
@@ -13209,11 +13196,9 @@
       "slot": 12,
       "row": 2,
       "column": 6,
-      "games": [
-        "la"
-      ],
+      "games": [],
       "aliases": [],
-      "availabilityNote": "In Legends: Arceus this Pokémon is a save-data bonus from Brilliant Diamond, Shining Pearl, or Sword and Shield. It is not in the Brilliant Diamond or Shining Pearl dex as a catch."
+      "availabilityNote": "Shaymin is not catchable in a Nintendo Switch game. Legends: Arceus requires save data from Sword or Shield, and Brilliant Diamond and Shining Pearl require Oak's Letter."
     },
     {
       "id": "0493",
@@ -16811,6 +16796,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "sw",
+        "sh",
         "za"
       ],
       "aliases": []
@@ -16833,6 +16820,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "s",
+        "v",
         "za"
       ],
       "aliases": []
@@ -33718,12 +33707,11 @@
       "slot": 3,
       "row": 1,
       "column": 3,
-      "games": [
-        "la"
-      ],
+      "games": [],
       "aliases": [
         "land"
-      ]
+      ],
+      "availabilityNote": "Shaymin is not catchable in a Nintendo Switch game. Legends: Arceus requires save data from Sword or Shield, and Brilliant Diamond and Shining Pearl require Oak's Letter."
     },
     {
       "id": "0492-sky",
@@ -33742,12 +33730,11 @@
       "slot": 4,
       "row": 1,
       "column": 4,
-      "games": [
-        "la"
-      ],
+      "games": [],
       "aliases": [
         "sky"
-      ]
+      ],
+      "availabilityNote": "Shaymin is not catchable in a Nintendo Switch game. Legends: Arceus requires save data from Sword or Shield, and Brilliant Diamond and Shining Pearl require Oak's Letter."
     },
     {
       "id": "0550-red-striped",
@@ -34192,6 +34179,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "sw",
+        "sh",
         "za"
       ],
       "aliases": [
@@ -34216,6 +34205,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "sw",
+        "sh",
         "za"
       ],
       "aliases": [

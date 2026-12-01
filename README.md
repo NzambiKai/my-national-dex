@@ -19,6 +19,8 @@ Each row has its National Dex number, name, form label, types, Box / Row / Col /
 
 FireRed and LeafGreen are decided when the catalog is built, from PokéAPI's encounter rows for those two versions. A base form is listed when that version has an in-game encounter (wild, static, gift, gift egg, or NPC trade), or when it evolves from one of those by a method those games can perform. Trade evolutions count. Evolutions that need a clock do not, so Espeon and Umbreon are omitted, and evolutions introduced after Generation 3 are omitted. The Sun Stone is obtainable in Ruin Valley, so Bellossom is listed on the version that has Gloom. Event-ticket Pokémon and the Altering Cave Mystery Gift spawns are omitted. Regional forms, gender forms, and other alternate forms are omitted. Unown's letters are included, because every letter is obtainable in both games.
 
+A mythical is listed only where that game has a permanent in-game method. Membership in a Pokédex, a game index, or an available-Pokémon sprite list does not count, and neither do event distributions, save-data bonuses from other games, or transfers. Celebi is transfer-only in Brilliant Diamond and Shining Pearl. Mew, Jirachi, and Shaymin are save-data or event methods. Manaphy and Arceus stay in Legends: Arceus, Keldeo is the Crown Tundra static, Meloetta is the Coastal Biome gift, Pecharunt is the Mochi Mayhem epilogue, and the permanent Mega Dimension missions stay in Legends: Z-A.
+
 ## Caught list
 
 `data/collection.json` holds two lists of ids from `data/dex.json`:

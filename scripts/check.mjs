@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
 import { buildFrlgAvailability } from "./lib/frlg.mjs";
-import { GAME_ORDER, assignGames } from "./lib/games.mjs";
+import { GAME_ORDER, assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
@@ -360,6 +360,18 @@ expect(byId.get("1009").games.length === 0 && byId.get("1009").availabilityNote,
 expect(byId.get("1010").games.length === 0, "Iron Leaves is not currently catchable");
 expect(byId.get("0037-alola").games.includes("la"), "Alolan Vulpix is obtainable in Hisui");
 expect(byId.get("0077-galar").games.join() === "sh", "Galarian Ponyta is Shield only");
+expect(!byId.get("0251").games.includes("bd") && !byId.get("0251").games.includes("sp") && byId.get("0251").games.length === 0, "Celebi has no Brilliant Diamond or Shining Pearl");
+expect(byId.get("0151").games.length === 0 && byId.get("0385").games.length === 0, "Mew and Jirachi are not save-data or Poké Ball Plus catches");
+expect(byId.get("0490").games.join() === "la" && byId.get("0489").games.join() === "la" && byId.get("0493").games.join() === "la", "Manaphy, Phione, and Arceus stay in Legends: Arceus");
+expect(byId.get("0491").games.join() === "za" && !byId.get("0491").availabilityNote, "Darkrai is the Mega Dimension static, not the Legends: Arceus save-data bonus");
+expect(["0492", "0492-land", "0492-sky"].every((id) => byId.get(id).games.length === 0 && byId.get(id).availabilityNote), "Shaymin forms are not the save-data encounter");
+expect(["0647", "0647-ordinary", "0647-resolute"].every((id) => byId.get(id).games.join() === "sw,sh,za"), "Keldeo is caught in Crown Tundra and Mega Dimension");
+expect(byId.get("0648").games.join() === "s,v,za", "Meloetta is caught in the Coastal Biome and Mega Dimension");
+expect(byId.get("1025").games.join() === "s,v", "Pecharunt stays in the Scarlet and Violet epilogue");
+expect(byId.get("0801").games.join() === "za" && byId.get("0801-original").games.length === 0, "Magearna Original Color stays transfer-only");
+expect(!byId.get("0808").games.includes("lgp") && byId.get("0808").games.join() === "za" && byId.get("0809").games.join() === "za", "Meltan and Melmetal stay in Legends: Z-A");
+expect(["0386", "0494", "0719", "0807", "0893"].every((id) => byId.get(id).games.length === 0), "event-only mythicals stay uncatchable");
+expect(byId.get("0001").games.includes("bd") && byId.get("0001").games.includes("sp"), "Bulbasaur is still caught in Brilliant Diamond and Shining Pearl");
 
 expect(caughtIn({ caught: true, shinyCaught: false }, "normal") && !caughtIn({ caught: true, shinyCaught: false }, "shiny"), "shiny mode reads shinyCaught");
 expect(caughtIn({ caught: false, shinyCaught: true }, "shiny") && !caughtIn({ caught: false, shinyCaught: true }, "normal"), "normal mode ignores shinyCaught");
@@ -590,6 +602,47 @@ expect(assigned({ nationalDex: 37, kind: "regional", region: "alola", speciesSlu
 expect(assigned({ nationalDex: 25, kind: "gender", gender: "female", speciesSlug: "pikachu", formSuffix: "-female", formLabel: "Female" }) === "", "assignGames skips gender forms");
 expect(assigned({ nationalDex: 201, kind: "variant", speciesSlug: "unown", formSuffix: "-em", formLabel: "!" }) === "fr,lg", "assignGames lists every Unown letter");
 expect(!assignGames({ nationalDex: 25, kind: "variant", speciesSlug: "pikachu", formSuffix: "-alolan-cap", formLabel: "Alolan Cap" }, frlgSources).games.includes("fr"), "cap Pikachu is not a FireRed form");
+
+const spritePage = [
+  '<img src="/swordshield/pokemon/small/251.png">',
+  '<img src="/pokedex-swsh/icon/251.png">',
+  '<img src="/pokedex-swsh/icon/490.png">',
+  '<img src="/pokedex-sm/icon/019-a.png">',
+  '<img src="/pokedex-swsh/icon/144-g.png">',
+].join("");
+expect([...baseDexesFromSprites(spritePage)].sort((a, b) => a - b).join() === "251,490", "sprite dexes include icon paths and skip form suffixes");
+const bdspAvailable = new Set([
+  ...baseDexesFromSprites("/small/001.png /small/490.png"),
+  ...baseDexesFromSprites("/small/151.png /small/251.png /small/385.png"),
+]);
+const bdspExcluded = new Set([
+  ...baseDexesFromSprites("/pokedex-swsh/icon/251.png /pokedex-swsh/icon/386.png /pokedex-swsh/icon/489.png /pokedex-swsh/icon/490.png"),
+  ...baseDexesFromSprites("/pokedex-swsh/icon/019-a.png"),
+]);
+for (const dex of bdspExcluded) bdspAvailable.delete(dex);
+expect(!bdspAvailable.has(251) && !bdspAvailable.has(490) && bdspAvailable.has(1) && bdspAvailable.has(151) && bdspAvailable.has(385), "transfer icons leave the Brilliant Diamond set without dropping base species");
+
+const mythicalSources = emptyGameSources(new Map());
+mythicalSources.bdsp = new Set([151, 251, 385, 490]);
+mythicalSources.lg = new Set([151]);
+mythicalSources.hisui = new Set([489, 490, 491, 492, 493]);
+mythicalSources.hisuiSprites = new Map([
+  [489, new Set([""])],
+  [490, new Set([""])],
+  [491, new Set([""])],
+  [492, new Set([""])],
+  [493, new Set([""])],
+]);
+const mythicalGames = (slot) => assignGames(slot, mythicalSources);
+expect(mythicalGames({ nationalDex: 251, kind: "standard", speciesSlug: "celebi" }).games.join() === "", "Celebi is not catchable from the Brilliant Diamond sprite list");
+expect(mythicalGames({ nationalDex: 151, kind: "standard", speciesSlug: "mew" }).games.join() === "", "Mew's Poké Ball Plus and save-data methods are not catches");
+expect(mythicalGames({ nationalDex: 385, kind: "standard", speciesSlug: "jirachi" }).games.join() === "", "Jirachi's save-data encounter is not a catch");
+expect(mythicalGames({ nationalDex: 490, kind: "standard", speciesSlug: "manaphy" }).games.join() === "la", "Manaphy is the Hisui request, not the Brilliant Diamond event egg");
+expect(mythicalGames({ nationalDex: 491, kind: "standard", speciesSlug: "darkrai" }).games.join() === "za", "Darkrai's Legends: Arceus encounter is a save-data bonus");
+expect(mythicalGames({ nationalDex: 492, kind: "variant", speciesSlug: "shaymin", formLabel: "Sky Form" }).games.join() === "", "Shaymin forms do not inherit the save-data encounter");
+expect(mythicalGames({ nationalDex: 647, kind: "standard", speciesSlug: "keldeo" }).games.join() === "sw,sh,za", "Keldeo is added from Crown Tundra even when the dex page omits it");
+expect(mythicalGames({ nationalDex: 648, kind: "standard", speciesSlug: "meloetta" }).games.join() === "s,v,za", "Meloetta is added from the Coastal Biome");
+expect(mythicalGames({ nationalDex: 801, kind: "variant", speciesSlug: "magearna", formLabel: "Original Color" }).games.join() === "", "the mythical rule does not put Original Color Magearna back");
 
 if (live) {
   const url = await readDexdbUrl(root);
