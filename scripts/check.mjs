@@ -23,6 +23,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
+import { buildFrlgAvailability } from "./lib/frlg.mjs";
+import { GAME_ORDER, assignGames } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
@@ -127,6 +129,15 @@ expect(viewIdFor("shiny:alt-02", "normal") === "alt-02" && variantOfView("shiny:
 
 const boxById = new Map(boxes.boxes.map((box) => [box.id, box]));
 const gameIds = new Set(games.games.map((game) => game.id));
+expect(games.games.map((game) => game.id).join() === GAME_ORDER.join(), `games.json order drifted: ${games.games.map((game) => game.id).join(",")}`);
+const fireRed = games.games.find((game) => game.id === "fr");
+const leafGreen = games.games.find((game) => game.id === "lg");
+function channel(hex, index) {
+  return Number.parseInt(String(hex).slice(1 + index * 2, 3 + index * 2), 16);
+}
+expect(fireRed?.short === "FireRed" && leafGreen?.short === "LeafGreen", "FireRed and LeafGreen badge names");
+expect(channel(fireRed?.color, 0) > channel(fireRed?.color, 1) && channel(fireRed?.color, 0) > channel(fireRed?.color, 2), "FireRed badge is red");
+expect(channel(leafGreen?.color, 1) > channel(leafGreen?.color, 0) && channel(leafGreen?.color, 1) > channel(leafGreen?.color, 2), "LeafGreen badge is green");
 const seenSlots = new Set();
 const seenIds = new Set();
 for (const entry of dex.entries) {
@@ -138,6 +149,12 @@ for (const entry of dex.entries) {
   const position = slotPosition(entry.slot);
   expect(entry.row === position.row && entry.column === position.column, `${entry.id} row/col drifted`);
   expect(entry.games.every((id) => gameIds.has(id)), `${entry.id} has an unknown game`);
+  expect(entry.games.join() === GAME_ORDER.filter((id) => entry.games.includes(id)).join(), `${entry.id} game order`);
+  const frlgAllowed = entry.kind === "standard" || (entry.kind === "variant" && entry.name === "Unown");
+  const listsFrlg = entry.games.includes("fr") || entry.games.includes("lg");
+  if (!frlgAllowed) expect(!listsFrlg, `${entry.id} lists FireRed or LeafGreen`);
+  if (entry.name === "Unown") expect(entry.games.includes("fr") && entry.games.includes("lg"), `${entry.id} should list FireRed and LeafGreen`);
+  if (entry.games.length > 0) expect(entry.availabilityNote !== "Not currently catchable in any Nintendo Switch main-series game.", `${entry.id} is catchable and still marked uncatchable`);
   expect(entry.types.length > 0, `${entry.id} has no types`);
   if (entry.games.length === 0) expect(entry.availabilityNote, `${entry.id} is uncatchable without a note`);
   if (entry.kind === "standard") {
@@ -315,6 +332,27 @@ const byId = new Map(dex.entries.map((entry) => [entry.id, entry]));
 expect(byId.get("0058").games.includes("la") === false, "Kantonian Growlithe is not in Legends: Arceus");
 expect(byId.get("0058").games.includes("lgp") && !byId.get("0058").games.includes("lge"), "Growlithe Let's Go split");
 expect(byId.get("0037").games.includes("lge") && !byId.get("0037").games.includes("lgp"), "Vulpix Let's Go split");
+expect(byId.get("0001").games[0] === "fr" && byId.get("0001").games[1] === "lg", "Bulbasaur lists FireRed and LeafGreen first");
+expect(byId.get("0058").games.includes("fr") && !byId.get("0058").games.includes("lg"), "Growlithe is FireRed only");
+expect(byId.get("0037").games.includes("lg") && !byId.get("0037").games.includes("fr"), "Vulpix is LeafGreen only");
+expect(byId.get("0059").games.includes("fr") && !byId.get("0059").games.includes("lg"), "Arcanine is FireRed only");
+expect(byId.get("0038").games.includes("lg") && !byId.get("0038").games.includes("fr"), "Ninetales is LeafGreen only");
+expect(byId.get("0182").games.includes("fr") && !byId.get("0182").games.includes("lg"), "Bellossom is FireRed only");
+expect(byId.get("0212").games.includes("fr") && !byId.get("0212").games.includes("lg"), "Scizor is FireRed only");
+expect(byId.get("0199").games.includes("lg") && !byId.get("0199").games.includes("fr"), "Slowking is LeafGreen only");
+expect(byId.get("0186").games.includes("fr") && byId.get("0186").games.includes("lg"), "Politoed is in both FireRed and LeafGreen");
+expect(byId.get("0106").games.includes("fr") && byId.get("0106").games.includes("lg"), "Hitmonlee is a gift in both");
+expect(!byId.get("0237").games.includes("fr") && !byId.get("0237").games.includes("lg"), "Hitmontop is not obtainable without Tyrogue");
+expect(!["0196", "0197"].some((id) => byId.get(id).games.includes("fr") || byId.get(id).games.includes("lg")), "Espeon and Umbreon need a clock");
+expect(!["0151", "0249", "0250", "0251", "0386"].some((id) => byId.get(id).games.includes("fr") || byId.get(id).games.includes("lg")), "event-ticket Pokémon are not FireRed or LeafGreen");
+expect(!byId.get("0179").games.includes("fr") && !byId.get("0179").games.includes("lg"), "Mareep's Altering Cave spawn is an event");
+expect(!byId.get("0037-alola").games.includes("fr") && !byId.get("0037-alola").games.includes("lg"), "Alolan Vulpix is not in FireRed or LeafGreen");
+expect(!byId.get("0025-female").games.includes("fr") && !byId.get("0025-female").games.includes("lg"), "female Pikachu is not a FireRed or LeafGreen form");
+expect(byId.get("0201").games.includes("fr") && byId.get("0201-b").games.includes("lg") && byId.get("0201-em").games.includes("fr") && byId.get("0201-qm").games.includes("lg"), "Unown letters are in both FireRed and LeafGreen");
+const frListed = dex.entries.filter((entry) => entry.games.includes("fr")).length;
+const lgListed = dex.entries.filter((entry) => entry.games.includes("lg")).length;
+const frlgListed = dex.entries.filter((entry) => entry.games.includes("fr") || entry.games.includes("lg")).length;
+expect(frListed === 209 && lgListed === 209 && frlgListed === 230, `FireRed/LeafGreen coverage drifted: ${frListed} FireRed, ${lgListed} LeafGreen, ${frlgListed} either`);
 expect(byId.get("0037").games.includes("sp") && !byId.get("0037").games.includes("bd"), "Vulpix Brilliant Diamond split");
 expect(byId.get("1007").games.join() === "s", "Koraidon is Scarlet only");
 expect(byId.get("1008").games.join() === "v", "Miraidon is Violet only");
@@ -390,6 +428,168 @@ for (const item of shinyManifest.fallbacks ?? []) {
     expect(entry && String(entry.spriteId) === String(item.spriteId), `fallback ${item.spriteId} lists ${id}`);
   }
 }
+
+const frlgFixture = buildFrlgAvailability({
+  versions: [
+    { id: "10", identifier: "firered" },
+    { id: "11", identifier: "leafgreen" },
+  ],
+  versionGroups: [
+    { id: "1", generation_id: "1" },
+    { id: "3", generation_id: "2" },
+    { id: "8", generation_id: "4" },
+  ],
+  evolutionTriggers: [
+    { id: "1", identifier: "level-up" },
+    { id: "2", identifier: "trade" },
+    { id: "3", identifier: "use-item" },
+  ],
+  encounterMethods: [
+    { id: "1", identifier: "walk" },
+    { id: "18", identifier: "gift" },
+    { id: "36", identifier: "npc-trade" },
+    { id: "45", identifier: "colosseum-bonus-disc-jpn" },
+  ],
+  encounterSlots: [
+    { id: "walk", encounter_method_id: "1" },
+    { id: "gift", encounter_method_id: "18" },
+    { id: "trade", encounter_method_id: "36" },
+    { id: "disc", encounter_method_id: "45" },
+  ],
+  locations: [
+    { id: "town", identifier: "pallet-town" },
+    { id: "cave", identifier: "kanto-altering-cave" },
+    { id: "island", identifier: "birth-island" },
+    { id: "center", identifier: "kanto-pokecenter" },
+  ],
+  locationAreas: [
+    { id: "town", location_id: "town" },
+    { id: "cave", location_id: "cave" },
+    { id: "island", location_id: "island" },
+    { id: "center", location_id: "center" },
+  ],
+  pokemon: [
+    ["1", "bulbasaur"],
+    ["25", "pikachu"],
+    ["37", "vulpix"],
+    ["44", "gloom"],
+    ["58", "growlithe"],
+    ["82", "magneton"],
+    ["124", "jynx"],
+    ["133", "eevee"],
+    ["179", "mareep"],
+    ["201", "unown"],
+    ["251", "celebi"],
+    ["386", "deoxys-normal"],
+  ].map(([id, identifier]) => ({ id, identifier, species_id: id })),
+  species: [
+    ["1", "1", ""],
+    ["2", "1", "1"],
+    ["25", "1", ""],
+    ["37", "1", ""],
+    ["44", "1", ""],
+    ["58", "1", ""],
+    ["82", "1", ""],
+    ["124", "1", ""],
+    ["133", "1", ""],
+    ["134", "1", "133"],
+    ["179", "2", ""],
+    ["180", "2", "179"],
+    ["182", "2", "44"],
+    ["196", "2", "133"],
+    ["201", "2", ""],
+    ["251", "2", ""],
+    ["386", "3", ""],
+    ["462", "4", "82"],
+  ].map(([id, generation, from]) => ({ id, identifier: id, generation_id: generation, evolves_from_species_id: from })),
+  evolutions: [
+    ["2", "1", "1", ""],
+    ["134", "3", "1", ""],
+    ["180", "1", "3", ""],
+    ["182", "3", "3", ""],
+    ["196", "1", "3", "day"],
+    ["462", "1", "8", ""],
+  ].map(([evolved, trigger, group, time]) => ({
+    evolved_species_id: evolved,
+    evolution_trigger_id: trigger,
+    version_group_id: group,
+    region_id: "",
+    time_of_day: time,
+    location_id: evolved === "462" ? "10" : "",
+    known_move_id: "",
+    known_move_type_id: "",
+    trade_species_id: "",
+    needs_overworld_rain: "",
+    turn_upside_down: "",
+  })),
+  encounters: [
+    ["10", "town", "gift", "1"],
+    ["11", "town", "gift", "1"],
+    ["10", "town", "gift", "25"],
+    ["11", "town", "gift", "25"],
+    ["11", "town", "walk", "37"],
+    ["10", "town", "walk", "44"],
+    ["10", "town", "walk", "58"],
+    ["10", "town", "walk", "82"],
+    ["11", "town", "walk", "82"],
+    ["10", "town", "trade", "124"],
+    ["11", "town", "trade", "124"],
+    ["10", "town", "gift", "133"],
+    ["11", "town", "gift", "133"],
+    ["10", "cave", "walk", "179"],
+    ["11", "cave", "walk", "179"],
+    ["10", "town", "walk", "201"],
+    ["11", "town", "walk", "201"],
+    ["10", "center", "disc", "251"],
+    ["10", "island", "walk", "386"],
+  ].map(([version, area, slot, pokemonId]) => ({
+    version_id: version,
+    location_area_id: area,
+    encounter_slot_id: slot,
+    pokemon_id: pokemonId,
+  })),
+});
+
+function fixtureGames(speciesId) {
+  return [...(frlgFixture.get(speciesId) ?? [])].sort().join();
+}
+expect(fixtureGames(1) === "fr,lg" && fixtureGames(2) === "fr,lg", "FireRed and LeafGreen starters evolve in both versions");
+expect(fixtureGames(58) === "fr" && fixtureGames(37) === "lg", "version exclusives stay on the version that encounters them");
+expect(fixtureGames(182) === "fr", "Bellossom evolves where Gloom is obtainable");
+expect(fixtureGames(134) === "fr,lg" && fixtureGames(124) === "fr,lg", "stones and in-game trades count");
+expect(fixtureGames(196) === "", "Espeon is not evolved without a clock");
+expect(fixtureGames(462) === "", "Magnezone is not a FireRed or LeafGreen evolution");
+expect(fixtureGames(179) === "" && fixtureGames(180) === "", "Altering Cave events are not obtainable");
+expect(fixtureGames(386) === "" && fixtureGames(251) === "", "event tickets and the bonus disc are not obtainable");
+expect(fixtureGames(201) === "fr,lg", "Unown encounters apply to the species");
+
+function emptyGameSources(frlg) {
+  return {
+    names: new Map(),
+    lg: new Set(),
+    swsh: new Set(),
+    hisui: new Set(),
+    sv: new Set(),
+    bdsp: new Set(),
+    swshSprites: new Map(),
+    hisuiSprites: new Map(),
+    svSprites: new Map(),
+    exclusives: new Map(),
+    regional: new Map(),
+    za: new Map(),
+    encounters: new Map(),
+    defaultBySpecies: new Map(),
+    frlg,
+  };
+}
+const frlgSources = emptyGameSources(frlgFixture);
+const assigned = (slot) => assignGames(slot, frlgSources).games.join();
+expect(assigned({ nationalDex: 1, kind: "standard", speciesSlug: "bulbasaur" }) === "fr,lg", "assignGames adds FireRed and LeafGreen to a base form");
+expect(assigned({ nationalDex: 37, kind: "standard", speciesSlug: "vulpix" }) === "lg", "assignGames keeps a LeafGreen exclusive");
+expect(assigned({ nationalDex: 37, kind: "regional", region: "alola", speciesSlug: "vulpix", formSuffix: "-alola", formLabel: "Alolan Form" }) === "", "assignGames skips regional forms");
+expect(assigned({ nationalDex: 25, kind: "gender", gender: "female", speciesSlug: "pikachu", formSuffix: "-female", formLabel: "Female" }) === "", "assignGames skips gender forms");
+expect(assigned({ nationalDex: 201, kind: "variant", speciesSlug: "unown", formSuffix: "-em", formLabel: "!" }) === "fr,lg", "assignGames lists every Unown letter");
+expect(!assignGames({ nationalDex: 25, kind: "variant", speciesSlug: "pikachu", formSuffix: "-alolan-cap", formLabel: "Alolan Cap" }, frlgSources).games.includes("fr"), "cap Pikachu is not a FireRed form");
 
 if (live) {
   const url = await readDexdbUrl(root);

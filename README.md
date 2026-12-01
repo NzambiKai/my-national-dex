@@ -15,7 +15,9 @@ The catalog follows the original box-order reference. That reference does not pu
 
 Boxes are grouped the way Pokémon HOME groups them: Box Spaces of 30. The browse sequence is continuous: standard boxes, then Alt Forms, then those same boxes again as shiny boxes (shiny standards, then shiny alt forms). The Box Space picker is one 6-column grid per page, with small arrows between pages and no section headings. Alt boxes use the group names Alolan Forms, Galarian Forms, Hisuian Forms, Paldean Forms, Gender Forms 1–7, Alt Forms 1–5, Unown Forms, Vivillon Forms, and Alcremie Forms 1–3. The current catalog is 1,025 standard Pokémon and 513 alt forms, 1,538 cards in 56 boxes. Each box is listed twice, once normal and once shiny, so the picker has 112 boxes in 4 Box Spaces.
 
-Each row has its National Dex number, name, form label, types, Box / Row / Col / Slot, and the Nintendo Switch main-series games where that exact form is obtainable in-game (wild, permanent gift, or evolution). The games are Let's Go Pikachu, Let's Go Eevee, Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, and Legends: Z-A. Pokémon GO and pre-Switch games are omitted. A form with an empty game list is not currently catchable on Switch, and the detail panel says why. Version exclusives list one version. Walking Wake and Iron Leaves stay empty because their Tera Raid events are not active.
+Each row has its National Dex number, name, form label, types, Box / Row / Col / Slot, and the Nintendo Switch main-series games where that exact form is obtainable in-game (wild, permanent gift, in-game trade, or evolution). The games are FireRed, LeafGreen, Let's Go Pikachu, Let's Go Eevee, Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, Violet, and Legends: Z-A, in release order. Pokémon GO is omitted. A form with an empty game list is not currently catchable on Switch, and the detail panel says why. Version exclusives list one version. Walking Wake and Iron Leaves stay empty because their Tera Raid events are not active.
+
+FireRed and LeafGreen are decided when the catalog is built, from PokéAPI's encounter rows for those two versions. A base form is listed when that version has an in-game encounter (wild, static, gift, gift egg, or NPC trade), or when it evolves from one of those by a method those games can perform. Trade evolutions count. Evolutions that need a clock do not, so Espeon and Umbreon are omitted, and evolutions introduced after Generation 3 are omitted. The Sun Stone is obtainable in Ruin Valley, so Bellossom is listed on the version that has Gloom. Event-ticket Pokémon and the Altering Cave Mystery Gift spawns are omitted. Regional forms, gender forms, and other alternate forms are omitted. Unown's letters are included, because every letter is obtainable in both games.
 
 ## Caught list
 
@@ -38,7 +40,7 @@ The box header is the box title, with previous and next arrows on either side. A
 
 ## Layout
 
-- `data/dex.json` is every card. `data/boxes.json` is the box map. `data/games.json` is the ten Switch games. `data/collection.json` is the Normal and Shiny caught lists.
+- `data/dex.json` is every card. `data/boxes.json` is the box map. `data/games.json` is the twelve Switch games. `data/collection.json` is the Normal and Shiny caught lists.
 - `data/sources/dexdb.js` is the box-order snapshot the order check uses.
 - `data/sprite-fallbacks.json` lists forms that have no dedicated HOME file in PokeAPI/sprites and which local sprite is used instead.
 - `data/shiny-sprites.json` maps each sprite id to a local shiny HOME file, or to a recorded fallback.

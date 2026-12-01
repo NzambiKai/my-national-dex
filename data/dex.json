@@ -20,6 +20,8 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -50,6 +52,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -80,6 +84,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -109,6 +115,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -138,6 +146,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -168,6 +178,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -197,6 +209,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -226,6 +240,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -255,6 +271,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -284,6 +302,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -309,6 +329,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -335,6 +357,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -361,6 +385,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sp",
@@ -386,6 +412,8 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sp",
@@ -411,6 +439,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sp",
@@ -436,6 +466,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -462,6 +494,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -488,6 +522,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -513,6 +549,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -537,6 +575,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -562,6 +602,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -587,6 +629,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -611,6 +655,7 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
         "lge",
         "bd",
         "s",
@@ -636,6 +681,7 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
         "lge",
         "bd",
         "s",
@@ -661,6 +707,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -691,6 +739,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -721,6 +771,7 @@
       "row": 5,
       "column": 3,
       "games": [
+        "lg",
         "lgp",
         "sw",
         "sh",
@@ -747,6 +798,7 @@
       "row": 5,
       "column": 4,
       "games": [
+        "lg",
         "lgp",
         "sw",
         "sh",
@@ -773,6 +825,8 @@
       "row": 5,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -802,6 +856,8 @@
       "row": 5,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -829,6 +885,8 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -855,6 +913,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -884,6 +944,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -911,6 +973,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -937,6 +1001,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -967,6 +1033,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -997,6 +1065,7 @@
       "row": 2,
       "column": 1,
       "games": [
+        "lg",
         "lge",
         "sw",
         "sh",
@@ -1024,6 +1093,7 @@
       "row": 2,
       "column": 2,
       "games": [
+        "lg",
         "lge",
         "sw",
         "sh",
@@ -1052,6 +1122,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1082,6 +1154,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1112,6 +1186,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1141,6 +1217,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1170,6 +1248,7 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
         "lgp",
         "sw",
         "sh",
@@ -1198,6 +1277,7 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
         "lgp",
         "sw",
         "sh",
@@ -1226,6 +1306,7 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
         "lgp",
         "sw",
         "sh",
@@ -1254,6 +1335,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -1280,6 +1363,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -1306,6 +1391,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -1333,6 +1420,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -1359,6 +1448,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1387,6 +1478,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1415,6 +1508,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lge",
         "sw",
         "sh",
@@ -1443,6 +1538,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1472,6 +1569,7 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -1501,6 +1599,7 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -1530,6 +1629,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "bd",
         "sp",
@@ -1556,6 +1657,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "bd",
         "sp",
@@ -1582,6 +1685,7 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
         "lgp",
         "sw",
         "sh",
@@ -1608,6 +1712,7 @@
       "row": 5,
       "column": 5,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -1635,6 +1740,8 @@
       "row": 5,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1663,6 +1770,8 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1692,6 +1801,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1720,6 +1831,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1748,6 +1861,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1776,6 +1891,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1804,6 +1921,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1832,6 +1951,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1860,6 +1981,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -1889,6 +2012,7 @@
       "row": 2,
       "column": 3,
       "games": [
+        "lg",
         "lge",
         "bd",
         "sp",
@@ -1916,6 +2040,7 @@
       "row": 2,
       "column": 4,
       "games": [
+        "lg",
         "lge",
         "bd",
         "sp",
@@ -1943,6 +2068,7 @@
       "row": 2,
       "column": 5,
       "games": [
+        "lg",
         "lge",
         "bd",
         "sp",
@@ -1970,6 +2096,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2000,6 +2128,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2030,6 +2160,8 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2058,6 +2190,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2086,6 +2220,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2113,6 +2249,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sh",
@@ -2139,6 +2277,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2165,6 +2305,7 @@
       "row": 4,
       "column": 1,
       "games": [
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2194,6 +2335,7 @@
       "row": 4,
       "column": 2,
       "games": [
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2223,6 +2365,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2253,6 +2397,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2283,6 +2429,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2309,6 +2457,8 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2336,6 +2486,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2362,6 +2514,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2388,6 +2542,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2413,6 +2569,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "bd",
         "sp",
@@ -2438,6 +2596,8 @@
       "row": 5,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "bd",
         "sp",
@@ -2463,6 +2623,7 @@
       "row": 5,
       "column": 6,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -2492,6 +2653,7 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -2521,6 +2683,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2552,6 +2716,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2583,6 +2749,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2614,6 +2782,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2642,6 +2812,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2668,6 +2840,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2694,6 +2868,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2720,6 +2896,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2746,6 +2924,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2772,6 +2952,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "bd",
@@ -2799,6 +2981,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2828,6 +3012,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2854,6 +3040,8 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2881,6 +3069,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2908,6 +3098,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2936,6 +3128,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2964,6 +3158,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -2991,6 +3187,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lge",
         "sw",
         "sh",
@@ -3018,6 +3216,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lge",
         "sw",
         "sh",
@@ -3046,6 +3246,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3076,6 +3278,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3105,6 +3309,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3134,6 +3340,8 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3161,6 +3369,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3188,6 +3398,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3216,6 +3428,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3244,6 +3458,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3270,6 +3486,8 @@
       "row": 5,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3296,6 +3514,7 @@
       "row": 5,
       "column": 6,
       "games": [
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3324,6 +3543,7 @@
       "row": 1,
       "column": 1,
       "games": [
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3352,6 +3572,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3381,6 +3603,7 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
         "lgp",
         "sw",
         "sh",
@@ -3410,6 +3633,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3436,6 +3661,7 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
         "lgp",
         "lge",
         "sw",
@@ -3464,6 +3690,7 @@
       "row": 1,
       "column": 6,
       "games": [
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3492,6 +3719,7 @@
       "row": 2,
       "column": 1,
       "games": [
+        "lg",
         "lge",
         "sw",
         "sp",
@@ -3516,6 +3744,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3544,6 +3774,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3575,6 +3807,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3606,6 +3840,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3634,6 +3870,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3662,6 +3900,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3692,6 +3932,8 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3722,6 +3964,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3752,6 +3996,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3782,6 +4028,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3813,6 +4061,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3839,6 +4089,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3865,6 +4117,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sh",
@@ -3891,6 +4145,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sh",
@@ -3917,6 +4173,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3944,6 +4202,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -3974,6 +4234,8 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4000,6 +4262,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4026,6 +4290,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4051,6 +4317,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4080,6 +4348,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4110,6 +4380,8 @@
       "row": 5,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4139,6 +4411,8 @@
       "row": 5,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "lgp",
         "lge",
         "sw",
@@ -4414,6 +4688,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -4438,6 +4714,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -4517,6 +4795,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp"
       ],
@@ -4540,6 +4820,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp"
       ],
@@ -4563,6 +4845,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -4589,6 +4873,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -4615,6 +4901,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -4779,6 +5067,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -4805,6 +5095,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -4831,6 +5123,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -4856,6 +5150,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -4955,6 +5251,7 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -4982,6 +5279,7 @@
       "row": 1,
       "column": 3,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5009,6 +5307,7 @@
       "row": 1,
       "column": 4,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5062,6 +5361,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5089,6 +5390,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -5114,6 +5417,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -5139,6 +5444,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -5236,6 +5543,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la",
@@ -5262,6 +5571,7 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -5289,6 +5599,7 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -5372,6 +5683,7 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
         "bd",
         "la",
         "s",
@@ -5397,6 +5709,7 @@
       "row": 4,
       "column": 1,
       "games": [
+        "lg",
         "sw",
         "sh",
         "sp",
@@ -5423,6 +5736,7 @@
       "row": 4,
       "column": 2,
       "games": [
+        "lg",
         "sp",
         "la",
         "v"
@@ -5446,6 +5760,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -5469,6 +5785,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5567,6 +5885,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5618,6 +5938,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5693,6 +6015,7 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -5721,6 +6044,7 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -5774,6 +6098,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sh",
         "bd",
         "sp",
@@ -5802,6 +6128,7 @@
       "row": 1,
       "column": 5,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5877,6 +6204,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -5902,6 +6231,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -5927,6 +6258,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -5955,6 +6288,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6006,6 +6341,7 @@
       "row": 3,
       "column": 1,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6031,6 +6367,7 @@
       "row": 3,
       "column": 2,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6057,6 +6394,7 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -6085,6 +6423,7 @@
       "row": 3,
       "column": 4,
       "games": [
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6111,6 +6450,7 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
         "sw",
         "sh",
         "bd",
@@ -6191,6 +6531,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6217,6 +6559,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -6241,6 +6585,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "s",
@@ -6265,6 +6611,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6494,6 +6842,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd",
@@ -6521,6 +6871,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd"
@@ -6544,6 +6896,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd"
@@ -6567,6 +6921,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "sw",
         "sh",
         "bd"
@@ -6591,6 +6947,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "sh",
         "bd",
         "s",
@@ -6616,6 +6974,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "sh",
         "bd",
         "s",
@@ -6641,6 +7001,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "sh",
         "bd",
         "s",
@@ -36073,6 +36435,8 @@
       "row": 1,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36098,6 +36462,8 @@
       "row": 1,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36123,6 +36489,8 @@
       "row": 1,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36148,6 +36516,8 @@
       "row": 1,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36173,6 +36543,8 @@
       "row": 1,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36198,6 +36570,8 @@
       "row": 1,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36223,6 +36597,8 @@
       "row": 2,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36248,6 +36624,8 @@
       "row": 2,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36273,6 +36651,8 @@
       "row": 2,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36298,6 +36678,8 @@
       "row": 2,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36323,6 +36705,8 @@
       "row": 2,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36348,6 +36732,8 @@
       "row": 2,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36373,6 +36759,8 @@
       "row": 3,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36398,6 +36786,8 @@
       "row": 3,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36423,6 +36813,8 @@
       "row": 3,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36448,6 +36840,8 @@
       "row": 3,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36473,6 +36867,8 @@
       "row": 3,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36498,6 +36894,8 @@
       "row": 3,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36523,6 +36921,8 @@
       "row": 4,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36548,6 +36948,8 @@
       "row": 4,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36573,6 +36975,8 @@
       "row": 4,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36598,6 +37002,8 @@
       "row": 4,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36623,6 +37029,8 @@
       "row": 4,
       "column": 5,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36648,6 +37056,8 @@
       "row": 4,
       "column": 6,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36673,6 +37083,8 @@
       "row": 5,
       "column": 1,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36698,6 +37110,8 @@
       "row": 5,
       "column": 2,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36723,6 +37137,8 @@
       "row": 5,
       "column": 3,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"
@@ -36748,6 +37164,8 @@
       "row": 5,
       "column": 4,
       "games": [
+        "fr",
+        "lg",
         "bd",
         "sp",
         "la"

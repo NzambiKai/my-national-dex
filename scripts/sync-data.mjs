@@ -11,6 +11,8 @@
  *
  * Sprites: https://github.com/PokeAPI/sprites sprites/pokemon/other/home
  * Downloads happen here, at build time. The site only reads assets/sprites.
+ * FireRed and LeafGreen obtainability is also decided here, from PokéAPI
+ * encounters and evolutions. The site does not call PokéAPI while browsing.
  * Numbered files and female/ files are the Pokémon id. Form-named files
  * (<national dex>-<form slug>.png) fill in forms that have no Pokémon id.
  * Shiny HOME art is bundled separately by scripts/sync-shiny-sprites.mjs.
@@ -25,6 +27,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCsv } from "./lib/csv.mjs";
 import { entryId } from "./lib/entry-id.mjs";
+import { buildFrlgAvailability } from "./lib/frlg.mjs";
 import { assignGames } from "./lib/games.mjs";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
@@ -188,7 +191,23 @@ async function loadSources() {
   }
   await writeFile(join(root, DEXDB_SNAPSHOT), dexSource);
 
-  const csvNames = ["pokemon.csv", "pokemon_types.csv", "types.csv", "pokemon_species_names.csv", "pokemon_dex_numbers.csv", "encounters.csv"];
+  const csvNames = [
+    "pokemon.csv",
+    "pokemon_types.csv",
+    "types.csv",
+    "pokemon_species.csv",
+    "pokemon_species_names.csv",
+    "pokemon_dex_numbers.csv",
+    "pokemon_evolution.csv",
+    "evolution_triggers.csv",
+    "versions.csv",
+    "version_groups.csv",
+    "encounter_methods.csv",
+    "encounter_slots.csv",
+    "encounters.csv",
+    "location_areas.csv",
+    "locations.csv",
+  ];
   const csv = {};
   for (const name of csvNames) {
     csv[name] = parseCsv(await cached(name, `https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/${name}`));
@@ -322,6 +341,19 @@ async function loadSources() {
     defaultBySpecies,
     typeName,
     typesByPokemon,
+    frlg: buildFrlgAvailability({
+      versions: csv["versions.csv"],
+      versionGroups: csv["version_groups.csv"],
+      pokemon: csv["pokemon.csv"],
+      species: csv["pokemon_species.csv"],
+      evolutions: csv["pokemon_evolution.csv"],
+      evolutionTriggers: csv["evolution_triggers.csv"],
+      encounterMethods: csv["encounter_methods.csv"],
+      encounterSlots: csv["encounter_slots.csv"],
+      encounters: csv["encounters.csv"],
+      locationAreas: csv["location_areas.csv"],
+      locations: csv["locations.csv"],
+    }),
   };
 }
 

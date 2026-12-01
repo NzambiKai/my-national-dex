@@ -2,10 +2,14 @@
  * Nintendo Switch catchability for one Living Dex slot.
  *
  * A game is listed only when that exact form can be obtained in-game (wild,
- * permanent gift, or evolution) in that version. Trades from the other version,
- * Pokémon GO, and pre-Switch games are omitted.
+ * permanent gift, in-game trade, or evolution) in that version. Trades from
+ * the other version and Pokémon GO are omitted.
  *
  * Sources, all applied by scripts/sync-data.mjs:
+ * - PokéAPI encounters for FireRed and LeafGreen, plus evolutions that can
+ *   be performed in those games. scripts/lib/frlg.mjs owns that rule.
+ *   FireRed and LeafGreen released in 2004, so they are ordered before
+ *   Let's Go.
  * - PokéAPI pokedex membership for Let's Go, Sword/Shield (including DLC),
  *   Legends: Arceus, and Scarlet/Violet (including DLC).
  * - Serebii dex sprites, so a regional icon does not mark the default form.
@@ -18,7 +22,11 @@
  *   transfer-only rows do not count. Mega Evolution rows are ignored.
  */
 
-export const GAME_ORDER = ["lgp", "lge", "sw", "sh", "bd", "sp", "la", "s", "v", "za"];
+import { frlgGamesFor } from "./frlg.mjs";
+
+// Release order. FireRed and LeafGreen (29 January 2004) precede Let's Go
+// (16 November 2018). Within a pair, the first version keeps its usual place.
+export const GAME_ORDER = ["fr", "lg", "lgp", "lge", "sw", "sh", "bd", "sp", "la", "s", "v", "za"];
 
 const PAIRS = [
   ["lgp", "lge"],
@@ -272,6 +280,8 @@ export function assignGames(slot, sources) {
     games.delete("za");
     notes.push("Magearna Original Color is transfer-only in Legends: Z-A.");
   }
+
+  for (const id of frlgGamesFor(slot, sources.frlg)) games.add(id);
 
   if (dex === 151 && (games.has("lgp") || games.has("lge")) && slot.kind === "standard") {
     notes.push("In Let's Go, Mew is obtained from a Poké Ball Plus.");
