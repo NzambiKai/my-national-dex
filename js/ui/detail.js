@@ -1,16 +1,6 @@
-import { caughtIn } from "../model/catalog.js";
 import { formatDex, locationText } from "../model/location.js";
-import { isShinyMode } from "../model/mode.js";
 import { spriteFileFor, spriteNoteFor } from "../model/sprites.js";
 import { escapeHtml, gamePill, typePill } from "./html.js";
-
-function statusBanner(entry, mode) {
-  if (caughtIn(entry, mode)) {
-    const label = isShinyMode(mode) ? "In the Shiny Living Dex" : "In the Living Dex";
-    return `<p class="status-banner is-caught">${label}</p>`;
-  }
-  return `<p class="status-banner is-missing">Still missing</p>`;
-}
 
 function gamesSection(entry) {
   if (entry.gamesResolved.length === 0) {
@@ -62,7 +52,6 @@ export function renderDetail(entry, mode = "normal") {
       </div>
       <div class="type-row">${entry.types.map(typePill).join("")}</div>
       ${spriteNoteFor(entry, mode) ? `<p class="detail-note">${escapeHtml(spriteNoteFor(entry, mode))}</p>` : ""}
-      ${statusBanner(entry, mode)}
       <section class="detail-section">
         <h3>Box location</h3>
         <p class="location-callout">${escapeHtml(locationText(entry.box, entry.slot, mode))}</p>
