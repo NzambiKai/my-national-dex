@@ -38,7 +38,6 @@ function gamesSection(entry) {
     <section class="detail-section">
       <h3>Catchable on Nintendo Switch</h3>
       <div class="game-list">${entry.gamesResolved.map(gamePill).join("")}</div>
-      <p class="detail-note">Main-series Switch games only. A version that is not listed cannot be obtained in that game without a trade.</p>
       ${entry.availabilityNote ? `<p class="detail-note">${escapeHtml(entry.availabilityNote)}</p>` : ""}
     </section>
   `;
