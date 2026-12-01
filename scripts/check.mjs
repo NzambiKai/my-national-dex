@@ -188,13 +188,13 @@ expect(nextGridOffset(30, 0, "ArrowDown") === 6, "menu arrow moves down a column
 expect(nextGridOffset(30, 29, "ArrowRight") === 29 && nextGridOffset(30, 0, "ArrowLeft") === 0, "menu arrow stays inside the visible page");
 expect(nextGridOffset(30, 25, "ArrowRight") === 26, "menu arrow moves from the last alt box into the first shiny box");
 expect(nextGridOffset(30, 6, "ArrowUp") === 0 && nextGridOffset(22, 18, "ArrowDown") === 18, "menu arrow stops at the first and last row");
-const migratedPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
-expect(migratedPrefs.viewId === "shiny:standard-01" && migratedPrefs.selectedId === "0001" && migratedPrefs.progressMode === "shiny", "shiny mode migrates onto the shiny box and the progress switch");
+const migratedPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", progressMode: "normal", filter: "caught", gameId: "s", boxView: "list" });
+expect(migratedPrefs.viewId === "shiny:standard-01" && migratedPrefs.selectedId === "0001" && migratedPrefs.progressMode === undefined, "shiny mode migrates onto the shiny box and progressMode is ignored");
 expect(migratedPrefs.boxId === undefined && migratedPrefs.mode === undefined && migratedPrefs.filter === undefined && migratedPrefs.gameId === undefined && migratedPrefs.boxView === undefined, "legacy preference keys are ignored");
-const normalPrefs = scrubPreferences({ boxId: "alt-01", selectedId: "0037-alola", mode: "normal" });
-expect(normalPrefs.viewId === "alt-01" && normalPrefs.progressMode === "normal" && normalPrefs.mode === undefined, "normal mode stays on the same box");
+const normalPrefs = scrubPreferences({ boxId: "alt-01", selectedId: "0037-alola", mode: "normal", progressMode: "shiny" });
+expect(normalPrefs.viewId === "alt-01" && normalPrefs.progressMode === undefined && normalPrefs.mode === undefined, "normal mode stays on the same box");
 const keptPrefs = scrubPreferences({ viewId: "shiny:alt-03", selectedId: "x", progressMode: "normal", mode: "shiny", boxId: "standard-01" });
-expect(keptPrefs.viewId === "shiny:alt-03" && keptPrefs.progressMode === "normal" && keptPrefs.mode === undefined && keptPrefs.boxId === undefined, "a saved view is not rewritten by a leftover mode");
+expect(keptPrefs.viewId === "shiny:alt-03" && keptPrefs.progressMode === undefined && keptPrefs.mode === undefined && keptPrefs.boxId === undefined, "a saved view is not rewritten by a leftover mode");
 expect(Object.keys(scrubPreferences(null)).length === 0 && Object.keys(scrubPreferences(["boxView"])).length === 0, "preference scrub rejects non-objects");
 
 const meterEntries = [

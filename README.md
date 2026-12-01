@@ -2,7 +2,7 @@
 
 A static, Pokémon HOME–inspired tracker for the full National Living Dex. It is a plain site for GitHub Pages: Bootstrap 5.3.9 and Nunito come from a CDN, and every sprite and Pokédex record is stored in this repository. Nothing calls PokéAPI, or any other sprite host, while you browse.
 
-The address bar stays on the site URL. The last box in the combined sequence, the selected Pokémon, and whether the header shows Normal or Shiny progress are saved in `localStorage`. Older saves stored one mode that browsed shiny boxes and shiny totals together. That mode is copied once onto the matching shiny box and the progress switch, then ignored. Older saves may still contain a status filter, a Switch game filter, or a Box / Box List view; those keys are ignored too.
+The address bar stays on the site URL. The last box in the combined sequence and the selected Pokémon are saved in `localStorage`. Header totals follow that box, so they are not saved. Older saves stored one mode that browsed shiny boxes. A shiny mode is copied once onto the matching shiny box, then ignored. Older saves may still contain a progress switch, a status filter, a Switch game filter, or a Box / Box List view; those keys are ignored too.
 
 ## What is in the dex
 
@@ -24,7 +24,7 @@ Each row has its National Dex number, name, form label, types, Box / Row / Col /
 - `"caught"` is the Normal Living Dex.
 - `"shinyCaught"` is the Shiny Living Dex, kept in box/slot order.
 
-Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that list. Everything not listed is missing. A segmented Normal / Shiny control above the boxes switches only the header progress totals. It does not change which box is open. Opening a shiny box shows that box's shiny sprites, shiny caught state, and `S ` label, such as `S 0001-0030` and `S Alolan Forms`. The same labels are used in the box menu and the place line in search. Previous and next walk the whole sequence, from the first standard box through the last shiny alt box. Caught and missing slots are told apart by colour.
+Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that list. Everything not listed is missing. The header progress follows the open box: a normal or alt box shows the normal caught total, and a shiny box shows the shiny caught total. Opening a shiny box shows that box's shiny sprites, shiny caught state, and `S ` label, such as `S 0001-0030` and `S Alolan Forms`. The same labels are used in the box menu and the place line in search. Previous and next walk the whole sequence, from the first standard box through the last shiny alt box. Caught and missing slots are told apart by colour.
 
 ## Run it
 
@@ -43,7 +43,7 @@ The box header is the box title, with previous and next arrows on either side. A
 - `data/sprite-fallbacks.json` lists forms that have no dedicated HOME file in PokeAPI/sprites and which local sprite is used instead.
 - `data/shiny-sprites.json` maps each sprite id to a local shiny HOME file, or to a recorded fallback.
 - `js/model/` loads that data and owns slot math, the combined box sequence, search, and sprite paths. Search text is indexed once when the catalog loads.
-- `js/state/store.js` persists the box in that sequence, the selected Pokémon, and which progress totals are shown. It migrates an older `mode` plus `boxId`, then ignores leftover `mode`, `boxId`, `filter`, `gameId`, and `boxView` keys.
+- `js/state/store.js` persists the box in that sequence and the selected Pokémon. It migrates an older `mode` plus `boxId` onto the matching view, then ignores leftover `mode`, `boxId`, `progressMode`, `filter`, `gameId`, and `boxView` keys.
 - `js/ui/box.js` is the box header and the 6×5 grid. Slot images use `loading="lazy"`.
 - `js/ui/box-menu.js` is the box menu. Each Box Space is one 6-column grid. `boxMeter` in `js/model/catalog.js` is the caught count for that box's normal or shiny list.
 - `assets/icons/boxes/` holds the open, in-progress, and closed box icons.

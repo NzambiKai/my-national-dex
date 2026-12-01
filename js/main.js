@@ -1,5 +1,5 @@
 import { entriesInBox, loadCatalog } from "./model/catalog.js";
-import { normalizeMode, isShinyMode } from "./model/mode.js";
+import { isShinyMode } from "./model/mode.js";
 import { searchEntries } from "./model/search.js";
 import { viewIdFor } from "./model/spaces.js";
 import { loadPreferences, savePreferences } from "./state/store.js";
@@ -31,7 +31,6 @@ function remember() {
   savePreferences({
     viewId: state.viewId,
     selectedId: state.selectedId,
-    progressMode: state.progressMode,
   });
 }
 
@@ -53,7 +52,7 @@ function paint({ scrollSlot = false } = {}) {
   const box = view.box;
   const entries = entriesInBox(catalog.entries, view.boxId);
   applyBoxClass();
-  renderProgress($("#progress-root"), catalog, state.progressMode);
+  renderProgress($("#progress-root"), catalog, view.variant);
   renderBox($("#box-root"), {
     box,
     entries,
@@ -111,15 +110,6 @@ function selectEntry(entry, { pulse = false } = {}) {
   } else {
     window.bootstrap.Offcanvas.getInstance($("#detail-offcanvas"))?.hide();
   }
-}
-
-function setProgressMode(mode) {
-  const next = normalizeMode(mode);
-  if (next === state.progressMode) return;
-  state.progressMode = next;
-  remember();
-  renderProgress($("#progress-root"), catalog, state.progressMode);
-  document.querySelector(`.mode-btn[data-progress-mode="${state.progressMode}"]`)?.focus();
 }
 
 function searchState() {
@@ -180,12 +170,6 @@ function bind() {
       $("#search-results").hidden = true;
       $("#search-input").setAttribute("aria-expanded", "false");
     }
-  });
-
-  $("#progress-root").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-progress-mode]");
-    if (!button) return;
-    setProgressMode(button.dataset.progressMode);
   });
 
   $("#box-root").addEventListener("click", (event) => {
@@ -334,7 +318,6 @@ async function start() {
   state = {
     viewId: view.viewId,
     selectedId: view.selectedId,
-    progressMode: normalizeMode(prefs.progressMode),
     highlightId: null,
     query: "",
     results: [],
