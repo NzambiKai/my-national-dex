@@ -1,14 +1,18 @@
 import { caughtIn } from "../model/catalog.js";
 import { isShinyMode } from "../model/mode.js";
 
+export function progressPhrase(total, mode = "normal") {
+  return isShinyMode(mode)
+    ? `of ${total} shiny Pokémon caught`
+    : `of ${total} Pokémon caught`;
+}
+
 export function renderProgress(root, catalog, mode = "normal") {
   const shiny = isShinyMode(mode);
   const total = catalog.entries.length;
   const caught = catalog.entries.filter((entry) => caughtIn(entry, mode)).length;
   const percent = total === 0 ? 0 : Math.round((caught / total) * 100);
-  const summary = shiny
-    ? `of ${total} tracked shiny Pokémon caught`
-    : `of ${total} tracked Pokémon caught`;
+  const summary = progressPhrase(total, mode);
   const eyebrow = shiny ? "Shiny Living Dex progress" : "Living Dex progress";
 
   root.innerHTML = `

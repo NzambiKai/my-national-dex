@@ -33,6 +33,7 @@ import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
 import { boxHeading, boxIdOfView, boxTitle, buildBoxSpaces, spaceIndexForView, spaceLabel, spaceTileName, variantOfView, viewIdFor } from "../js/model/spaces.js";
 import { scrubPreferences } from "../js/state/store.js";
 import { BOX_ICONS, boxMenuHtml, nextGridOffset } from "../js/ui/box-menu.js";
+import { progressPhrase } from "../js/ui/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -166,6 +167,8 @@ function expectIdList(name, ids, { ordered = false } = {}) {
 expectIdList("caught", collection.caught);
 expectIdList("shinyCaught", collection.shinyCaught, { ordered: true });
 
+expect(progressPhrase(1538) === "of 1538 Pokémon caught", "progress phrase drops tracked");
+expect(progressPhrase(1538, "shiny") === "of 1538 shiny Pokémon caught", "shiny progress phrase drops tracked");
 expect(locationText({ group: "standard", number: 1 }, 4) === "Box 1 · Row 1, Col 4 (Slot 4)", "location text");
 const box1 = boxes.boxes.find((box) => box.id === "standard-01");
 const alt1 = boxes.boxes.find((box) => box.id === "alt-01");
