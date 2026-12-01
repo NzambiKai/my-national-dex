@@ -10,11 +10,11 @@ function chevron(direction) {
   return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>`;
 }
 
-function header({ box, spaces, catalogEntries, mode }) {
+function header({ spaces, catalogEntries, viewId }) {
   return `
     <div class="box-header">
       <button type="button" class="box-nav" data-action="prev" aria-label="Previous box">${chevron("left")}</button>
-      ${boxMenuHtml({ spaces, entries: catalogEntries, currentBoxId: box.id, mode })}
+      ${boxMenuHtml({ spaces, entries: catalogEntries, currentViewId: viewId })}
       <button type="button" class="box-nav" data-action="next" aria-label="Next box">${chevron("right")}</button>
     </div>
   `;
@@ -46,8 +46,8 @@ function slotButton(entry, { selected, highlighted, mode }) {
   `;
 }
 
-export function renderBox(root, { box, entries, spaces, catalogEntries, selectedId, highlightId, mode = "normal" }) {
-  const boxHeader = header({ box, spaces, catalogEntries, mode });
+export function renderBox(root, { box, entries, spaces, catalogEntries, selectedId, highlightId, mode = "normal", viewId }) {
+  const boxHeader = header({ spaces, catalogEntries, viewId });
 
   if (!box.catalogued) {
     const title = boxTitle(box, mode);
