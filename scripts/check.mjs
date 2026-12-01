@@ -36,7 +36,7 @@ import { boxHeading, boxIdOfView, boxTitle, buildBoxSpaces, spaceIndexForView, s
 import { scrubPreferences } from "../js/state/store.js";
 import { BOX_ICONS, boxMenuHtml, nextGridOffset } from "../js/ui/box-menu.js";
 import { renderDetail } from "../js/ui/detail.js";
-import { progressPhrase } from "../js/ui/progress.js";
+import { progressPhrase, progressState, renderProgress } from "../js/ui/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -187,6 +187,50 @@ expectIdList("shinyCaught", collection.shinyCaught, { ordered: true });
 
 expect(progressPhrase(1538) === "of 1538 Pokémon caught", "progress phrase drops tracked");
 expect(progressPhrase(1538, "shiny") === "of 1538 shiny Pokémon caught", "shiny progress phrase drops tracked");
+const progressCatalog = {
+  entries: [
+    { caught: true, shinyCaught: false },
+    { caught: true, shinyCaught: true },
+    { caught: false, shinyCaught: false },
+  ],
+};
+const normalProgress = progressState(progressCatalog);
+const shinyProgress = progressState(progressCatalog, "shiny");
+const emptyProgress = progressState({ entries: [] });
+expect(normalProgress.caught === 2 && normalProgress.total === 3 && normalProgress.percent === 67 && normalProgress.label === "Living Dex progress", "normal header progress reads caught");
+expect(shinyProgress.caught === 1 && shinyProgress.percent === 33 && shinyProgress.phrase === "of 3 shiny Pokémon caught" && shinyProgress.label === "Shiny Living Dex progress", "shiny header progress reads shinyCaught");
+expect(emptyProgress.percent === 0 && emptyProgress.caught === 0 && emptyProgress.phrase === "of 0 Pokémon caught", "empty catalog progress stays at zero");
+function progressMounts() {
+  const fill = { style: { width: "" } };
+  return {
+    count: { innerHTML: "" },
+    meter: {
+      attrs: {},
+      fill,
+      setAttribute(name, value) {
+        this.attrs[name] = String(value);
+      },
+      querySelector(selector) {
+        return selector === ".header-meter-fill" ? fill : null;
+      },
+    },
+  };
+}
+const normalMounts = progressMounts();
+renderProgress(normalMounts.count, normalMounts.meter, progressCatalog);
+expect(normalMounts.count.innerHTML.includes("<strong>2</strong> of 3 Pokémon caught") && normalMounts.count.innerHTML.includes("67% caught"), "header count bolds the caught number");
+expect(normalMounts.meter.attrs.role === "progressbar" && normalMounts.meter.attrs["aria-valuenow"] === "67" && normalMounts.meter.attrs["aria-valuemin"] === "0" && normalMounts.meter.attrs["aria-valuemax"] === "100" && normalMounts.meter.attrs["aria-label"] === "Living Dex progress", "header meter keeps progressbar semantics");
+expect(normalMounts.meter.fill.style.width === "67%", "header meter fill uses the caught percent");
+const shinyMounts = progressMounts();
+renderProgress(shinyMounts.count, shinyMounts.meter, progressCatalog, "shiny");
+expect(shinyMounts.count.innerHTML.includes("<strong>1</strong> of 3 shiny Pokémon caught") && shinyMounts.meter.attrs["aria-valuenow"] === "33" && shinyMounts.meter.attrs["aria-label"] === "Shiny Living Dex progress", "shiny boxes switch the header totals");
+const page = await readFile(join(root, "index.html"), "utf8");
+const headerHtml = page.slice(page.indexOf("<header"), page.indexOf("</header>"));
+const mainHtml = page.slice(page.indexOf("<main"), page.indexOf("</main>"));
+const progressSource = await readFile(join(root, "js/ui/progress.js"), "utf8");
+expect(headerHtml.includes('id="progress-root"') && headerHtml.includes('id="progress-meter"') && headerHtml.includes('role="progressbar"') && headerHtml.includes("aria-valuenow") && headerHtml.includes("aria-label"), "progress count and meter live in the header");
+expect(!mainHtml.includes("progress-root") && !page.includes("progress-card"), "the separate progress card is gone");
+expect(!progressSource.includes("progress-card") && !progressSource.includes("progress-meta") && !progressSource.includes("home-progress"), "progress module no longer renders the old card");
 expect(locationText({ group: "standard", number: 1 }, 4) === "Box 1 · Row 1, Col 4 (Slot 4)", "location text");
 const box1 = boxes.boxes.find((box) => box.id === "standard-01");
 const alt1 = boxes.boxes.find((box) => box.id === "alt-01");
@@ -218,6 +262,10 @@ expect(!bulbasaurDetail.includes("Catchable on:") && !bulbasaurDetail.includes("
 expect(celebiDetail.includes("<h3>Catchable on</h3>") && !celebiDetail.includes("catchable-label"), "empty catchable state uses the same heading");
 const detailCss = await readFile(join(root, "css/app.css"), "utf8");
 expect(!detailCss.includes("catchable-label"), "catchable heading reuses the box location heading style");
+expect(!detailCss.includes("progress-card") && !detailCss.includes("home-progress") && !detailCss.includes("progress-meta") && !detailCss.includes("progress-count"), "old progress card styles are gone");
+expect(detailCss.includes("linear-gradient(90deg, #7ef0e4, #14b8a6 45%, #0f766e)"), "header meter keeps the teal gradient");
+expect(/\.header-percent\s*\{[^}]*text-transform:\s*uppercase/.test(detailCss), "the caught percent is small uppercase");
+expect(/@media \(max-width:\s*575\.98px\)\s*\{[\s\S]*?\.header-percent\s*\{[^}]*display:\s*none/.test(detailCss), "small screens hide the caught percent");
 const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);

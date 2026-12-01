@@ -52,7 +52,7 @@ function paint({ scrollSlot = false } = {}) {
   const box = view.box;
   const entries = entriesInBox(catalog.entries, view.boxId);
   applyBoxClass();
-  renderProgress($("#progress-root"), catalog, view.variant);
+  renderProgress($("#progress-root"), $("#progress-meter"), catalog, view.variant);
   renderBox($("#box-root"), {
     box,
     entries,

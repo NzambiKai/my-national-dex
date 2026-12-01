@@ -7,31 +7,31 @@ export function progressPhrase(total, mode = "normal") {
     : `of ${total} Pokémon caught`;
 }
 
-export function renderProgress(root, catalog, mode = "normal") {
-  const shiny = isShinyMode(mode);
+function progressLabel(mode) {
+  return isShinyMode(mode) ? "Shiny Living Dex progress" : "Living Dex progress";
+}
+
+export function progressState(catalog, mode = "normal") {
   const total = catalog.entries.length;
   const caught = catalog.entries.filter((entry) => caughtIn(entry, mode)).length;
   const percent = total === 0 ? 0 : Math.round((caught / total) * 100);
-  const summary = progressPhrase(total, mode);
-  const eyebrow = shiny ? "Shiny Living Dex progress" : "Living Dex progress";
+  return {
+    caught,
+    total,
+    percent,
+    phrase: progressPhrase(total, mode),
+    label: progressLabel(mode),
+  };
+}
 
-  root.innerHTML = `
-    <div class="card progress-card${shiny ? " is-shiny-totals" : ""}">
-      <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2">
-          <div>
-            <p class="eyebrow mb-1">${eyebrow}</p>
-            <p class="progress-count mb-0">
-              <strong>${caught}</strong>
-              <span>${summary}</span>
-            </p>
-          </div>
-          <p class="progress-meta mb-0">${percent}% caught</p>
-        </div>
-        <div class="progress home-progress mt-3" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${eyebrow}">
-          <div class="progress-bar" style="width:${percent}%"></div>
-        </div>
-      </div>
-    </div>
-  `;
+export function renderProgress(countRoot, meterRoot, catalog, mode = "normal") {
+  const state = progressState(catalog, mode);
+  countRoot.innerHTML = `<span class="header-count"><strong>${state.caught}</strong> ${state.phrase}</span> <span class="header-percent">${state.percent}% caught</span>`;
+  meterRoot.setAttribute("role", "progressbar");
+  meterRoot.setAttribute("aria-valuenow", String(state.percent));
+  meterRoot.setAttribute("aria-valuemin", "0");
+  meterRoot.setAttribute("aria-valuemax", "100");
+  meterRoot.setAttribute("aria-label", state.label);
+  const fill = meterRoot.querySelector(".header-meter-fill");
+  if (fill) fill.style.width = `${state.percent}%`;
 }
