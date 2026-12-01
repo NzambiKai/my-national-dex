@@ -1,5 +1,5 @@
 import { BOX_METER_STATE, boxMeter } from "../model/catalog.js";
-import { boxTitle, spaceIndexForBox } from "../model/spaces.js";
+import { boxTitle, spaceIndexForView } from "../model/spaces.js";
 import { escapeHtml } from "./html.js";
 
 export const BOX_ICONS = {
@@ -9,10 +9,6 @@ export const BOX_ICONS = {
 };
 
 export const MENU_COLUMNS = 6;
-
-function fillPercent(ratio) {
-  return Math.round(ratio * 1000) / 10;
-}
 
 function accessibleLabel(name, meter) {
   if (!meter.total) return `${name}, nothing catalogued yet`;
@@ -25,51 +21,32 @@ function chevron(direction) {
 }
 
 export function boxIconHtml(meter) {
-  const fill = fillPercent(meter.ratio);
-  const tone = fill <= 0 ? " is-empty" : fill >= 100 ? " is-full" : "";
   const icon = BOX_ICONS[meter.state];
   return `
-    <span class="box-icon${tone}" style="--fill: ${fill}%" aria-hidden="true">
-      <img class="box-icon-muted" src="${icon}" alt="" width="70" height="70" draggable="false" decoding="async">
-      <img class="box-icon-fill" src="${icon}" alt="" width="70" height="70" draggable="false" decoding="async">
+    <span class="box-icon" aria-hidden="true">
+      <img src="${icon}" alt="" width="70" height="70" draggable="false" decoding="async">
     </span>
   `;
 }
 
-function menuItem(box, entries, currentBoxId, mode) {
-  const meter = boxMeter(entries, box.id, mode);
-  const name = boxTitle(box, mode);
+function menuItem(view, entries, currentViewId) {
+  const meter = boxMeter(entries, view.boxId, view.variant);
+  const name = boxTitle(view.box, view.variant);
   const label = accessibleLabel(name, meter);
-  const current = box.id === currentBoxId;
+  const current = view.id === currentViewId;
   return `
-    <button type="button" class="box-menu-item${current ? " is-current" : ""}" data-box-id="${escapeHtml(box.id)}" aria-current="${current ? "true" : "false"}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
+    <button type="button" class="box-menu-item${current ? " is-current" : ""}" data-box-id="${escapeHtml(view.id)}" aria-current="${current ? "true" : "false"}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
       ${boxIconHtml(meter)}
       <span class="box-menu-name">${escapeHtml(name)}</span>
     </button>
   `;
 }
 
-function sectionMarkup(id, label, boxes, entries, currentBoxId, mode) {
-  const items = boxes.map((box) => menuItem(box, entries, currentBoxId, mode)).join("");
-  return `
-    <div class="box-menu-section" role="group" aria-labelledby="${id}">
-      <p id="${id}" class="box-menu-label">${escapeHtml(label)}</p>
-      <div class="box-menu-grid">${items}</div>
-    </div>
-  `;
-}
-
-function pageMarkup(space, entries, currentBoxId, mode, active) {
-  const spaceId = `box-space-${space.number}`;
-  const standard = space.boxes.filter((box) => box.group === "standard");
-  const alt = space.boxes.filter((box) => box.group !== "standard");
-  const sections = [
-    standard.length ? sectionMarkup(`${spaceId}-standard`, "Standard", standard, entries, currentBoxId, mode) : "",
-    alt.length ? sectionMarkup(`${spaceId}-alt`, "Alt Forms", alt, entries, currentBoxId, mode) : "",
-  ].join("");
+function pageMarkup(space, entries, currentViewId, active) {
+  const items = space.views.map((view) => menuItem(view, entries, currentViewId)).join("");
   return `
     <div class="box-menu-page" data-space-page="${space.number}" role="group" aria-labelledby="box-menu-space-label" ${active ? "" : "hidden"}>
-      ${sections}
+      <div class="box-menu-grid">${items}</div>
     </div>
   `;
 }
@@ -92,76 +69,47 @@ export function showMenuSpace(menu, spaceNumber) {
   return next;
 }
 
-// Arrow keys walk the visible Box Space in reading order. Each labelled
-// group is its own 6-column grid, so a short row hands off to the next group.
-export function nextGridPosition(lengths, position, key, columns = MENU_COLUMNS) {
-  const group = position?.group ?? 0;
-  const offset = position?.offset ?? 0;
-  const len = lengths[group] ?? 0;
-  if (!len) return { group: 0, offset: 0 };
-  const col = offset % columns;
-  const row = Math.floor(offset / columns);
-  const rows = Math.ceil(len / columns);
-  const stay = { group, offset };
+// Arrow keys walk the visible Box Space in reading order, one 6-column grid.
+export function nextGridOffset(length, offset, key, columns = MENU_COLUMNS) {
+  if (!length) return 0;
+  const index = Number.isInteger(offset) ? offset : 0;
+  const clamped = Math.min(Math.max(index, 0), length - 1);
+  const row = Math.floor(clamped / columns);
+  const rows = Math.ceil(length / columns);
 
-  if (key === "ArrowRight") {
-    if (offset + 1 < len) return { group, offset: offset + 1 };
-    if (group + 1 < lengths.length) return { group: group + 1, offset: 0 };
-    return stay;
-  }
-  if (key === "ArrowLeft") {
-    if (offset > 0) return { group, offset: offset - 1 };
-    if (group > 0) return { group: group - 1, offset: lengths[group - 1] - 1 };
-    return stay;
-  }
+  if (key === "ArrowRight") return Math.min(clamped + 1, length - 1);
+  if (key === "ArrowLeft") return Math.max(clamped - 1, 0);
   if (key === "ArrowDown") {
-    const below = offset + columns;
-    if (below < len) return { group, offset: below };
-    if (row < rows - 1) return { group, offset: len - 1 };
-    if (group + 1 < lengths.length) return { group: group + 1, offset: Math.min(col, lengths[group + 1] - 1) };
-    return stay;
+    const below = clamped + columns;
+    if (below < length) return below;
+    if (row < rows - 1) return length - 1;
+    return clamped;
   }
   if (key === "ArrowUp") {
-    if (row > 0) return { group, offset: offset - columns };
-    if (group > 0) {
-      const prevLen = lengths[group - 1];
-      const lastRowStart = Math.floor((prevLen - 1) / columns) * columns;
-      return { group: group - 1, offset: Math.min(lastRowStart + col, prevLen - 1) };
-    }
-    return stay;
+    if (row > 0) return clamped - columns;
+    return clamped;
   }
-  return stay;
+  return clamped;
 }
 
 export function menuItemForKey(menu, current, key) {
   const page = menu?.querySelector("[data-space-page]:not([hidden])");
   if (!page) return null;
-  const groups = [...page.querySelectorAll(".box-menu-section")].map((section) => [...section.querySelectorAll(".box-menu-item")]);
-  const lengths = groups.map((group) => group.length).filter((length) => length > 0);
-  const filled = groups.filter((group) => group.length);
-  if (!filled.length) return null;
-  let group = 0;
-  let offset = -1;
-  for (let index = 0; index < filled.length; index += 1) {
-    const found = filled[index].indexOf(current);
-    if (found >= 0) {
-      group = index;
-      offset = found;
-      break;
-    }
-  }
-  if (offset < 0) return filled[0][0];
-  const next = nextGridPosition(lengths, { group, offset }, key);
-  return filled[next.group]?.[next.offset] ?? current;
+  const items = [...page.querySelectorAll(".box-menu-item")];
+  if (!items.length) return null;
+  const offset = items.indexOf(current);
+  if (offset < 0) return items[0];
+  return items[nextGridOffset(items.length, offset, key)] ?? current;
 }
 
-export function boxMenuHtml({ spaces, entries, currentBoxId, mode = "normal" }) {
+export function boxMenuHtml({ spaces, entries, currentViewId }) {
   const list = spaces ?? [];
-  const current = list.flatMap((space) => space.boxes).find((box) => box.id === currentBoxId);
-  const name = boxTitle(current, mode);
-  const activeNumber = (list[spaceIndexForBox(list, currentBoxId)]?.number) ?? 1;
+  const views = list.flatMap((space) => space.views ?? []);
+  const current = views.find((view) => view.id === currentViewId);
+  const name = current ? boxTitle(current.box, current.variant) : "";
+  const activeNumber = (list[spaceIndexForView(list, currentViewId)]?.number) ?? 1;
   const lastNumber = list.at(-1)?.number ?? 1;
-  const pages = list.map((space) => pageMarkup(space, entries, currentBoxId, mode, space.number === activeNumber)).join("");
+  const pages = list.map((space) => pageMarkup(space, entries, currentViewId, space.number === activeNumber)).join("");
   return `
     <div class="dropdown box-menu">
       <h2 class="visually-hidden">${escapeHtml(name)}</h2>

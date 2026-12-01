@@ -30,9 +30,9 @@ import { locationText, slotPosition, standardPlacement } from "../js/model/locat
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
 import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
-import { boxHeading, boxTitle, buildBoxSpaces, spaceIndexForBox, spaceLabel, spaceTileName } from "../js/model/spaces.js";
+import { boxHeading, boxIdOfView, boxTitle, buildBoxSpaces, spaceIndexForView, spaceLabel, spaceTileName, variantOfView, viewIdFor } from "../js/model/spaces.js";
 import { scrubPreferences } from "../js/state/store.js";
-import { BOX_ICONS, nextGridPosition } from "../js/ui/box-menu.js";
+import { BOX_ICONS, boxMenuHtml, nextGridOffset } from "../js/ui/box-menu.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -102,13 +102,27 @@ expect(altBoxes.map((box) => box.title).join("\n") === ALT_BOX_NAMES.join("\n"),
 expect(altBoxes.every((box) => box.rangeLabel === box.title), "alt range labels should match box titles");
 
 const spaces = buildBoxSpaces(boxes.boxes);
+const sequence = spaces.flatMap((space) => space.views);
 const altSpan = `${ALT_BOX_NAMES[0]}–${ALT_BOX_NAMES.at(-1)}`;
-expect(spaces.length === 2, `expected 2 Box Spaces, got ${spaces.length}`);
-expect(spaces[0].label === "0001 - 0900" && spaces[0].boxes.length === 30, `space 1 drifted: ${spaces[0].label}`);
-expect(spaces[1].label === `0901 - 1025 · ${altSpan}` && spaces[1].boxes.length === 26, `space 2 drifted: ${spaces[1].label}`);
-expect(spaces[1].boxes.filter((box) => box.group === "standard").length === 5, "space 2 should keep the last standard boxes ahead of Alt Forms");
-expect(spaces[1].boxes.filter((box) => box.group === "alt").length === 21, "space 2 should include every Alt Forms box");
-expect(spaceIndexForBox(spaces, "standard-01") === 0 && spaceIndexForBox(spaces, "alt-01") === 1, "box space lookup drifted");
+const shinyAltSpan = `S ${ALT_BOX_NAMES[0]}–S ${ALT_BOX_NAMES.at(-1)}`;
+expect(spaces.length === 4, `expected 4 Box Spaces, got ${spaces.length}`);
+expect(sequence.length === 112, `expected 112 views, got ${sequence.length}`);
+expect(spaces[0].label === "0001 - 0900" && spaces[0].views.length === 30, `space 1 drifted: ${spaces[0].label}`);
+expect(spaces[1].label === `0901 - 1025 · ${altSpan} · S 0001-0120` && spaces[1].views.length === 30, `space 2 drifted: ${spaces[1].label}`);
+expect(spaces[2].label === "S 0121-1020" && spaces[2].views.length === 30, `space 3 drifted: ${spaces[2].label}`);
+expect(spaces[3].label === `S 1021-1025 · ${shinyAltSpan}` && spaces[3].views.length === 22, `space 4 drifted: ${spaces[3].label}`);
+expect(spaceLabel(spaces[1]) === spaces[1].label && spaceLabel(null) === "", "space label should read the page summary");
+const page2 = spaces[1].views;
+expect(page2[0].id === "standard-31" && page2[4].id === "standard-35", "space 2 should open with the last standard boxes");
+expect(page2.slice(5, 26).every((view) => view.box.group === "alt" && view.variant === "normal"), "space 2 should keep every Alt Forms box in the middle");
+expect(page2[25].id === "alt-21" && page2[26].id === "shiny:standard-01" && page2[29].id === "shiny:standard-04", "space 2 should cross from alt forms into shiny standards");
+expect(sequence[0].id === "standard-01" && sequence[34].id === "standard-35" && sequence[35].id === "alt-01" && sequence[55].id === "alt-21", "normal sequence is standards then alt forms");
+expect(sequence[56].id === "shiny:standard-01" && sequence[90].id === "shiny:standard-35" && sequence[91].id === "shiny:alt-01" && sequence.at(-1).id === "shiny:alt-21", "shiny boxes follow alt forms, standards then alt forms");
+expect(sequence.filter((view) => view.variant === "shiny").length === 56 && sequence.filter((view) => view.variant === "normal").length === 56, "each physical box has one normal and one shiny view");
+expect(spaceIndexForView(spaces, "standard-01") === 0 && spaceIndexForView(spaces, "alt-01") === 1 && spaceIndexForView(spaces, "shiny:standard-01") === 1, "box space lookup drifted");
+expect(spaceIndexForView(spaces, "shiny:standard-05") === 2 && spaceIndexForView(spaces, "shiny:alt-21") === 3 && spaceIndexForView(spaces, "missing") === 0, "shiny box space lookup drifted");
+expect(viewIdFor("standard-01", "shiny") === "shiny:standard-01" && viewIdFor("shiny:standard-01", "shiny") === "shiny:standard-01", "shiny view id");
+expect(viewIdFor("shiny:alt-02", "normal") === "alt-02" && variantOfView("shiny:alt-02") === "shiny" && boxIdOfView("shiny:alt-02") === "alt-02", "view id round trip");
 
 const boxById = new Map(boxes.boxes.map((box) => [box.id, box]));
 const gameIds = new Set(games.games.map((game) => game.id));
@@ -165,19 +179,22 @@ expect(locationText(alt1, 17) === "Alolan Forms · Row 3, Col 5 (Slot 17)", "alt
 expect(locationText(alt1, 17, "shiny") === "S Alolan Forms · Row 3, Col 5 (Slot 17)", "shiny alt location text");
 const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
-expect(spaceLabel(spaces[0], "shiny") === "S 0001-0900", `shiny space 1 label drifted: ${spaceLabel(spaces[0], "shiny")}`);
-expect(spaceLabel(spaces[1], "shiny") === `S 0901-1025 · S ${ALT_BOX_NAMES[0]}–S ${ALT_BOX_NAMES.at(-1)}`, `shiny space 2 label drifted: ${spaceLabel(spaces[1], "shiny")}`);
 expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);
 expect(boxTitle(box1, "shiny") === "S 0001-0030", "shiny standard box title");
 expect(boxTitle(alt1) === "Alolan Forms" && boxTitle(alt1, "shiny") === "S Alolan Forms", "alt box title");
 expect(boxTitle(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box title");
-expect(nextGridPosition([30], { group: 0, offset: 5 }, "ArrowRight").offset === 6, "menu arrow moves to the next row");
-expect(nextGridPosition([30], { group: 0, offset: 0 }, "ArrowDown").offset === 6, "menu arrow moves down a column");
-expect(nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").group === 1 && nextGridPosition([5, 21], { group: 0, offset: 4 }, "ArrowDown").offset === 4, "menu arrow crosses into Alt Forms");
-expect(nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").group === 0 && nextGridPosition([5, 21], { group: 1, offset: 0 }, "ArrowUp").offset === 0, "menu arrow crosses back to Standard");
-const keptPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
-expect(keptPrefs.boxId === "standard-01" && keptPrefs.selectedId === "0001" && keptPrefs.mode === "shiny", "preference fields are kept");
-expect(keptPrefs.filter === undefined && keptPrefs.gameId === undefined && keptPrefs.boxView === undefined, "legacy preference keys are ignored");
+expect(nextGridOffset(30, 5, "ArrowRight") === 6, "menu arrow moves across a row");
+expect(nextGridOffset(30, 0, "ArrowDown") === 6, "menu arrow moves down a column");
+expect(nextGridOffset(30, 29, "ArrowRight") === 29 && nextGridOffset(30, 0, "ArrowLeft") === 0, "menu arrow stays inside the visible page");
+expect(nextGridOffset(30, 25, "ArrowRight") === 26, "menu arrow moves from the last alt box into the first shiny box");
+expect(nextGridOffset(30, 6, "ArrowUp") === 0 && nextGridOffset(22, 18, "ArrowDown") === 18, "menu arrow stops at the first and last row");
+const migratedPrefs = scrubPreferences({ boxId: "standard-01", selectedId: "0001", mode: "shiny", filter: "caught", gameId: "s", boxView: "list" });
+expect(migratedPrefs.viewId === "shiny:standard-01" && migratedPrefs.selectedId === "0001" && migratedPrefs.progressMode === "shiny", "shiny mode migrates onto the shiny box and the progress switch");
+expect(migratedPrefs.boxId === undefined && migratedPrefs.mode === undefined && migratedPrefs.filter === undefined && migratedPrefs.gameId === undefined && migratedPrefs.boxView === undefined, "legacy preference keys are ignored");
+const normalPrefs = scrubPreferences({ boxId: "alt-01", selectedId: "0037-alola", mode: "normal" });
+expect(normalPrefs.viewId === "alt-01" && normalPrefs.progressMode === "normal" && normalPrefs.mode === undefined, "normal mode stays on the same box");
+const keptPrefs = scrubPreferences({ viewId: "shiny:alt-03", selectedId: "x", progressMode: "normal", mode: "shiny", boxId: "standard-01" });
+expect(keptPrefs.viewId === "shiny:alt-03" && keptPrefs.progressMode === "normal" && keptPrefs.mode === undefined && keptPrefs.boxId === undefined, "a saved view is not rewritten by a leftover mode");
 expect(Object.keys(scrubPreferences(null)).length === 0 && Object.keys(scrubPreferences(["boxView"])).length === 0, "preference scrub rejects non-objects");
 
 const meterEntries = [
@@ -189,10 +206,16 @@ const partialMeter = boxMeter(meterEntries, "sample");
 const shinyMeter = boxMeter(meterEntries, "sample", "shiny");
 const emptyMeter = boxMeter(meterEntries.map((entry) => ({ ...entry, caught: false })), "sample");
 const fullMeter = boxMeter(meterEntries.map((entry) => ({ ...entry, shinyCaught: true })), "sample", "shiny");
-expect(partialMeter.state === BOX_METER_STATE.inProgress && partialMeter.caught === 1 && partialMeter.total === 3 && partialMeter.ratio > 0 && partialMeter.ratio < 1, "partial box meter");
+const shortBox = [
+  { id: "s1", boxId: "short", slot: 1, caught: true, shinyCaught: false },
+  { id: "s2", boxId: "short", slot: 2, caught: true, shinyCaught: true },
+];
+expect(partialMeter.state === BOX_METER_STATE.inProgress && partialMeter.caught === 1 && partialMeter.total === 3 && partialMeter.ratio === undefined, "partial box meter");
 expect(shinyMeter.state === BOX_METER_STATE.inProgress && shinyMeter.caught === 1 && shinyMeter.total === 3, "shiny box meter reads shinyCaught");
-expect(emptyMeter.state === BOX_METER_STATE.notStarted && emptyMeter.caught === 0 && emptyMeter.ratio === 0, "empty box meter");
-expect(fullMeter.state === BOX_METER_STATE.complete && fullMeter.caught === 3 && fullMeter.ratio === 1, "complete box meter");
+expect(emptyMeter.state === BOX_METER_STATE.notStarted && emptyMeter.caught === 0, "empty box meter");
+expect(fullMeter.state === BOX_METER_STATE.complete && fullMeter.caught === 3, "complete box meter");
+expect(boxMeter(shortBox, "short").state === BOX_METER_STATE.complete && boxMeter(shortBox, "short").total === 2, "a short box is complete when every entry is caught");
+expect(boxMeter(shortBox, "short", "shiny").state === BOX_METER_STATE.inProgress, "a short shiny box stays in progress until each shiny is caught");
 expect(boxMeter(meterEntries, "missing").state === BOX_METER_STATE.notStarted && boxMeter(meterEntries, "missing").total === 0, "unknown box meter");
 expect(Object.keys(BOX_ICONS).join() === Object.values(BOX_METER_STATE).join(), `box icon states drifted: ${Object.keys(BOX_ICONS).join()}`);
 for (const [stateName, iconPath] of Object.entries(BOX_ICONS)) {
@@ -207,6 +230,51 @@ for (const [stateName, iconPath] of Object.entries(BOX_ICONS)) {
   expect(!/<!--/.test(svg) && !/illustrator/i.test(svg), `${stateName} icon still has an Illustrator comment`);
   expect(!/\sid\s*=/i.test(svg), `${stateName} icon still has an id`);
 }
+const caughtIds = new Set(collection.caught);
+const shinyCaughtIds = new Set(collection.shinyCaught);
+const menuEntries = dex.entries.map((entry) => ({
+  ...entry,
+  caught: caughtIds.has(entry.id),
+  shinyCaught: shinyCaughtIds.has(entry.id),
+}));
+const menuHtml = boxMenuHtml({ spaces, entries: menuEntries, currentViewId: "standard-35" });
+expect(!menuHtml.includes("box-menu-section") && !menuHtml.includes("box-menu-label") && !menuHtml.includes("--fill") && !menuHtml.includes("box-icon-fill") && !menuHtml.includes("box-icon-muted"), "box menu is one grid without a meter fill");
+expect((menuHtml.match(/box-menu-grid/g) ?? []).length === spaces.length, "each Box Space is a single grid");
+expect(menuHtml.indexOf(">Alcremie Forms 3<") < menuHtml.indexOf(">S 0001-0030<"), "shiny boxes follow alt forms in the menu");
+expect(menuHtml.indexOf(">0001 - 0030<") < menuHtml.indexOf(">Alolan Forms<"), "standard boxes stay ahead of alt forms in the menu");
+function iconFor(viewId) {
+  const rest = menuHtml.split(`data-box-id="${viewId}"`)[1] ?? "";
+  return rest.match(/assets\/icons\/boxes\/[a-z-]+\.svg/)?.[0] ?? "";
+}
+for (const view of sequence) {
+  const meter = boxMeter(menuEntries, view.boxId, view.variant);
+  expect(iconFor(view.id) === BOX_ICONS[meter.state], `${view.id} icon should be ${meter.state}, got ${iconFor(view.id)}`);
+}
+const fixtureBox = { id: "short", group: "alt", number: 1, title: "Short Box" };
+const emptyBox = { id: "empty", group: "standard", number: 1, title: "Empty", dexStart: 1, dexEnd: 2 };
+const fixtureSpaces = [{
+  number: 1,
+  views: [
+    { id: "short", boxId: "short", variant: "normal", box: fixtureBox },
+    { id: "empty", boxId: "empty", variant: "normal", box: emptyBox },
+    { id: "shiny:short", boxId: "short", variant: "shiny", box: fixtureBox },
+  ],
+}];
+const fixtureEntries = [
+  { id: "s1", boxId: "short", slot: 1, caught: true, shinyCaught: false },
+  { id: "s2", boxId: "short", slot: 2, caught: true, shinyCaught: true },
+  { id: "e1", boxId: "empty", slot: 1, caught: false, shinyCaught: false },
+  { id: "e2", boxId: "empty", slot: 2, caught: false, shinyCaught: false },
+];
+const fixtureHtml = boxMenuHtml({ spaces: fixtureSpaces, entries: fixtureEntries, currentViewId: "short" });
+function fixtureIcon(viewId) {
+  const rest = fixtureHtml.split(`data-box-id="${viewId}"`)[1] ?? "";
+  return rest.match(/assets\/icons\/boxes\/[a-z-]+\.svg/)?.[0] ?? "";
+}
+expect(fixtureIcon("short") === BOX_ICONS[BOX_METER_STATE.complete], "a short full box uses the closed lid");
+expect(fixtureIcon("empty") === BOX_ICONS[BOX_METER_STATE.notStarted], "zero caught uses the open lid");
+expect(fixtureIcon("shiny:short") === BOX_ICONS[BOX_METER_STATE.inProgress], "a shiny view reads shinyCaught, not the normal box");
+expect(!fixtureHtml.includes("--fill"), "fixture menu has no meter fill");
 expect(standardPlacement(1025).boxNumber === 35 && standardPlacement(1025).slot === 5, "final box");
 
 const prepared = dex.entries.map((entry) => ({

@@ -1,6 +1,7 @@
 import { entriesInBox, loadCatalog } from "./model/catalog.js";
 import { normalizeMode, isShinyMode } from "./model/mode.js";
 import { searchEntries } from "./model/search.js";
+import { viewIdFor } from "./model/spaces.js";
 import { loadPreferences, savePreferences } from "./state/store.js";
 import { renderBox } from "./ui/box.js";
 import { menuItemForKey, showMenuSpace } from "./ui/box-menu.js";
@@ -22,20 +23,20 @@ function selectedEntry() {
   return catalog.entries.find((entry) => entry.id === state.selectedId) ?? null;
 }
 
-function currentBox() {
-  return catalog.boxes.find((box) => box.id === state.boxId) ?? catalog.boxes[0];
+function currentView() {
+  return catalog.views.find((view) => view.id === state.viewId) ?? catalog.views[0];
 }
 
 function remember() {
   savePreferences({
-    boxId: state.boxId,
+    viewId: state.viewId,
     selectedId: state.selectedId,
-    mode: state.mode,
+    progressMode: state.progressMode,
   });
 }
 
-function applyModeClass() {
-  document.body.classList.toggle("is-shiny-mode", isShinyMode(state.mode));
+function applyBoxClass() {
+  document.body.classList.toggle("is-shiny-mode", isShinyMode(currentView().variant));
 }
 
 function closeSearch() {
@@ -48,9 +49,11 @@ function closeSearch() {
 
 function paint({ scrollSlot = false } = {}) {
   const restoreAction = document.activeElement?.dataset?.action;
-  const box = currentBox();
-  const entries = entriesInBox(catalog.entries, box.id);
-  renderProgress($("#progress-root"), catalog, state.mode);
+  const view = currentView();
+  const box = view.box;
+  const entries = entriesInBox(catalog.entries, view.boxId);
+  applyBoxClass();
+  renderProgress($("#progress-root"), catalog, state.progressMode);
   renderBox($("#box-root"), {
     box,
     entries,
@@ -58,10 +61,11 @@ function paint({ scrollSlot = false } = {}) {
     catalogEntries: catalog.entries,
     selectedId: state.selectedId,
     highlightId: state.highlightId,
-    mode: state.mode,
+    mode: view.variant,
+    viewId: view.id,
   });
 
-  const html = renderDetail(selectedEntry(), state.mode);
+  const html = renderDetail(selectedEntry(), view.variant);
   $("#detail-desktop").innerHTML = html;
   $("#detail-offcanvas-body").innerHTML = html;
   const selected = selectedEntry();
@@ -74,14 +78,15 @@ function paint({ scrollSlot = false } = {}) {
     const slot = document.querySelector(`[data-mon-id="${CSS.escape(state.highlightId)}"]`);
     slot?.scrollIntoView({ block: "center", behavior: "smooth" });
   }
+  if (state.query.trim()) refreshSearch();
 }
 
-function goToBox(boxId) {
-  const box = catalog.boxes.find((item) => item.id === boxId);
-  if (!box) return;
-  const entries = entriesInBox(catalog.entries, boxId);
+function goToView(viewId) {
+  const view = catalog.views.find((item) => item.id === viewId);
+  if (!view) return;
+  const entries = entriesInBox(catalog.entries, view.boxId);
   const keepSelection = entries.some((entry) => entry.id === state.selectedId);
-  state.boxId = boxId;
+  state.viewId = view.id;
   state.highlightId = null;
   state.selectedId = keepSelection ? state.selectedId : (entries[0]?.id ?? null);
   remember();
@@ -89,14 +94,14 @@ function goToBox(boxId) {
 }
 
 function stepBox(delta) {
-  const ids = catalog.boxes.map((box) => box.id);
-  const index = ids.indexOf(state.boxId);
-  goToBox(ids[(index + delta + ids.length) % ids.length]);
+  const ids = catalog.views.map((view) => view.id);
+  const index = Math.max(0, ids.indexOf(state.viewId));
+  goToView(ids[(index + delta + ids.length) % ids.length]);
 }
 
 function selectEntry(entry, { pulse = false } = {}) {
   state.selectedId = entry.id;
-  state.boxId = entry.boxId;
+  state.viewId = viewIdFor(entry.boxId, currentView().variant);
   state.highlightId = pulse ? entry.id : state.highlightId;
   remember();
   closeSearch();
@@ -108,21 +113,23 @@ function selectEntry(entry, { pulse = false } = {}) {
   }
 }
 
-function setMode(mode) {
+function setProgressMode(mode) {
   const next = normalizeMode(mode);
-  if (next === state.mode) return;
-  state.mode = next;
-  applyModeClass();
+  if (next === state.progressMode) return;
+  state.progressMode = next;
   remember();
-  if (state.query.trim()) refreshSearch();
-  paint();
-  document.querySelector(`.mode-btn[data-mode="${state.mode}"]`)?.focus();
+  renderProgress($("#progress-root"), catalog, state.progressMode);
+  document.querySelector(`.mode-btn[data-progress-mode="${state.progressMode}"]`)?.focus();
+}
+
+function searchState() {
+  return { ...state, mode: currentView().variant };
 }
 
 function refreshSearch() {
   state.results = searchEntries(catalog.entries, state.query);
   if (state.activeIndex >= state.results.length) state.activeIndex = 0;
-  renderSearchResults($("#search-results"), state);
+  renderSearchResults($("#search-results"), searchState());
 }
 
 function bind() {
@@ -144,7 +151,7 @@ function bind() {
       event.preventDefault();
       const delta = event.key === "ArrowDown" ? 1 : -1;
       state.activeIndex = (state.activeIndex + delta + state.results.length) % state.results.length;
-      renderSearchResults($("#search-results"), state);
+      renderSearchResults($("#search-results"), searchState());
       return;
     }
     if (event.key === "Enter") {
@@ -176,9 +183,9 @@ function bind() {
   });
 
   $("#progress-root").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-mode]");
+    const button = event.target.closest("[data-progress-mode]");
     if (!button) return;
-    setMode(button.dataset.mode);
+    setProgressMode(button.dataset.progressMode);
   });
 
   $("#box-root").addEventListener("click", (event) => {
@@ -200,7 +207,7 @@ function bind() {
     }
     const picked = event.target.closest("[data-box-id]");
     if (picked) {
-      goToBox(picked.dataset.boxId);
+      goToView(picked.dataset.boxId);
       return;
     }
     const slot = event.target.closest("[data-mon-id]");
@@ -296,10 +303,22 @@ function showError(message) {
 
 function initialView(prefs) {
   const saved = catalog.entries.find((entry) => entry.id === prefs.selectedId);
-  if (saved) return { boxId: saved.boxId, selectedId: saved.id };
-  const knownBox = catalog.boxes.some((box) => box.id === prefs.boxId);
-  const boxId = knownBox ? prefs.boxId : "standard-01";
-  return { boxId, selectedId: entriesInBox(catalog.entries, boxId)[0]?.id ?? null };
+  const requested = catalog.views.find((view) => view.id === prefs.viewId) ?? null;
+  if (saved) {
+    const variant = requested?.variant ?? "normal";
+    return { viewId: viewIdFor(saved.boxId, variant), selectedId: saved.id };
+  }
+  if (requested) {
+    return {
+      viewId: requested.id,
+      selectedId: entriesInBox(catalog.entries, requested.boxId)[0]?.id ?? null,
+    };
+  }
+  const fallback = catalog.views[0];
+  return {
+    viewId: fallback.id,
+    selectedId: entriesInBox(catalog.entries, fallback.boxId)[0]?.id ?? null,
+  };
 }
 
 async function start() {
@@ -313,15 +332,14 @@ async function start() {
   const prefs = loadPreferences();
   const view = initialView(prefs);
   state = {
-    boxId: view.boxId,
+    viewId: view.viewId,
     selectedId: view.selectedId,
-    mode: normalizeMode(prefs.mode),
+    progressMode: normalizeMode(prefs.progressMode),
     highlightId: null,
     query: "",
     results: [],
     activeIndex: 0,
   };
-  applyModeClass();
   remember();
 
   bind();

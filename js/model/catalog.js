@@ -68,11 +68,13 @@ export async function loadCatalog() {
   }
   boxIndex.set(entries, byBox);
 
+  const spaces = buildBoxSpaces(boxFile.boxes);
   return {
     entries,
     boxes: boxFile.boxes,
     groups: boxFile.groups,
-    spaces: buildBoxSpaces(boxFile.boxes),
+    spaces,
+    views: spaces.flatMap((space) => space.views),
     columns: boxFile.columns,
     slotsPerBox: boxFile.slotsPerBox,
   };
@@ -95,7 +97,9 @@ export function boxProgress(entries, boxId, mode = "normal") {
   return { caught, total: list.length };
 }
 
-// Icon shown on the Box List. Caught counts follow the active mode.
+// Open lid when nothing is caught, Poké Ball lid while some are caught,
+// closed lid when every entry is caught. The total is the box's own entries,
+// so a short box closes before it has 30 Pokémon. An empty catalog stays open.
 export const BOX_METER_STATE = {
   notStarted: "not-started",
   inProgress: "in-progress",
@@ -106,9 +110,8 @@ export function boxMeter(entries, boxId, mode = "normal") {
   const progress = boxProgress(entries, boxId, mode);
   const caught = progress?.caught ?? 0;
   const total = progress?.total ?? 0;
-  const ratio = total === 0 ? 0 : caught / total;
   let state = BOX_METER_STATE.inProgress;
-  if (caught <= 0 || total === 0) state = BOX_METER_STATE.notStarted;
+  if (total <= 0 || caught <= 0) state = BOX_METER_STATE.notStarted;
   else if (caught >= total) state = BOX_METER_STATE.complete;
-  return { caught, total, ratio, state };
+  return { caught, total, state };
 }
