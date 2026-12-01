@@ -230,6 +230,12 @@ for (const [stateName, iconPath] of Object.entries(BOX_ICONS)) {
   expect(!/<!--/.test(svg) && !/illustrator/i.test(svg), `${stateName} icon still has an Illustrator comment`);
   expect(!/\sid\s*=/i.test(svg), `${stateName} icon still has an id`);
 }
+const iconSvg = Object.fromEntries(await Promise.all(
+  Object.entries(BOX_ICONS).map(async ([stateName, iconPath]) => [stateName, await readFile(join(root, iconPath), "utf8")]),
+));
+expect(iconSvg[BOX_METER_STATE.notStarted].includes("4.5436141") && !iconSvg[BOX_METER_STATE.notStarted].includes("51.056513"), "not-started icon is the open flat lid");
+expect(iconSvg[BOX_METER_STATE.complete].includes("51.056513") && !iconSvg[BOX_METER_STATE.complete].includes("#cf0f2e"), "complete icon is the closed raised lid");
+expect(iconSvg[BOX_METER_STATE.inProgress].includes("#cf0f2e"), "in-progress icon keeps the Poké Ball on the lid");
 const caughtIds = new Set(collection.caught);
 const shinyCaughtIds = new Set(collection.shinyCaught);
 const menuEntries = dex.entries.map((entry) => ({
@@ -250,6 +256,10 @@ for (const view of sequence) {
   const meter = boxMeter(menuEntries, view.boxId, view.variant);
   expect(iconFor(view.id) === BOX_ICONS[meter.state], `${view.id} icon should be ${meter.state}, got ${iconFor(view.id)}`);
 }
+const hisuian = boxMeter(menuEntries, "alt-03");
+const gender1 = boxMeter(menuEntries, "alt-05");
+expect(hisuian.caught === 9 && hisuian.total === 16 && hisuian.state === BOX_METER_STATE.inProgress && iconFor("alt-03") === BOX_ICONS[BOX_METER_STATE.inProgress], "Hisuian Forms is in progress and uses the Poké Ball lid");
+expect(gender1.caught === 5 && gender1.total === 30 && gender1.state === BOX_METER_STATE.inProgress && iconFor("alt-05") === BOX_ICONS[BOX_METER_STATE.inProgress], "Gender Forms 1 is in progress and uses the Poké Ball lid");
 const fixtureBox = { id: "short", group: "alt", number: 1, title: "Short Box" };
 const emptyBox = { id: "empty", group: "standard", number: 1, title: "Empty", dexStart: 1, dexEnd: 2 };
 const fixtureSpaces = [{
