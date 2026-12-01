@@ -23,15 +23,20 @@
       <div class="container-xxl header-inner">
         <div class="brand">
           <img class="brand-mark" src="./assets/icons/icon-512.png" width="46" height="46" alt="">
-          <h1>National Living Dex</h1>
+          <div class="brand-copy">
+            <h1>National Living Dex</h1>
+            <p id="progress-root" class="header-progress" aria-live="polite"></p>
+          </div>
         </div>
+      </div>
+      <div id="progress-meter" class="header-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Living Dex progress">
+        <div class="header-meter-fill"></div>
       </div>
     </header>
 
     <main class="container-xxl app-shell">
       <div id="app-error" class="alert alert-danger" role="alert" hidden></div>
       <div class="row g-4 align-items-start">
-        <div class="col-12" id="progress-root" aria-live="polite"></div>
         <div class="col-xl-8 order-2 order-xl-1" id="box-root">
           <p class="loading-copy">Loading the Living Dex…</p>
         </div>
