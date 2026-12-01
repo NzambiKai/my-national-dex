@@ -1,6 +1,20 @@
 {
-  "note": "Nintendo Switch main-series games only. Pok\u00e9mon GO and pre-Switch games are intentionally absent. Legends: Z-A is included because it is a main-series Switch game.",
+  "note": "Nintendo Switch main-series games, in release order. FireRed and LeafGreen are included. Pokémon GO is intentionally absent. Legends: Z-A is included because it is a main-series Switch game.",
   "games": [
+    {
+      "id": "fr",
+      "name": "FireRed",
+      "short": "FireRed",
+      "color": "#e44516",
+      "ink": "#ffffff"
+    },
+    {
+      "id": "lg",
+      "name": "LeafGreen",
+      "short": "LeafGreen",
+      "color": "#2a9a45",
+      "ink": "#ffffff"
+    },
     {
       "id": "lgp",
       "name": "Let's Go, Pikachu!",

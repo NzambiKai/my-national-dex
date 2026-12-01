@@ -250,8 +250,7 @@ body {
   font-weight: 700;
 }
 
-.status-pill,
-.status-banner {
+.status-pill {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
@@ -264,14 +263,12 @@ body {
   padding: 0.12rem 0.5rem;
 }
 
-.status-pill.is-caught,
-.status-banner.is-caught {
+.status-pill.is-caught {
   background: #dff8f3;
   color: #0b6e66;
 }
 
-.status-pill.is-missing,
-.status-banner.is-missing {
+.status-pill.is-missing {
   background: #f3f4f6;
   color: #5c6770;
 }
@@ -693,11 +690,6 @@ body {
 .type-steel { background: #b7b7ce; }
 .type-fairy { background: #d685ad; }
 
-.status-banner {
-  margin: 0.2rem 0 0.9rem;
-  padding: 0.35rem 0.7rem;
-}
-
 .detail-section h3 {
   margin: 0 0 0.45rem;
   font-size: 0.78rem;
@@ -708,26 +700,36 @@ body {
 }
 
 .location-callout {
-  margin: 0 0 0.7rem;
-  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
   border-radius: 16px;
   background: #e7f7f4;
   color: #0b4f4a;
-  font-size: 1.02rem;
-  font-weight: 800;
 }
 
-.home-btn {
-  border: 0;
-  border-radius: 999px;
-  background: #123f3c;
-  color: #fff;
-  font-weight: 800;
+.location-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
 }
 
-.home-btn:hover {
-  background: #0f9e93;
-  color: #08332f;
+.location-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.location-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .unavailable {
@@ -753,8 +755,7 @@ body {
 .box-nav:focus-visible,
 .box-menu-toggle:focus-visible,
 .box-menu-item:focus-visible,
-.search-result:focus-visible,
-.home-btn:focus-visible {
+.search-result:focus-visible {
   outline: 3px solid #0f766e;
   outline-offset: 2px;
 }
@@ -805,7 +806,6 @@ body {
     linear-gradient(165deg, #fff8e4, #ffe08a 55%, #f0c14b);
 }
 
-.is-shiny-mode .status-banner.is-caught,
 .is-shiny-mode .status-pill.is-caught {
   background: #fff4d4;
   color: #7a5608;

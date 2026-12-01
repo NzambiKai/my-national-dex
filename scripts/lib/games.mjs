@@ -2,10 +2,14 @@
  * Nintendo Switch catchability for one Living Dex slot.
  *
  * A game is listed only when that exact form can be obtained in-game (wild,
- * permanent gift, or evolution) in that version. Trades from the other version,
- * Pokémon GO, and pre-Switch games are omitted.
+ * permanent gift, in-game trade, or evolution) in that version. Trades from
+ * the other version and Pokémon GO are omitted.
  *
  * Sources, all applied by scripts/sync-data.mjs:
+ * - PokéAPI encounters for FireRed and LeafGreen, plus evolutions that can
+ *   be performed in those games. scripts/lib/frlg.mjs owns that rule.
+ *   FireRed and LeafGreen released in 2004, so they are ordered before
+ *   Let's Go.
  * - PokéAPI pokedex membership for Let's Go, Sword/Shield (including DLC),
  *   Legends: Arceus, and Scarlet/Violet (including DLC).
  * - Serebii dex sprites, so a regional icon does not mark the default form.
@@ -13,12 +17,26 @@
  * - Serebii's Brilliant Diamond / Shining Pearl available set
  *   (Sinnoh + Grand Underground and other extras, minus transfer-only and
  *   unobtainable pages). PokéAPI's Sinnoh dex is only the original 151.
+ *   The exclusion pages use /icon/ sprites, not /small/. baseDexesFromSprites
+ *   reads both, and a form suffix does not remove the base species.
  * - Bulbapedia regional-form availability cells for the form itself.
  * - Bulbapedia's Legends: Z-A "normally available" column. Event-only and
  *   transfer-only rows do not count. Mega Evolution rows are ignored.
+ *
+ * Mythical species are a separate rule, applied last. A Pokédex, a game
+ * index, or an "available Pokémon" sprite list is not an encounter: those
+ * pages include event distributions, save-data bonuses from other games,
+ * and transfers. MYTHICAL_GAMES is the permanent in-game method for every
+ * mythical (wild, static, story or DLC mission, or a form change from one
+ * of those). Anything else is omitted, including a mythical the lists do
+ * not mention.
  */
 
-export const GAME_ORDER = ["lgp", "lge", "sw", "sh", "bd", "sp", "la", "s", "v", "za"];
+import { frlgGamesFor } from "./frlg.mjs";
+
+// Release order. FireRed and LeafGreen (29 January 2004) precede Let's Go
+// (16 November 2018). Within a pair, the first version keeps its usual place.
+export const GAME_ORDER = ["fr", "lg", "lgp", "lge", "sw", "sh", "bd", "sp", "la", "s", "v", "za"];
 
 const PAIRS = [
   ["lgp", "lge"],
@@ -46,6 +64,87 @@ const HISUIAN_SV = new Set([58, 59, 211, 215, 570, 571]);
 
 const HISUIAN_SV_NOTE =
   "This Hisuian form is in the Scarlet and Violet Pokédex, but the current method is a transfer from Legends: Arceus or a past event, not a permanent in-game catch.";
+
+// Permanent in-game methods for every mythical species. An empty list means
+// the Switch appearances are events, save-data bonuses, or transfers.
+//
+// Kept: Phione and Manaphy at Seaside Hollow (Hisui request 66; Phione
+// follows Manaphy in the same game), Arceus in the Hall of Origin, Darkrai
+// in the Mega Dimension, Keldeo at Ballimere Lake (Crown Tundra, both
+// versions; the dex page omits it and PokéAPI records the static on the
+// Resolute form), Meloetta in the Coastal Biome plus its Mega Dimension
+// mission, Genesect, Hoopa, Volcanion, Magearna's regular form, Marshadow,
+// Meltan, and Melmetal via permanent Mega Dimension missions, and Pecharunt
+// in the Mochi Mayhem epilogue.
+//
+// Omitted: Mew (Poké Ball Plus, or Brilliant Diamond / Shining Pearl save
+// data from Let's Go), Celebi (transfer and events), Jirachi (Sword / Shield
+// save data), Deoxys, Shaymin (Sword / Shield save data, or Oak's Letter),
+// Victini, Diancie and Zeraora (Mystery Gift activation), Zarude (Mystery
+// Gift; SPECIES_NOTES keeps its own wording), and the Legends: Arceus
+// Darkrai encounter (Brilliant Diamond / Shining Pearl save data).
+const MYTHICAL_GAMES = new Map([
+  [151, []],
+  [251, []],
+  [385, []],
+  [386, []],
+  [489, ["la"]],
+  [490, ["la"]],
+  [491, ["za"]],
+  [492, []],
+  [493, ["la"]],
+  [494, []],
+  [647, ["sw", "sh", "za"]],
+  [648, ["s", "v", "za"]],
+  [649, ["za"]],
+  [719, []],
+  [720, ["za"]],
+  [721, ["za"]],
+  [801, ["za"]],
+  [802, ["za"]],
+  [807, []],
+  [808, ["za"]],
+  [809, ["za"]],
+  [893, []],
+  [1025, ["s", "v"]],
+]);
+
+const MYTHICAL_EXCLUDED_NOTE = {
+  151: "Mew is not caught in a Nintendo Switch game. Let's Go only redeems it from a Poké Ball Plus, and Brilliant Diamond and Shining Pearl require save data from Let's Go.",
+  251: "Celebi is not catchable in a Nintendo Switch game. Brilliant Diamond and Shining Pearl only receive it by transfer, and its other distributions are events.",
+  385: "Jirachi is not catchable in a Nintendo Switch game. Brilliant Diamond and Shining Pearl require save data from Sword or Shield.",
+  492: "Shaymin is not catchable in a Nintendo Switch game. Legends: Arceus requires save data from Sword or Shield, and Brilliant Diamond and Shining Pearl require Oak's Letter.",
+};
+
+// Serebii's available pages use /small/NNN.png. The Brilliant Diamond /
+// Shining Pearl transfer-only and unobtainable pages use
+// /pokedex-*/icon/NNN.png. A suffix such as 019-a or 144-g is that form,
+// not the base species.
+export function baseDexesFromSprites(html) {
+  const numbers = new Set();
+  for (const match of String(html).matchAll(/\/(?:small|icon)\/(\d{3,4})\.png/g)) {
+    const dex = Number(match[1]);
+    if (dex >= 1 && dex <= 1025) numbers.add(dex);
+  }
+  return numbers;
+}
+
+function mythicalFormBlocked(slot) {
+  return slot.speciesSlug === "magearna" && /original/i.test(slot.formLabel ?? "");
+}
+
+function applyMythicalRule(slot, games, notes) {
+  if (!MYTHICAL_GAMES.has(slot.nationalDex)) return;
+  const allowed = new Set(MYTHICAL_GAMES.get(slot.nationalDex));
+  for (const id of [...games]) {
+    if (!allowed.has(id)) games.delete(id);
+  }
+  if (!mythicalFormBlocked(slot)) {
+    for (const id of allowed) games.add(id);
+  }
+  const exclusion = MYTHICAL_EXCLUDED_NOTE[slot.nationalDex];
+  if (exclusion && games.size === 0) notes.push(exclusion);
+}
 
 export function gamesFromRegionalCell(cell) {
   const tokens = String(cell ?? "").split(/\s+/).filter(Boolean);
@@ -273,12 +372,8 @@ export function assignGames(slot, sources) {
     notes.push("Magearna Original Color is transfer-only in Legends: Z-A.");
   }
 
-  if (dex === 151 && (games.has("lgp") || games.has("lge")) && slot.kind === "standard") {
-    notes.push("In Let's Go, Mew is obtained from a Poké Ball Plus.");
-  }
-  if ((dex === 491 || dex === 492) && games.has("la") && slot.kind === "standard") {
-    notes.push("In Legends: Arceus this Pokémon is a save-data bonus from Brilliant Diamond, Shining Pearl, or Sword and Shield. It is not in the Brilliant Diamond or Shining Pearl dex as a catch.");
-  }
+  for (const id of frlgGamesFor(slot, sources.frlg)) games.add(id);
+  applyMythicalRule(slot, games, notes);
 
   if (games.size === 0 && notes.length === 0) {
     notes.push("Not currently catchable in any Nintendo Switch main-series game.");

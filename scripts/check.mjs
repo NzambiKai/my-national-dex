@@ -23,16 +23,20 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
+import { buildFrlgAvailability } from "./lib/frlg.mjs";
+import { GAME_ORDER, assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
-import { locationText, slotPosition, standardPlacement } from "../js/model/location.js";
+import { locationDetail, locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
 import { SPRITE_ID_PATTERN } from "./lib/sprites.mjs";
 import { boxHeading, boxIdOfView, boxTitle, buildBoxSpaces, spaceIndexForView, spaceLabel, spaceTileName, variantOfView, viewIdFor } from "../js/model/spaces.js";
 import { scrubPreferences } from "../js/state/store.js";
 import { BOX_ICONS, boxMenuHtml, nextGridOffset } from "../js/ui/box-menu.js";
+import { renderDetail } from "../js/ui/detail.js";
+import { progressPhrase } from "../js/ui/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const live = process.argv.includes("--live");
@@ -126,6 +130,15 @@ expect(viewIdFor("shiny:alt-02", "normal") === "alt-02" && variantOfView("shiny:
 
 const boxById = new Map(boxes.boxes.map((box) => [box.id, box]));
 const gameIds = new Set(games.games.map((game) => game.id));
+expect(games.games.map((game) => game.id).join() === GAME_ORDER.join(), `games.json order drifted: ${games.games.map((game) => game.id).join(",")}`);
+const fireRed = games.games.find((game) => game.id === "fr");
+const leafGreen = games.games.find((game) => game.id === "lg");
+function channel(hex, index) {
+  return Number.parseInt(String(hex).slice(1 + index * 2, 3 + index * 2), 16);
+}
+expect(fireRed?.short === "FireRed" && leafGreen?.short === "LeafGreen", "FireRed and LeafGreen badge names");
+expect(channel(fireRed?.color, 0) > channel(fireRed?.color, 1) && channel(fireRed?.color, 0) > channel(fireRed?.color, 2), "FireRed badge is red");
+expect(channel(leafGreen?.color, 1) > channel(leafGreen?.color, 0) && channel(leafGreen?.color, 1) > channel(leafGreen?.color, 2), "LeafGreen badge is green");
 const seenSlots = new Set();
 const seenIds = new Set();
 for (const entry of dex.entries) {
@@ -137,6 +150,12 @@ for (const entry of dex.entries) {
   const position = slotPosition(entry.slot);
   expect(entry.row === position.row && entry.column === position.column, `${entry.id} row/col drifted`);
   expect(entry.games.every((id) => gameIds.has(id)), `${entry.id} has an unknown game`);
+  expect(entry.games.join() === GAME_ORDER.filter((id) => entry.games.includes(id)).join(), `${entry.id} game order`);
+  const frlgAllowed = entry.kind === "standard" || (entry.kind === "variant" && entry.name === "Unown");
+  const listsFrlg = entry.games.includes("fr") || entry.games.includes("lg");
+  if (!frlgAllowed) expect(!listsFrlg, `${entry.id} lists FireRed or LeafGreen`);
+  if (entry.name === "Unown") expect(entry.games.includes("fr") && entry.games.includes("lg"), `${entry.id} should list FireRed and LeafGreen`);
+  if (entry.games.length > 0) expect(entry.availabilityNote !== "Not currently catchable in any Nintendo Switch main-series game.", `${entry.id} is catchable and still marked uncatchable`);
   expect(entry.types.length > 0, `${entry.id} has no types`);
   if (entry.games.length === 0) expect(entry.availabilityNote, `${entry.id} is uncatchable without a note`);
   if (entry.kind === "standard") {
@@ -166,6 +185,8 @@ function expectIdList(name, ids, { ordered = false } = {}) {
 expectIdList("caught", collection.caught);
 expectIdList("shinyCaught", collection.shinyCaught, { ordered: true });
 
+expect(progressPhrase(1538) === "of 1538 Pokémon caught", "progress phrase drops tracked");
+expect(progressPhrase(1538, "shiny") === "of 1538 shiny Pokémon caught", "shiny progress phrase drops tracked");
 expect(locationText({ group: "standard", number: 1 }, 4) === "Box 1 · Row 1, Col 4 (Slot 4)", "location text");
 const box1 = boxes.boxes.find((box) => box.id === "standard-01");
 const alt1 = boxes.boxes.find((box) => box.id === "alt-01");
@@ -177,6 +198,26 @@ expect(spaceTileName(box1, "shiny") === "S 0001-0030" && spaceTileName(alt1) ===
 expect(locationText(box1, 23, "shiny") === "S 0001-0030 · Row 4, Col 5 (Slot 23)", "shiny location text");
 expect(locationText(alt1, 17) === "Alolan Forms · Row 3, Col 5 (Slot 17)", "alt location text");
 expect(locationText(alt1, 17, "shiny") === "S Alolan Forms · Row 3, Col 5 (Slot 17)", "shiny alt location text");
+const bulbasaurPlace = locationDetail(box1, 1);
+expect(bulbasaurPlace.boxName === "0001 - 0030" && bulbasaurPlace.place === "Row 1, Col 1 · Slot 1", "detail box location splits the box name from the slot");
+const shinyEkans = locationDetail(box1, 23, "shiny");
+expect(shinyEkans.boxName === "S 0001-0030" && shinyEkans.place === "Row 4, Col 5 · Slot 23", "shiny detail box location");
+expect(locationDetail(alt1, 17).boxName === "Alolan Forms" && locationDetail(alt1, 17, "shiny").boxName === "S Alolan Forms", "alt detail box location uses the box name");
+const gameById = new Map(games.games.map((game) => [game.id, game]));
+function detailHtml(entry) {
+  return renderDetail({
+    ...entry,
+    box: boxById.get(entry.boxId),
+    gamesResolved: entry.games.map((id) => gameById.get(id)).filter(Boolean),
+  });
+}
+const bulbasaurDetail = detailHtml(dex.entries.find((entry) => entry.id === "0001"));
+const celebiDetail = detailHtml(dex.entries.find((entry) => entry.id === "0251"));
+expect(bulbasaurDetail.includes("<h3>Box location</h3>") && bulbasaurDetail.includes("<h3>Catchable on</h3>"), "catchable heading uses the box location heading");
+expect(!bulbasaurDetail.includes("Catchable on:") && !bulbasaurDetail.includes("catchable-label"), "catchable heading has no colon and no separate class");
+expect(celebiDetail.includes("<h3>Catchable on</h3>") && !celebiDetail.includes("catchable-label"), "empty catchable state uses the same heading");
+const detailCss = await readFile(join(root, "css/app.css"), "utf8");
+expect(!detailCss.includes("catchable-label"), "catchable heading reuses the box location heading style");
 const alcremie3 = boxes.boxes.find((box) => box.id === "alt-21");
 expect(boxHeading(alcremie3) === "Alcremie Forms 3" && boxHeading(alcremie3, "shiny") === "S Alcremie Forms 3", "last alt box heading");
 expect(boxTitle(box1) === "0001 - 0030", `standard box title drifted: ${boxTitle(box1)}`);
@@ -307,6 +348,27 @@ const byId = new Map(dex.entries.map((entry) => [entry.id, entry]));
 expect(byId.get("0058").games.includes("la") === false, "Kantonian Growlithe is not in Legends: Arceus");
 expect(byId.get("0058").games.includes("lgp") && !byId.get("0058").games.includes("lge"), "Growlithe Let's Go split");
 expect(byId.get("0037").games.includes("lge") && !byId.get("0037").games.includes("lgp"), "Vulpix Let's Go split");
+expect(byId.get("0001").games[0] === "fr" && byId.get("0001").games[1] === "lg", "Bulbasaur lists FireRed and LeafGreen first");
+expect(byId.get("0058").games.includes("fr") && !byId.get("0058").games.includes("lg"), "Growlithe is FireRed only");
+expect(byId.get("0037").games.includes("lg") && !byId.get("0037").games.includes("fr"), "Vulpix is LeafGreen only");
+expect(byId.get("0059").games.includes("fr") && !byId.get("0059").games.includes("lg"), "Arcanine is FireRed only");
+expect(byId.get("0038").games.includes("lg") && !byId.get("0038").games.includes("fr"), "Ninetales is LeafGreen only");
+expect(byId.get("0182").games.includes("fr") && !byId.get("0182").games.includes("lg"), "Bellossom is FireRed only");
+expect(byId.get("0212").games.includes("fr") && !byId.get("0212").games.includes("lg"), "Scizor is FireRed only");
+expect(byId.get("0199").games.includes("lg") && !byId.get("0199").games.includes("fr"), "Slowking is LeafGreen only");
+expect(byId.get("0186").games.includes("fr") && byId.get("0186").games.includes("lg"), "Politoed is in both FireRed and LeafGreen");
+expect(byId.get("0106").games.includes("fr") && byId.get("0106").games.includes("lg"), "Hitmonlee is a gift in both");
+expect(!byId.get("0237").games.includes("fr") && !byId.get("0237").games.includes("lg"), "Hitmontop is not obtainable without Tyrogue");
+expect(!["0196", "0197"].some((id) => byId.get(id).games.includes("fr") || byId.get(id).games.includes("lg")), "Espeon and Umbreon need a clock");
+expect(!["0151", "0249", "0250", "0251", "0386"].some((id) => byId.get(id).games.includes("fr") || byId.get(id).games.includes("lg")), "event-ticket Pokémon are not FireRed or LeafGreen");
+expect(!byId.get("0179").games.includes("fr") && !byId.get("0179").games.includes("lg"), "Mareep's Altering Cave spawn is an event");
+expect(!byId.get("0037-alola").games.includes("fr") && !byId.get("0037-alola").games.includes("lg"), "Alolan Vulpix is not in FireRed or LeafGreen");
+expect(!byId.get("0025-female").games.includes("fr") && !byId.get("0025-female").games.includes("lg"), "female Pikachu is not a FireRed or LeafGreen form");
+expect(byId.get("0201").games.includes("fr") && byId.get("0201-b").games.includes("lg") && byId.get("0201-em").games.includes("fr") && byId.get("0201-qm").games.includes("lg"), "Unown letters are in both FireRed and LeafGreen");
+const frListed = dex.entries.filter((entry) => entry.games.includes("fr")).length;
+const lgListed = dex.entries.filter((entry) => entry.games.includes("lg")).length;
+const frlgListed = dex.entries.filter((entry) => entry.games.includes("fr") || entry.games.includes("lg")).length;
+expect(frListed === 209 && lgListed === 209 && frlgListed === 230, `FireRed/LeafGreen coverage drifted: ${frListed} FireRed, ${lgListed} LeafGreen, ${frlgListed} either`);
 expect(byId.get("0037").games.includes("sp") && !byId.get("0037").games.includes("bd"), "Vulpix Brilliant Diamond split");
 expect(byId.get("1007").games.join() === "s", "Koraidon is Scarlet only");
 expect(byId.get("1008").games.join() === "v", "Miraidon is Violet only");
@@ -314,6 +376,18 @@ expect(byId.get("1009").games.length === 0 && byId.get("1009").availabilityNote,
 expect(byId.get("1010").games.length === 0, "Iron Leaves is not currently catchable");
 expect(byId.get("0037-alola").games.includes("la"), "Alolan Vulpix is obtainable in Hisui");
 expect(byId.get("0077-galar").games.join() === "sh", "Galarian Ponyta is Shield only");
+expect(!byId.get("0251").games.includes("bd") && !byId.get("0251").games.includes("sp") && byId.get("0251").games.length === 0, "Celebi has no Brilliant Diamond or Shining Pearl");
+expect(byId.get("0151").games.length === 0 && byId.get("0385").games.length === 0, "Mew and Jirachi are not save-data or Poké Ball Plus catches");
+expect(byId.get("0490").games.join() === "la" && byId.get("0489").games.join() === "la" && byId.get("0493").games.join() === "la", "Manaphy, Phione, and Arceus stay in Legends: Arceus");
+expect(byId.get("0491").games.join() === "za" && !byId.get("0491").availabilityNote, "Darkrai is the Mega Dimension static, not the Legends: Arceus save-data bonus");
+expect(["0492", "0492-land", "0492-sky"].every((id) => byId.get(id).games.length === 0 && byId.get(id).availabilityNote), "Shaymin forms are not the save-data encounter");
+expect(["0647", "0647-ordinary", "0647-resolute"].every((id) => byId.get(id).games.join() === "sw,sh,za"), "Keldeo is caught in Crown Tundra and Mega Dimension");
+expect(byId.get("0648").games.join() === "s,v,za", "Meloetta is caught in the Coastal Biome and Mega Dimension");
+expect(byId.get("1025").games.join() === "s,v", "Pecharunt stays in the Scarlet and Violet epilogue");
+expect(byId.get("0801").games.join() === "za" && byId.get("0801-original").games.length === 0, "Magearna Original Color stays transfer-only");
+expect(!byId.get("0808").games.includes("lgp") && byId.get("0808").games.join() === "za" && byId.get("0809").games.join() === "za", "Meltan and Melmetal stay in Legends: Z-A");
+expect(["0386", "0494", "0719", "0807", "0893"].every((id) => byId.get(id).games.length === 0), "event-only mythicals stay uncatchable");
+expect(byId.get("0001").games.includes("bd") && byId.get("0001").games.includes("sp"), "Bulbasaur is still caught in Brilliant Diamond and Shining Pearl");
 
 expect(caughtIn({ caught: true, shinyCaught: false }, "normal") && !caughtIn({ caught: true, shinyCaught: false }, "shiny"), "shiny mode reads shinyCaught");
 expect(caughtIn({ caught: false, shinyCaught: true }, "shiny") && !caughtIn({ caught: false, shinyCaught: true }, "normal"), "normal mode ignores shinyCaught");
@@ -382,6 +456,209 @@ for (const item of shinyManifest.fallbacks ?? []) {
     expect(entry && String(entry.spriteId) === String(item.spriteId), `fallback ${item.spriteId} lists ${id}`);
   }
 }
+
+const frlgFixture = buildFrlgAvailability({
+  versions: [
+    { id: "10", identifier: "firered" },
+    { id: "11", identifier: "leafgreen" },
+  ],
+  versionGroups: [
+    { id: "1", generation_id: "1" },
+    { id: "3", generation_id: "2" },
+    { id: "8", generation_id: "4" },
+  ],
+  evolutionTriggers: [
+    { id: "1", identifier: "level-up" },
+    { id: "2", identifier: "trade" },
+    { id: "3", identifier: "use-item" },
+  ],
+  encounterMethods: [
+    { id: "1", identifier: "walk" },
+    { id: "18", identifier: "gift" },
+    { id: "36", identifier: "npc-trade" },
+    { id: "45", identifier: "colosseum-bonus-disc-jpn" },
+  ],
+  encounterSlots: [
+    { id: "walk", encounter_method_id: "1" },
+    { id: "gift", encounter_method_id: "18" },
+    { id: "trade", encounter_method_id: "36" },
+    { id: "disc", encounter_method_id: "45" },
+  ],
+  locations: [
+    { id: "town", identifier: "pallet-town" },
+    { id: "cave", identifier: "kanto-altering-cave" },
+    { id: "island", identifier: "birth-island" },
+    { id: "center", identifier: "kanto-pokecenter" },
+  ],
+  locationAreas: [
+    { id: "town", location_id: "town" },
+    { id: "cave", location_id: "cave" },
+    { id: "island", location_id: "island" },
+    { id: "center", location_id: "center" },
+  ],
+  pokemon: [
+    ["1", "bulbasaur"],
+    ["25", "pikachu"],
+    ["37", "vulpix"],
+    ["44", "gloom"],
+    ["58", "growlithe"],
+    ["82", "magneton"],
+    ["124", "jynx"],
+    ["133", "eevee"],
+    ["179", "mareep"],
+    ["201", "unown"],
+    ["251", "celebi"],
+    ["386", "deoxys-normal"],
+  ].map(([id, identifier]) => ({ id, identifier, species_id: id })),
+  species: [
+    ["1", "1", ""],
+    ["2", "1", "1"],
+    ["25", "1", ""],
+    ["37", "1", ""],
+    ["44", "1", ""],
+    ["58", "1", ""],
+    ["82", "1", ""],
+    ["124", "1", ""],
+    ["133", "1", ""],
+    ["134", "1", "133"],
+    ["179", "2", ""],
+    ["180", "2", "179"],
+    ["182", "2", "44"],
+    ["196", "2", "133"],
+    ["201", "2", ""],
+    ["251", "2", ""],
+    ["386", "3", ""],
+    ["462", "4", "82"],
+  ].map(([id, generation, from]) => ({ id, identifier: id, generation_id: generation, evolves_from_species_id: from })),
+  evolutions: [
+    ["2", "1", "1", ""],
+    ["134", "3", "1", ""],
+    ["180", "1", "3", ""],
+    ["182", "3", "3", ""],
+    ["196", "1", "3", "day"],
+    ["462", "1", "8", ""],
+  ].map(([evolved, trigger, group, time]) => ({
+    evolved_species_id: evolved,
+    evolution_trigger_id: trigger,
+    version_group_id: group,
+    region_id: "",
+    time_of_day: time,
+    location_id: evolved === "462" ? "10" : "",
+    known_move_id: "",
+    known_move_type_id: "",
+    trade_species_id: "",
+    needs_overworld_rain: "",
+    turn_upside_down: "",
+  })),
+  encounters: [
+    ["10", "town", "gift", "1"],
+    ["11", "town", "gift", "1"],
+    ["10", "town", "gift", "25"],
+    ["11", "town", "gift", "25"],
+    ["11", "town", "walk", "37"],
+    ["10", "town", "walk", "44"],
+    ["10", "town", "walk", "58"],
+    ["10", "town", "walk", "82"],
+    ["11", "town", "walk", "82"],
+    ["10", "town", "trade", "124"],
+    ["11", "town", "trade", "124"],
+    ["10", "town", "gift", "133"],
+    ["11", "town", "gift", "133"],
+    ["10", "cave", "walk", "179"],
+    ["11", "cave", "walk", "179"],
+    ["10", "town", "walk", "201"],
+    ["11", "town", "walk", "201"],
+    ["10", "center", "disc", "251"],
+    ["10", "island", "walk", "386"],
+  ].map(([version, area, slot, pokemonId]) => ({
+    version_id: version,
+    location_area_id: area,
+    encounter_slot_id: slot,
+    pokemon_id: pokemonId,
+  })),
+});
+
+function fixtureGames(speciesId) {
+  return [...(frlgFixture.get(speciesId) ?? [])].sort().join();
+}
+expect(fixtureGames(1) === "fr,lg" && fixtureGames(2) === "fr,lg", "FireRed and LeafGreen starters evolve in both versions");
+expect(fixtureGames(58) === "fr" && fixtureGames(37) === "lg", "version exclusives stay on the version that encounters them");
+expect(fixtureGames(182) === "fr", "Bellossom evolves where Gloom is obtainable");
+expect(fixtureGames(134) === "fr,lg" && fixtureGames(124) === "fr,lg", "stones and in-game trades count");
+expect(fixtureGames(196) === "", "Espeon is not evolved without a clock");
+expect(fixtureGames(462) === "", "Magnezone is not a FireRed or LeafGreen evolution");
+expect(fixtureGames(179) === "" && fixtureGames(180) === "", "Altering Cave events are not obtainable");
+expect(fixtureGames(386) === "" && fixtureGames(251) === "", "event tickets and the bonus disc are not obtainable");
+expect(fixtureGames(201) === "fr,lg", "Unown encounters apply to the species");
+
+function emptyGameSources(frlg) {
+  return {
+    names: new Map(),
+    lg: new Set(),
+    swsh: new Set(),
+    hisui: new Set(),
+    sv: new Set(),
+    bdsp: new Set(),
+    swshSprites: new Map(),
+    hisuiSprites: new Map(),
+    svSprites: new Map(),
+    exclusives: new Map(),
+    regional: new Map(),
+    za: new Map(),
+    encounters: new Map(),
+    defaultBySpecies: new Map(),
+    frlg,
+  };
+}
+const frlgSources = emptyGameSources(frlgFixture);
+const assigned = (slot) => assignGames(slot, frlgSources).games.join();
+expect(assigned({ nationalDex: 1, kind: "standard", speciesSlug: "bulbasaur" }) === "fr,lg", "assignGames adds FireRed and LeafGreen to a base form");
+expect(assigned({ nationalDex: 37, kind: "standard", speciesSlug: "vulpix" }) === "lg", "assignGames keeps a LeafGreen exclusive");
+expect(assigned({ nationalDex: 37, kind: "regional", region: "alola", speciesSlug: "vulpix", formSuffix: "-alola", formLabel: "Alolan Form" }) === "", "assignGames skips regional forms");
+expect(assigned({ nationalDex: 25, kind: "gender", gender: "female", speciesSlug: "pikachu", formSuffix: "-female", formLabel: "Female" }) === "", "assignGames skips gender forms");
+expect(assigned({ nationalDex: 201, kind: "variant", speciesSlug: "unown", formSuffix: "-em", formLabel: "!" }) === "fr,lg", "assignGames lists every Unown letter");
+expect(!assignGames({ nationalDex: 25, kind: "variant", speciesSlug: "pikachu", formSuffix: "-alolan-cap", formLabel: "Alolan Cap" }, frlgSources).games.includes("fr"), "cap Pikachu is not a FireRed form");
+
+const spritePage = [
+  '<img src="/swordshield/pokemon/small/251.png">',
+  '<img src="/pokedex-swsh/icon/251.png">',
+  '<img src="/pokedex-swsh/icon/490.png">',
+  '<img src="/pokedex-sm/icon/019-a.png">',
+  '<img src="/pokedex-swsh/icon/144-g.png">',
+].join("");
+expect([...baseDexesFromSprites(spritePage)].sort((a, b) => a - b).join() === "251,490", "sprite dexes include icon paths and skip form suffixes");
+const bdspAvailable = new Set([
+  ...baseDexesFromSprites("/small/001.png /small/490.png"),
+  ...baseDexesFromSprites("/small/151.png /small/251.png /small/385.png"),
+]);
+const bdspExcluded = new Set([
+  ...baseDexesFromSprites("/pokedex-swsh/icon/251.png /pokedex-swsh/icon/386.png /pokedex-swsh/icon/489.png /pokedex-swsh/icon/490.png"),
+  ...baseDexesFromSprites("/pokedex-swsh/icon/019-a.png"),
+]);
+for (const dex of bdspExcluded) bdspAvailable.delete(dex);
+expect(!bdspAvailable.has(251) && !bdspAvailable.has(490) && bdspAvailable.has(1) && bdspAvailable.has(151) && bdspAvailable.has(385), "transfer icons leave the Brilliant Diamond set without dropping base species");
+
+const mythicalSources = emptyGameSources(new Map());
+mythicalSources.bdsp = new Set([151, 251, 385, 490]);
+mythicalSources.lg = new Set([151]);
+mythicalSources.hisui = new Set([489, 490, 491, 492, 493]);
+mythicalSources.hisuiSprites = new Map([
+  [489, new Set([""])],
+  [490, new Set([""])],
+  [491, new Set([""])],
+  [492, new Set([""])],
+  [493, new Set([""])],
+]);
+const mythicalGames = (slot) => assignGames(slot, mythicalSources);
+expect(mythicalGames({ nationalDex: 251, kind: "standard", speciesSlug: "celebi" }).games.join() === "", "Celebi is not catchable from the Brilliant Diamond sprite list");
+expect(mythicalGames({ nationalDex: 151, kind: "standard", speciesSlug: "mew" }).games.join() === "", "Mew's Poké Ball Plus and save-data methods are not catches");
+expect(mythicalGames({ nationalDex: 385, kind: "standard", speciesSlug: "jirachi" }).games.join() === "", "Jirachi's save-data encounter is not a catch");
+expect(mythicalGames({ nationalDex: 490, kind: "standard", speciesSlug: "manaphy" }).games.join() === "la", "Manaphy is the Hisui request, not the Brilliant Diamond event egg");
+expect(mythicalGames({ nationalDex: 491, kind: "standard", speciesSlug: "darkrai" }).games.join() === "za", "Darkrai's Legends: Arceus encounter is a save-data bonus");
+expect(mythicalGames({ nationalDex: 492, kind: "variant", speciesSlug: "shaymin", formLabel: "Sky Form" }).games.join() === "", "Shaymin forms do not inherit the save-data encounter");
+expect(mythicalGames({ nationalDex: 647, kind: "standard", speciesSlug: "keldeo" }).games.join() === "sw,sh,za", "Keldeo is added from Crown Tundra even when the dex page omits it");
+expect(mythicalGames({ nationalDex: 648, kind: "standard", speciesSlug: "meloetta" }).games.join() === "s,v,za", "Meloetta is added from the Coastal Biome");
+expect(mythicalGames({ nationalDex: 801, kind: "variant", speciesSlug: "magearna", formLabel: "Original Color" }).games.join() === "", "the mythical rule does not put Original Color Magearna back");
 
 if (live) {
   const url = await readDexdbUrl(root);
