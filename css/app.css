@@ -700,26 +700,36 @@ body {
 }
 
 .location-callout {
-  margin: 0 0 0.7rem;
-  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
   border-radius: 16px;
   background: #e7f7f4;
   color: #0b4f4a;
-  font-size: 1.02rem;
-  font-weight: 800;
 }
 
-.home-btn {
-  border: 0;
-  border-radius: 999px;
-  background: #123f3c;
-  color: #fff;
-  font-weight: 800;
+.location-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
 }
 
-.home-btn:hover {
-  background: #0f9e93;
-  color: #08332f;
+.location-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.location-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .unavailable {
@@ -745,8 +755,7 @@ body {
 .box-nav:focus-visible,
 .box-menu-toggle:focus-visible,
 .box-menu-item:focus-visible,
-.search-result:focus-visible,
-.home-btn:focus-visible {
+.search-result:focus-visible {
   outline: 3px solid #0f766e;
   outline-offset: 2px;
 }

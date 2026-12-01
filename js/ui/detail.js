@@ -1,6 +1,25 @@
-import { formatDex, locationText } from "../model/location.js";
+import { formatDex, locationDetail } from "../model/location.js";
 import { spriteFileFor, spriteNoteFor } from "../model/sprites.js";
 import { escapeHtml, gamePill, typePill } from "./html.js";
+
+function locationSection(entry, mode) {
+  const place = locationDetail(entry.box, entry.slot, mode);
+  return `
+    <section class="detail-section">
+      <h3>Box location</h3>
+      <div class="location-callout">
+        <div class="location-line">
+          <span class="location-kicker">Box</span>
+          <span class="location-value">${escapeHtml(place.boxName)}</span>
+        </div>
+        <div class="location-line">
+          <span class="location-kicker">In this box</span>
+          <span class="location-value">${escapeHtml(place.place)}</span>
+        </div>
+      </div>
+    </section>
+  `;
+}
 
 function gamesSection(entry) {
   if (entry.gamesResolved.length === 0) {
@@ -52,11 +71,7 @@ export function renderDetail(entry, mode = "normal") {
       </div>
       <div class="type-row">${entry.types.map(typePill).join("")}</div>
       ${spriteNoteFor(entry, mode) ? `<p class="detail-note">${escapeHtml(spriteNoteFor(entry, mode))}</p>` : ""}
-      <section class="detail-section">
-        <h3>Box location</h3>
-        <p class="location-callout">${escapeHtml(locationText(entry.box, entry.slot, mode))}</p>
-        <button type="button" class="btn home-btn" data-action="focus-selected">Highlight this slot</button>
-      </section>
+      ${locationSection(entry, mode)}
       ${gamesSection(entry)}
     </article>
   `;

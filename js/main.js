@@ -250,14 +250,6 @@ function bind() {
     if (menu) menu.style.maxHeight = "";
   });
 
-  for (const host of [$("#detail-desktop"), $("#detail-offcanvas")]) {
-    host.addEventListener("click", (event) => {
-      if (!event.target.closest("[data-action='focus-selected']")) return;
-      const entry = selectedEntry();
-      if (entry) selectEntry(entry, { pulse: true });
-    });
-  }
-
   document.addEventListener("keydown", (event) => {
     const typing = document.activeElement === input || document.activeElement?.tagName === "INPUT";
     if (event.key === "/" && !typing) {
