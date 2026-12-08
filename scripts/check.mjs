@@ -27,8 +27,20 @@ import { buildFrlgAvailability } from "./lib/frlg.mjs";
 import { GAME_ORDER, assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
-import { catchesFromExport, emptyCatches, parseCatches } from "../js/model/catches.js";
+import { catchesFromExport, emptyCatches, parseCatches, serializeCatches } from "../js/model/catches.js";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
+import {
+  applyDraft,
+  baselineFromEntries,
+  draftDirty,
+  emptyDraft,
+  loadDraft,
+  mergedCatchIds,
+  normalizeDraft,
+  saveDraft,
+  toggleDraft,
+} from "../js/state/catch-draft.js";
+import { editModeHtml } from "../js/ui/edit-mode.js";
 import { locationDetail, locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
@@ -486,6 +498,57 @@ expect(byId.get("0001").games.includes("bd") && byId.get("0001").games.includes(
 
 expect(caughtIn({ caught: true, shinyCaught: false }, "normal") && !caughtIn({ caught: true, shinyCaught: false }, "shiny"), "shiny mode reads shinyCaught");
 expect(caughtIn({ caught: false, shinyCaught: true }, "shiny") && !caughtIn({ caught: false, shinyCaught: true }, "normal"), "normal mode ignores shinyCaught");
+
+const draftEntries = [
+  { id: "0001", caught: true, shinyCaught: false },
+  { id: "0004", caught: false, shinyCaught: true },
+];
+const draftBaseline = baselineFromEntries(draftEntries);
+expect(!draftDirty(emptyDraft()), "a new draft has no unsaved changes");
+let nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0001", "caught");
+expect(nextDraft.caught["0001"] === false && draftDirty(nextDraft) && nextDraft.shinyCaught["0001"] === undefined, "a normal toggle overrides caught and leaves shiny alone");
+nextDraft = toggleDraft(nextDraft, draftBaseline, "0001", "caught");
+expect(!draftDirty(nextDraft), "toggling back to the file clears the override");
+nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0004", "shinyCaught");
+expect(nextDraft.shinyCaught["0004"] === false && nextDraft.caught["0004"] === undefined, "a shiny toggle overrides shinyCaught only");
+nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0004", "caught");
+expect(nextDraft.caught["0004"] === true, "a missing normal Pokémon can be marked caught in the draft");
+const scrubbedDraft = normalizeDraft({
+  caught: { "0001": true, "9999": false, "0004": "yes" },
+  shinyCaught: { "0004": true },
+}, draftBaseline);
+expect(!draftDirty(scrubbedDraft), "draft overrides that match the file, are unknown, or are not booleans are dropped");
+const addedDraft = normalizeDraft({ caught: { "0004": true }, shinyCaught: { "0001": true } }, draftBaseline);
+const projected = draftEntries.map((entry) => ({ ...entry }));
+applyDraft(projected, draftBaseline, addedDraft);
+expect(projected[0].caught === true && projected[0].shinyCaught === true && projected[1].caught === true && projected[1].shinyCaught === true, "the draft overlays the committed catches");
+const merged = mergedCatchIds(draftEntries, draftBaseline, addedDraft);
+expect(merged.caught.join() === "0001,0004" && merged.shinyCaught.join() === "0001,0004", "downloaded catches follow entry order");
+const mergedFile = JSON.parse(serializeCatches(merged));
+expect(mergedFile.caught.join() === "0001,0004" && Array.isArray(mergedFile.shinyCaught), "the download is a my-catches.json document");
+const memoryStorage = {
+  value: null,
+  getItem() { return this.value; },
+  setItem(_key, value) { this.value = value; },
+  removeItem() { this.value = null; },
+};
+saveDraft(memoryStorage, addedDraft);
+const storedDraft = loadDraft(memoryStorage, draftBaseline);
+expect(storedDraft.caught["0004"] === true && storedDraft.shinyCaught["0001"] === true, "the draft round-trips through storage");
+saveDraft(memoryStorage, emptyDraft());
+expect(memoryStorage.value === null, "discarding removes the stored draft");
+memoryStorage.value = "{";
+expect(!draftDirty(loadDraft(memoryStorage, draftBaseline)), "a broken draft is ignored");
+const viewEdit = editModeHtml({ editing: false, dirty: false, mode: "normal" });
+expect(viewEdit.includes(">Edit<") && !viewEdit.includes("Download catches file") && !viewEdit.includes("Unsaved changes"), "view mode keeps the edit toggle and hides the draft bar");
+const dirtyView = editModeHtml({ editing: false, dirty: true, mode: "normal" });
+expect(dirtyView.includes("Unsaved changes") && dirtyView.includes("Download catches file") && dirtyView.includes("Discard changes") && dirtyView.includes(">Edit<"), "unsaved changes stay visible with download and discard");
+const shinyEdit = editModeHtml({ editing: true, dirty: true, mode: "shiny" });
+expect(shinyEdit.includes(">Done<") && shinyEdit.includes("Unsaved changes") && shinyEdit.includes("toggle shiny") && shinyEdit.includes("Download catches file") && shinyEdit.includes("Discard changes"), "edit mode toggles the current shiny or normal list");
+const cleanEdit = editModeHtml({ editing: true, dirty: false, mode: "normal" });
+expect(cleanEdit.includes("toggle caught") && cleanEdit.includes("disabled"), "discard stays disabled until the draft differs from the file");
+expect(page.includes('id="edit-toggle"') && page.includes('id="edit-bar"'), "edit mode has its own controls");
+expect(detailCss.includes(".edit-bar") && detailCss.includes(".is-editing"), "edit mode styles stay in the edit bar");
 
 let missingSprites = 0;
 let badSprites = 0;
