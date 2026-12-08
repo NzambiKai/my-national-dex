@@ -4,6 +4,31 @@ A static, Pokémon HOME–inspired tracker for the full National Living Dex. It 
 
 The address bar stays on the site URL. The last box in the combined sequence and the selected Pokémon are saved in `localStorage`. Header totals follow that box, so they are not saved. Older saves stored one mode that browsed shiny boxes. A shiny mode is copied once onto the matching shiny box, then ignored. Older saves may still contain a progress switch, a status filter, a Switch game filter, or a Box / Box List view; those keys are ignored too.
 
+## Make your own Living Dex
+
+Catches for this copy live in `data/my-catches.json`. The Pokémon list, boxes, games, and sprites stay in the repository and are shared by every fork.
+
+1. Create a new repository with **Use this template**, or fork this one.
+2. In the new repository, open **Settings → Pages** and set the source to **GitHub Actions**. A push to `main` runs `node scripts/check.mjs`, then deploys the site. Paths are relative, so the site works under any user or repository name.
+3. Start from an empty dex when these are not your catches:
+
+```bash
+node scripts/reset-catches.mjs
+```
+
+4. Record catches by editing `data/my-catches.json`, or turn on **Edit** in the browser and click a slot. Edit mode toggles caught for the box you are viewing (normal or shiny) and stores a draft in this browser. **Download catches file** saves the merged `my-catches.json`. **Discard changes** drops the draft. The committed file changes only when that download is committed.
+5. Commit `data/my-catches.json` and push to `main`.
+
+If you already have a JSON export of caught ids, this optional command writes the same file. The site does not need it:
+
+```bash
+node scripts/import-catches.mjs path/to/export.json
+```
+
+The export is either `{ "caught": ["0001"], "shinyCaught": [] }` or `{ "entries": [{ "id": "0001", "caught": true, "shinyCaught": false }] }`.
+
+On the original repository, tick **Template repository** under Settings so **Use this template** is available, and set Pages to GitHub Actions there too.
+
 ## What is in the dex
 
 The catalog follows the original box-order reference. That reference does not publish a box list. `printDex.js` builds the cards from its dex database:
@@ -23,12 +48,23 @@ A mythical is listed only where that game has a permanent in-game method. Member
 
 ## Caught list
 
-`data/collection.json` holds two lists of ids from `data/dex.json`:
+`data/my-catches.json` is the only personal catch file. It is a JSON object:
 
-- `"caught"` is the Normal Living Dex.
-- `"shinyCaught"` is the Shiny Living Dex, kept in box/slot order.
+- `"instructions"` explains the file for people editing it by hand.
+- `"caught"` is the normal Living Dex: an array of entry ids from `data/dex.json`.
+- `"shinyCaught"` is the shiny Living Dex: the same kind of ids, in `data/dex.json` order (box, then slot).
 
-Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that list. Everything not listed is missing. The header progress follows the open box: a normal or alt box shows the normal caught total, and a shiny box shows the shiny caught total. Opening a shiny box shows that box's shiny sprites, shiny caught state, and `S ` label, such as `S 0001-0030` and `S Alolan Forms`. The same labels are used in the box menu and the place line in search. Previous and next walk the whole sequence, from the first standard box through the last shiny alt box. Caught and missing slots are told apart by colour.
+```json
+{
+  "instructions": "Personal catches for this Living Dex.",
+  "caught": ["0001", "0037-alola"],
+  "shinyCaught": ["0004"]
+}
+```
+
+Add an id when a Pokémon is caught, for example `"0001"` or `"0037-alola"`. Remove an id to mark it missing in that list. Everything not listed is missing. `node scripts/reset-catches.mjs` writes an empty file. `node scripts/sync-data.mjs` rebuilds the catalog and does not change this file.
+
+The header progress follows the open box: a normal or alt box shows the normal caught total, and a shiny box shows the shiny caught total. Opening a shiny box shows that box's shiny sprites, shiny caught state, and `S ` label, such as `S 0001-0030` and `S Alolan Forms`. The same labels are used in the box menu and the place line in search. Previous and next walk the whole sequence, from the first standard box through the last shiny alt box. Caught and missing slots are told apart by colour.
 
 ## Run it
 
@@ -42,7 +78,7 @@ The box header is the box title, with previous and next arrows on either side. A
 
 ## Layout
 
-- `data/dex.json` is every card. `data/boxes.json` is the box map. `data/games.json` is the twelve Switch games. `data/collection.json` is the Normal and Shiny caught lists.
+- `data/dex.json` is every card. `data/boxes.json` is the box map. `data/games.json` is the twelve Switch games. `data/my-catches.json` is the normal and shiny caught lists for this copy.
 - `data/sources/dexdb.js` is the box-order snapshot the order check uses.
 - `data/sprite-fallbacks.json` lists forms that have no dedicated HOME file in PokeAPI/sprites and which local sprite is used instead.
 - `data/shiny-sprites.json` maps each sprite id to a local shiny HOME file, or to a recorded fallback.
@@ -61,7 +97,7 @@ The box header is the box title, with previous and next arrows on either side. A
 
 The form slug is the PokéAPI form name with the species prefix removed (`201-exclamation.png`, `869-vanilla-cream-berry-sweet.png`). Sync reads the HOME directory with the GitHub git trees API and uses a form-named file when that form would otherwise reuse the base species sprite. A stem like `201-f` is Unown F when that form file exists, and a female sprite otherwise.
 
-`scripts/sync-shiny-sprites.mjs` downloads the matching shiny files from `sprites/pokemon/other/home/shiny/` (including `shiny/female/` and the same form-named stems). A form with no shiny HOME file falls back to the base species' shiny HOME sprite, then to the normal local sprite. Those choices are recorded in `data/shiny-sprites.json`. Re-running either script keeps the ids already listed in `data/collection.json`.
+`scripts/sync-shiny-sprites.mjs` downloads the matching shiny files from `sprites/pokemon/other/home/shiny/` (including `shiny/female/` and the same form-named stems). A form with no shiny HOME file falls back to the base species' shiny HOME sprite, then to the normal local sprite. Those choices are recorded in `data/shiny-sprites.json`. Re-running either script leaves `data/my-catches.json` unchanged.
 
 ```bash
 node scripts/sync-data.mjs
