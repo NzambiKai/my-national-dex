@@ -1,3 +1,4 @@
+import { parseCatches } from "./catches.js";
 import { locationText, slotPosition } from "./location.js";
 import { isShinyMode } from "./mode.js";
 import { normalizeQuery } from "./search.js";
@@ -14,26 +15,20 @@ async function fetchJson(path) {
   return response.json();
 }
 
-function caughtIdsFrom(collection) {
-  if (Array.isArray(collection?.caught)) return new Set(collection.caught);
-  return new Set(
-    (collection?.entries ?? []).filter((entry) => entry.caught === true).map((entry) => entry.id),
-  );
-}
-
 export async function loadCatalog() {
-  const [dex, boxFile, gameFile, collection, shinySprites] = await Promise.all([
+  const [dex, boxFile, gameFile, catchesFile, shinySprites] = await Promise.all([
     fetchJson("./data/dex.json"),
     fetchJson("./data/boxes.json"),
     fetchJson("./data/games.json"),
-    fetchJson("./data/collection.json"),
+    fetchJson("./data/my-catches.json"),
     fetchJson("./data/shiny-sprites.json"),
   ]);
 
   const games = gameFile.games;
   const gameById = new Map(games.map((game) => [game.id, game]));
-  const caughtIds = caughtIdsFrom(collection);
-  const shinyCaughtIds = new Set(Array.isArray(collection.shinyCaught) ? collection.shinyCaught : []);
+  const catches = parseCatches(catchesFile);
+  const caughtIds = new Set(catches.caught);
+  const shinyCaughtIds = new Set(catches.shinyCaught);
   const boxById = new Map(boxFile.boxes.map((box) => [box.id, box]));
 
   const entries = dex.entries.map((entry) => {

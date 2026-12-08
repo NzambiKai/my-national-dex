@@ -18,8 +18,8 @@
  * snapshot to still match.
  */
 
-import { access, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { access, readdir, readFile } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
@@ -27,7 +27,20 @@ import { buildFrlgAvailability } from "./lib/frlg.mjs";
 import { GAME_ORDER, assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
+import { catchesFromExport, emptyCatches, parseCatches, serializeCatches } from "../js/model/catches.js";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
+import {
+  applyDraft,
+  baselineFromEntries,
+  draftDirty,
+  emptyDraft,
+  loadDraft,
+  mergedCatchIds,
+  normalizeDraft,
+  saveDraft,
+  toggleDraft,
+} from "../js/state/catch-draft.js";
+import { editModeHtml } from "../js/ui/edit-mode.js";
 import { locationDetail, locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
 import { shinySpriteRecord } from "../js/model/sprites.js";
@@ -50,7 +63,18 @@ function expect(condition, message) {
 const dex = await readJson("data/dex.json");
 const boxes = await readJson("data/boxes.json");
 const games = await readJson("data/games.json");
-const collection = await readJson("data/collection.json");
+let catches = emptyCatches();
+try {
+  catches = parseCatches(await readJson("data/my-catches.json"));
+} catch (error) {
+  expect(false, `data/my-catches.json: ${error.message}`);
+}
+try {
+  await readFile(join(root, "data/collection.json"), "utf8");
+  expect(false, "data/collection.json is gone; personal catches live in data/my-catches.json");
+} catch (error) {
+  expect(error?.code === "ENOENT", "data/collection.json should be absent");
+}
 const snapshot = await readFile(join(root, DEXDB_SNAPSHOT), "utf8");
 const expected = flattenLayout(layoutFromDexData(loadDexData(snapshot)));
 
@@ -182,8 +206,41 @@ function expectIdList(name, ids, { ordered = false } = {}) {
   return seen;
 }
 
-expectIdList("caught", collection.caught);
-expectIdList("shinyCaught", collection.shinyCaught, { ordered: true });
+expect(typeof catches.instructions === "string" && catches.instructions.trim().length > 0, "catches instructions should document the file");
+expectIdList("caught", catches.caught);
+expectIdList("shinyCaught", catches.shinyCaught, { ordered: true });
+const emptyDoc = parseCatches(emptyCatches());
+expect(emptyDoc.caught.length === 0 && emptyDoc.shinyCaught.length === 0, "an empty catches file has no ids");
+let rejectedCatches = false;
+try {
+  parseCatches({ caught: ["0001", "0001"], shinyCaught: [] });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "duplicate catch ids are rejected");
+rejectedCatches = false;
+try {
+  parseCatches({ caught: [1], shinyCaught: [], extra: true });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "non-string ids and unknown catch keys are rejected");
+const listExport = catchesFromExport({ caught: ["0006", "0001"], shinyCaught: [] });
+const entryExport = catchesFromExport({
+  entries: [
+    { id: "0001", caught: true, shinyCaught: true },
+    { id: "0004", caught: false, shinyCaught: true },
+  ],
+});
+expect(listExport.caught.join() === "0006,0001" && listExport.shinyCaught.length === 0, "a list export keeps the caught ids");
+expect(entryExport.caught.join() === "0001" && entryExport.shinyCaught.join() === "0001,0004", "an entry export reads caught and shinyCaught flags");
+rejectedCatches = false;
+try {
+  catchesFromExport({ note: "not a catches export" });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "a catches export must be id lists or an entries list");
 
 expect(progressPhrase(1538) === "of 1538 Pokémon caught", "progress phrase drops tracked");
 expect(progressPhrase(1538, "shiny") === "of 1538 shiny Pokémon caught", "shiny progress phrase drops tracked");
@@ -325,8 +382,8 @@ const iconSvg = Object.fromEntries(await Promise.all(
 expect(iconSvg[BOX_METER_STATE.notStarted].includes("4.5436141") && !iconSvg[BOX_METER_STATE.notStarted].includes("51.056513"), "not-started icon is the open flat lid");
 expect(iconSvg[BOX_METER_STATE.complete].includes("51.056513") && !iconSvg[BOX_METER_STATE.complete].includes("#cf0f2e"), "complete icon is the closed raised lid");
 expect(iconSvg[BOX_METER_STATE.inProgress].includes("#cf0f2e"), "in-progress icon keeps the Poké Ball on the lid");
-const caughtIds = new Set(collection.caught);
-const shinyCaughtIds = new Set(collection.shinyCaught);
+const caughtIds = new Set(catches.caught);
+const shinyCaughtIds = new Set(catches.shinyCaught);
 const menuEntries = dex.entries.map((entry) => ({
   ...entry,
   caught: caughtIds.has(entry.id),
@@ -347,8 +404,10 @@ for (const view of sequence) {
 }
 const hisuian = boxMeter(menuEntries, "alt-03");
 const gender1 = boxMeter(menuEntries, "alt-05");
-expect(hisuian.caught === 9 && hisuian.total === 16 && hisuian.state === BOX_METER_STATE.inProgress && iconFor("alt-03") === BOX_ICONS[BOX_METER_STATE.inProgress], "Hisuian Forms is in progress and uses the Poké Ball lid");
-expect(gender1.caught === 5 && gender1.total === 30 && gender1.state === BOX_METER_STATE.inProgress && iconFor("alt-05") === BOX_ICONS[BOX_METER_STATE.inProgress], "Gender Forms 1 is in progress and uses the Poké Ball lid");
+const hisuianCaught = menuEntries.filter((entry) => entry.boxId === "alt-03" && entry.caught).length;
+const genderCaught = menuEntries.filter((entry) => entry.boxId === "alt-05" && entry.caught).length;
+expect(hisuian.caught === hisuianCaught && hisuian.total === 16 && iconFor("alt-03") === BOX_ICONS[hisuian.state], "Hisuian Forms meter follows the catches file");
+expect(gender1.caught === genderCaught && gender1.total === 30 && iconFor("alt-05") === BOX_ICONS[gender1.state], "Gender Forms 1 meter follows the catches file");
 const fixtureBox = { id: "short", group: "alt", number: 1, title: "Short Box" };
 const emptyBox = { id: "empty", group: "standard", number: 1, title: "Empty", dexStart: 1, dexEnd: 2 };
 const fixtureSpaces = [{
@@ -439,6 +498,57 @@ expect(byId.get("0001").games.includes("bd") && byId.get("0001").games.includes(
 
 expect(caughtIn({ caught: true, shinyCaught: false }, "normal") && !caughtIn({ caught: true, shinyCaught: false }, "shiny"), "shiny mode reads shinyCaught");
 expect(caughtIn({ caught: false, shinyCaught: true }, "shiny") && !caughtIn({ caught: false, shinyCaught: true }, "normal"), "normal mode ignores shinyCaught");
+
+const draftEntries = [
+  { id: "0001", caught: true, shinyCaught: false },
+  { id: "0004", caught: false, shinyCaught: true },
+];
+const draftBaseline = baselineFromEntries(draftEntries);
+expect(!draftDirty(emptyDraft()), "a new draft has no unsaved changes");
+let nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0001", "caught");
+expect(nextDraft.caught["0001"] === false && draftDirty(nextDraft) && nextDraft.shinyCaught["0001"] === undefined, "a normal toggle overrides caught and leaves shiny alone");
+nextDraft = toggleDraft(nextDraft, draftBaseline, "0001", "caught");
+expect(!draftDirty(nextDraft), "toggling back to the file clears the override");
+nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0004", "shinyCaught");
+expect(nextDraft.shinyCaught["0004"] === false && nextDraft.caught["0004"] === undefined, "a shiny toggle overrides shinyCaught only");
+nextDraft = toggleDraft(emptyDraft(), draftBaseline, "0004", "caught");
+expect(nextDraft.caught["0004"] === true, "a missing normal Pokémon can be marked caught in the draft");
+const scrubbedDraft = normalizeDraft({
+  caught: { "0001": true, "9999": false, "0004": "yes" },
+  shinyCaught: { "0004": true },
+}, draftBaseline);
+expect(!draftDirty(scrubbedDraft), "draft overrides that match the file, are unknown, or are not booleans are dropped");
+const addedDraft = normalizeDraft({ caught: { "0004": true }, shinyCaught: { "0001": true } }, draftBaseline);
+const projected = draftEntries.map((entry) => ({ ...entry }));
+applyDraft(projected, draftBaseline, addedDraft);
+expect(projected[0].caught === true && projected[0].shinyCaught === true && projected[1].caught === true && projected[1].shinyCaught === true, "the draft overlays the committed catches");
+const merged = mergedCatchIds(draftEntries, draftBaseline, addedDraft);
+expect(merged.caught.join() === "0001,0004" && merged.shinyCaught.join() === "0001,0004", "downloaded catches follow entry order");
+const mergedFile = JSON.parse(serializeCatches(merged));
+expect(mergedFile.caught.join() === "0001,0004" && Array.isArray(mergedFile.shinyCaught), "the download is a my-catches.json document");
+const memoryStorage = {
+  value: null,
+  getItem() { return this.value; },
+  setItem(_key, value) { this.value = value; },
+  removeItem() { this.value = null; },
+};
+saveDraft(memoryStorage, addedDraft);
+const storedDraft = loadDraft(memoryStorage, draftBaseline);
+expect(storedDraft.caught["0004"] === true && storedDraft.shinyCaught["0001"] === true, "the draft round-trips through storage");
+saveDraft(memoryStorage, emptyDraft());
+expect(memoryStorage.value === null, "discarding removes the stored draft");
+memoryStorage.value = "{";
+expect(!draftDirty(loadDraft(memoryStorage, draftBaseline)), "a broken draft is ignored");
+const viewEdit = editModeHtml({ editing: false, dirty: false, mode: "normal" });
+expect(viewEdit.includes(">Edit<") && !viewEdit.includes("Download catches file") && !viewEdit.includes("Unsaved changes"), "view mode keeps the edit toggle and hides the draft bar");
+const dirtyView = editModeHtml({ editing: false, dirty: true, mode: "normal" });
+expect(dirtyView.includes("Unsaved changes") && dirtyView.includes("Download catches file") && dirtyView.includes("Discard changes") && dirtyView.includes(">Edit<"), "unsaved changes stay visible with download and discard");
+const shinyEdit = editModeHtml({ editing: true, dirty: true, mode: "shiny" });
+expect(shinyEdit.includes(">Done<") && shinyEdit.includes("Unsaved changes") && shinyEdit.includes("toggle shiny") && shinyEdit.includes("Download catches file") && shinyEdit.includes("Discard changes"), "edit mode toggles the current shiny or normal list");
+const cleanEdit = editModeHtml({ editing: true, dirty: false, mode: "normal" });
+expect(cleanEdit.includes("toggle caught") && cleanEdit.includes("disabled"), "discard stays disabled until the draft differs from the file");
+expect(page.includes('id="edit-toggle"') && page.includes('id="edit-bar"'), "edit mode has its own controls");
+expect(detailCss.includes(".edit-bar") && detailCss.includes(".is-editing"), "edit mode styles stay in the edit bar");
 
 let missingSprites = 0;
 let badSprites = 0;
@@ -723,10 +833,32 @@ if (live) {
   }
 }
 
+async function browserSources() {
+  const files = [join(root, "index.html"), join(root, "css/app.css")];
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name.endsWith(".js")) files.push(path);
+    }
+  }
+  await walk(join(root, "js"));
+  return files;
+}
+
+// A leading slash would resolve from the host root, so a fork served at
+// /<user>/<repo>/ would miss its sprites and data. CDN addresses stay absolute.
+const rootAbsolutePath = /["'`]\/[A-Za-z0-9._]|url\(\s*\/(?!\/)/;
+for (const path of await browserSources()) {
+  const text = await readFile(path, "utf8");
+  const line = text.split("\n").find((item) => rootAbsolutePath.test(item));
+  expect(!line, `${relative(root, path)} uses a root-absolute path${line ? `: ${line.trim()}` : ""}`);
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
 const fallbacks = dex.entries.filter((entry) => entry.spriteNote).length;
-console.log(`Catalog ok: ${dex.entries.length} Pokémon (${standard.length} standard, ${alt.length} alt), ${boxes.boxes.length} boxes, ${spaces.length} Box Spaces, ${fallbacks} sprite fallbacks, ${collection.caught.length} caught, ${collection.shinyCaught.length} shiny caught, shiny sprites ${shinyKinds.dedicated} dedicated / ${shinyKinds.species} species fallback / ${shinyKinds.normal} normal fallback${live ? ", live box order matches" : ""}.`);
+console.log(`Catalog ok: ${dex.entries.length} Pokémon (${standard.length} standard, ${alt.length} alt), ${boxes.boxes.length} boxes, ${spaces.length} Box Spaces, ${fallbacks} sprite fallbacks, ${catches.caught.length} caught, ${catches.shinyCaught.length} shiny caught, shiny sprites ${shinyKinds.dedicated} dedicated / ${shinyKinds.species} species fallback / ${shinyKinds.normal} normal fallback${live ? ", live box order matches" : ""}.`);

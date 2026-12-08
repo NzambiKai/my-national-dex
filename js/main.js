@@ -1,11 +1,23 @@
 import { entriesInBox, loadCatalog } from "./model/catalog.js";
+import { serializeCatches } from "./model/catches.js";
 import { isShinyMode } from "./model/mode.js";
 import { searchEntries } from "./model/search.js";
 import { viewIdFor } from "./model/spaces.js";
+import {
+  applyDraft,
+  baselineFromEntries,
+  draftDirty,
+  emptyDraft,
+  loadDraft,
+  mergedCatchIds,
+  saveDraft,
+  toggleDraft,
+} from "./state/catch-draft.js";
 import { loadPreferences, savePreferences } from "./state/store.js";
 import { renderBox } from "./ui/box.js";
 import { menuItemForKey, showMenuSpace } from "./ui/box-menu.js";
 import { renderDetail } from "./ui/detail.js";
+import { bindEditMode, downloadCatchesFile, renderEditMode } from "./ui/edit-mode.js";
 import { renderProgress } from "./ui/progress.js";
 import { renderSearchResults } from "./ui/search.js";
 
@@ -14,6 +26,8 @@ const $ = (selector) => document.querySelector(selector);
 const desktopQuery = window.matchMedia("(min-width: 1200px)");
 let catalog;
 let state;
+let baseline;
+let draft = emptyDraft();
 
 function isDesktop() {
   return desktopQuery.matches;
@@ -46,12 +60,23 @@ function closeSearch() {
   renderSearchResults($("#search-results"), state);
 }
 
+function paintEdit() {
+  renderEditMode({
+    toggleRoot: $("#edit-toggle"),
+    barRoot: $("#edit-bar"),
+    editing: state.editing,
+    dirty: draftDirty(draft),
+    mode: currentView().variant,
+  });
+}
+
 function paint({ scrollSlot = false } = {}) {
   const restoreAction = document.activeElement?.dataset?.action;
   const view = currentView();
   const box = view.box;
   const entries = entriesInBox(catalog.entries, view.boxId);
   applyBoxClass();
+  paintEdit();
   renderProgress($("#progress-root"), $("#progress-meter"), catalog, view.variant);
   renderBox($("#box-root"), {
     box,
@@ -76,6 +101,10 @@ function paint({ scrollSlot = false } = {}) {
   if (scrollSlot && state.highlightId) {
     const slot = document.querySelector(`[data-mon-id="${CSS.escape(state.highlightId)}"]`);
     slot?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  if (state.restoreSlotId) {
+    document.querySelector(`[data-mon-id="${CSS.escape(state.restoreSlotId)}"]`)?.focus();
+    state.restoreSlotId = null;
   }
   if (state.query.trim()) refreshSearch();
 }
@@ -197,7 +226,20 @@ function bind() {
     const slot = event.target.closest("[data-mon-id]");
     if (!slot) return;
     const entry = catalog.entries.find((item) => item.id === slot.dataset.monId);
-    if (entry) selectEntry(entry, { pulse: true });
+    if (!entry) return;
+    if (state.editing) {
+      const field = isShinyMode(currentView().variant) ? "shinyCaught" : "caught";
+      draft = toggleDraft(draft, baseline, entry.id, field);
+      saveDraft(localStorage, draft);
+      applyDraft(catalog.entries, baseline, draft);
+      state.selectedId = entry.id;
+      state.highlightId = null;
+      state.restoreSlotId = entry.id;
+      remember();
+      paint();
+      return;
+    }
+    selectEntry(entry, { pulse: true });
   });
 
   window.addEventListener("keydown", (event) => {
@@ -311,12 +353,34 @@ async function start() {
     viewId: view.viewId,
     selectedId: view.selectedId,
     highlightId: null,
+    restoreSlotId: null,
+    editing: false,
     query: "",
     results: [],
     activeIndex: 0,
   };
+  baseline = baselineFromEntries(catalog.entries);
+  draft = loadDraft(localStorage, baseline);
+  applyDraft(catalog.entries, baseline, draft);
   remember();
 
+  bindEditMode([$("#edit-toggle"), $("#edit-bar")], (action) => {
+    if (action === "toggle") {
+      state.editing = !state.editing;
+      paint();
+      return;
+    }
+    if (action === "discard") {
+      draft = emptyDraft();
+      saveDraft(localStorage, draft);
+      applyDraft(catalog.entries, baseline, draft);
+      paint();
+      return;
+    }
+    if (action === "download") {
+      downloadCatchesFile("my-catches.json", serializeCatches(mergedCatchIds(catalog.entries, baseline, draft)));
+    }
+  });
   bind();
   paint();
 }

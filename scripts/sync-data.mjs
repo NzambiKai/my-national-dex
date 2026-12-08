@@ -16,6 +16,8 @@
  * Numbered files and female/ files are the Pokémon id. Form-named files
  * (<national dex>-<form slug>.png) fill in forms that have no Pokémon id.
  * Shiny HOME art is bundled separately by scripts/sync-shiny-sprites.mjs.
+ * Personal catches stay in data/my-catches.json. This script does not read
+ * or write that file.
  *
  *   node scripts/sync-data.mjs
  *   node scripts/sync-data.mjs --no-sprites
@@ -620,19 +622,6 @@ await writeFile(join(root, "data/boxes.json"), `${JSON.stringify({
     { id: "alt", label: "Alt Forms / Variants" },
   ],
   boxes,
-}, null, 2)}\n`);
-
-const collectionInstructions = "Caught Pokémon, by id from data/dex.json. \"caught\" is the Normal Living Dex. \"shinyCaught\" is the Shiny Living Dex and stays in box/slot order. Add an id when it is caught, for example \"0001\" or \"0037-alola\". Remove an id to mark it missing. The app treats every other Pokémon as missing in that mode.";
-let priorCollection = {};
-try {
-  priorCollection = JSON.parse(await readFile(join(root, "data/collection.json"), "utf8"));
-} catch {
-  priorCollection = {};
-}
-await writeFile(join(root, "data/collection.json"), `${JSON.stringify({
-  instructions: collectionInstructions,
-  caught: Array.isArray(priorCollection.caught) ? priorCollection.caught : [],
-  shinyCaught: Array.isArray(priorCollection.shinyCaught) ? priorCollection.shinyCaught : [],
 }, null, 2)}\n`);
 
 await writeFile(join(root, "data/sprite-fallbacks.json"), `${JSON.stringify({

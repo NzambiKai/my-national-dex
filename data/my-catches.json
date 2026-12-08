@@ -1,5 +1,5 @@
 {
-  "instructions": "Caught Pokémon, by id from data/dex.json. \"caught\" is the Normal Living Dex. \"shinyCaught\" is the Shiny Living Dex and stays in box/slot order. Add an id when it is caught, for example \"0001\" or \"0037-alola\". Remove an id to mark it missing. The app treats every other Pokémon as missing in that mode.",
+  "instructions": "Personal catches for this Living Dex. Ids are entry ids from data/dex.json, such as \"0001\" for Bulbasaur or \"0037-alola\" for Alolan Vulpix. \"caught\" is the normal Living Dex. \"shinyCaught\" is the shiny Living Dex and stays in data/dex.json order (box, then slot). Add an id when that Pokémon is caught. Remove an id to mark it missing. Every id that is not listed is missing.",
   "caught": [
     "0001",
     "0002",

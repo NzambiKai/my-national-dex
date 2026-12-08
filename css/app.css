@@ -39,6 +39,75 @@ body {
   padding-bottom: 0.85rem;
 }
 
+.edit-toggle-slot {
+  flex: 0 0 auto;
+}
+
+.edit-toggle,
+.edit-action {
+  border: 0;
+  border-radius: 999px;
+  background: #e7f7f4;
+  color: var(--home-mint-ink);
+  font-weight: 800;
+}
+
+.edit-toggle {
+  min-height: 40px;
+  padding: 0.35rem 0.95rem;
+}
+
+.edit-toggle.is-on {
+  background: #0f766e;
+  color: #fff;
+}
+
+.edit-bar-slot {
+  background: #fff;
+  box-shadow: inset 0 -1px 0 var(--home-line);
+}
+
+.edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  padding: 0.65rem 0;
+}
+
+.edit-status {
+  margin: 0;
+  font-weight: 800;
+}
+
+.edit-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  background: #0f9e93;
+  vertical-align: 0.05em;
+}
+
+.edit-bar.is-dirty .edit-status {
+  color: #9a3412;
+}
+
+.edit-bar.is-dirty .edit-status::before {
+  background: #ea580c;
+}
+
+.edit-action {
+  min-height: 36px;
+  padding: 0.3rem 0.85rem;
+}
+
+.edit-action:disabled {
+  opacity: 0.45;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -550,6 +619,11 @@ body {
   border-style: solid;
   border-color: #0f9e93;
   box-shadow: 0 0 0 3px rgba(18, 181, 168, 0.4);
+}
+
+.is-editing .slot:hover {
+  outline: 2px solid rgba(15, 158, 147, 0.55);
+  outline-offset: 1px;
 }
 
 .slot.is-highlighted {
