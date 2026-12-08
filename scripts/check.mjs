@@ -18,8 +18,8 @@
  * snapshot to still match.
  */
 
-import { access, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { access, readdir, readFile } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEXDB_SNAPSHOT, readDexdbUrl } from "./lib/dexdb-source.mjs";
 import { entryId } from "./lib/entry-id.mjs";
@@ -768,6 +768,28 @@ if (live) {
       expect(same, "live box-order reference differs from data/sources/dexdb.js — re-run node scripts/sync-data.mjs");
     }
   }
+}
+
+async function browserSources() {
+  const files = [join(root, "index.html"), join(root, "css/app.css")];
+  async function walk(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name.endsWith(".js")) files.push(path);
+    }
+  }
+  await walk(join(root, "js"));
+  return files;
+}
+
+// A leading slash would resolve from the host root, so a fork served at
+// /<user>/<repo>/ would miss its sprites and data. CDN addresses stay absolute.
+const rootAbsolutePath = /["'`]\/[A-Za-z0-9._]|url\(\s*\/(?!\/)/;
+for (const path of await browserSources()) {
+  const text = await readFile(path, "utf8");
+  const line = text.split("\n").find((item) => rootAbsolutePath.test(item));
+  expect(!line, `${relative(root, path)} uses a root-absolute path${line ? `: ${line.trim()}` : ""}`);
 }
 
 if (failures.length) {
