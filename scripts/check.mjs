@@ -27,6 +27,7 @@ import { buildFrlgAvailability } from "./lib/frlg.mjs";
 import { GAME_ORDER, assignGames, baseDexesFromSprites } from "./lib/games.mjs";
 import { loadDexData } from "./lib/load-dex.mjs";
 import { flattenLayout, layoutFromDexData } from "./lib/box-order.mjs";
+import { catchesFromExport, emptyCatches, parseCatches } from "../js/model/catches.js";
 import { BOX_METER_STATE, boxMeter, caughtIn } from "../js/model/catalog.js";
 import { locationDetail, locationText, slotPosition, standardPlacement } from "../js/model/location.js";
 import { searchEntries } from "../js/model/search.js";
@@ -50,7 +51,18 @@ function expect(condition, message) {
 const dex = await readJson("data/dex.json");
 const boxes = await readJson("data/boxes.json");
 const games = await readJson("data/games.json");
-const collection = await readJson("data/collection.json");
+let catches = emptyCatches();
+try {
+  catches = parseCatches(await readJson("data/my-catches.json"));
+} catch (error) {
+  expect(false, `data/my-catches.json: ${error.message}`);
+}
+try {
+  await readFile(join(root, "data/collection.json"), "utf8");
+  expect(false, "data/collection.json is gone; personal catches live in data/my-catches.json");
+} catch (error) {
+  expect(error?.code === "ENOENT", "data/collection.json should be absent");
+}
 const snapshot = await readFile(join(root, DEXDB_SNAPSHOT), "utf8");
 const expected = flattenLayout(layoutFromDexData(loadDexData(snapshot)));
 
@@ -182,8 +194,41 @@ function expectIdList(name, ids, { ordered = false } = {}) {
   return seen;
 }
 
-expectIdList("caught", collection.caught);
-expectIdList("shinyCaught", collection.shinyCaught, { ordered: true });
+expect(typeof catches.instructions === "string" && catches.instructions.trim().length > 0, "catches instructions should document the file");
+expectIdList("caught", catches.caught);
+expectIdList("shinyCaught", catches.shinyCaught, { ordered: true });
+const emptyDoc = parseCatches(emptyCatches());
+expect(emptyDoc.caught.length === 0 && emptyDoc.shinyCaught.length === 0, "an empty catches file has no ids");
+let rejectedCatches = false;
+try {
+  parseCatches({ caught: ["0001", "0001"], shinyCaught: [] });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "duplicate catch ids are rejected");
+rejectedCatches = false;
+try {
+  parseCatches({ caught: [1], shinyCaught: [], extra: true });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "non-string ids and unknown catch keys are rejected");
+const listExport = catchesFromExport({ caught: ["0006", "0001"], shinyCaught: [] });
+const entryExport = catchesFromExport({
+  entries: [
+    { id: "0001", caught: true, shinyCaught: true },
+    { id: "0004", caught: false, shinyCaught: true },
+  ],
+});
+expect(listExport.caught.join() === "0006,0001" && listExport.shinyCaught.length === 0, "a list export keeps the caught ids");
+expect(entryExport.caught.join() === "0001" && entryExport.shinyCaught.join() === "0001,0004", "an entry export reads caught and shinyCaught flags");
+rejectedCatches = false;
+try {
+  catchesFromExport({ note: "not a catches export" });
+} catch {
+  rejectedCatches = true;
+}
+expect(rejectedCatches, "a catches export must be id lists or an entries list");
 
 expect(progressPhrase(1538) === "of 1538 Pokémon caught", "progress phrase drops tracked");
 expect(progressPhrase(1538, "shiny") === "of 1538 shiny Pokémon caught", "shiny progress phrase drops tracked");
@@ -325,8 +370,8 @@ const iconSvg = Object.fromEntries(await Promise.all(
 expect(iconSvg[BOX_METER_STATE.notStarted].includes("4.5436141") && !iconSvg[BOX_METER_STATE.notStarted].includes("51.056513"), "not-started icon is the open flat lid");
 expect(iconSvg[BOX_METER_STATE.complete].includes("51.056513") && !iconSvg[BOX_METER_STATE.complete].includes("#cf0f2e"), "complete icon is the closed raised lid");
 expect(iconSvg[BOX_METER_STATE.inProgress].includes("#cf0f2e"), "in-progress icon keeps the Poké Ball on the lid");
-const caughtIds = new Set(collection.caught);
-const shinyCaughtIds = new Set(collection.shinyCaught);
+const caughtIds = new Set(catches.caught);
+const shinyCaughtIds = new Set(catches.shinyCaught);
 const menuEntries = dex.entries.map((entry) => ({
   ...entry,
   caught: caughtIds.has(entry.id),
@@ -347,8 +392,10 @@ for (const view of sequence) {
 }
 const hisuian = boxMeter(menuEntries, "alt-03");
 const gender1 = boxMeter(menuEntries, "alt-05");
-expect(hisuian.caught === 9 && hisuian.total === 16 && hisuian.state === BOX_METER_STATE.inProgress && iconFor("alt-03") === BOX_ICONS[BOX_METER_STATE.inProgress], "Hisuian Forms is in progress and uses the Poké Ball lid");
-expect(gender1.caught === 5 && gender1.total === 30 && gender1.state === BOX_METER_STATE.inProgress && iconFor("alt-05") === BOX_ICONS[BOX_METER_STATE.inProgress], "Gender Forms 1 is in progress and uses the Poké Ball lid");
+const hisuianCaught = menuEntries.filter((entry) => entry.boxId === "alt-03" && entry.caught).length;
+const genderCaught = menuEntries.filter((entry) => entry.boxId === "alt-05" && entry.caught).length;
+expect(hisuian.caught === hisuianCaught && hisuian.total === 16 && iconFor("alt-03") === BOX_ICONS[hisuian.state], "Hisuian Forms meter follows the catches file");
+expect(gender1.caught === genderCaught && gender1.total === 30 && iconFor("alt-05") === BOX_ICONS[gender1.state], "Gender Forms 1 meter follows the catches file");
 const fixtureBox = { id: "short", group: "alt", number: 1, title: "Short Box" };
 const emptyBox = { id: "empty", group: "standard", number: 1, title: "Empty", dexStart: 1, dexEnd: 2 };
 const fixtureSpaces = [{
@@ -729,4 +776,4 @@ if (failures.length) {
 }
 
 const fallbacks = dex.entries.filter((entry) => entry.spriteNote).length;
-console.log(`Catalog ok: ${dex.entries.length} Pokémon (${standard.length} standard, ${alt.length} alt), ${boxes.boxes.length} boxes, ${spaces.length} Box Spaces, ${fallbacks} sprite fallbacks, ${collection.caught.length} caught, ${collection.shinyCaught.length} shiny caught, shiny sprites ${shinyKinds.dedicated} dedicated / ${shinyKinds.species} species fallback / ${shinyKinds.normal} normal fallback${live ? ", live box order matches" : ""}.`);
+console.log(`Catalog ok: ${dex.entries.length} Pokémon (${standard.length} standard, ${alt.length} alt), ${boxes.boxes.length} boxes, ${spaces.length} Box Spaces, ${fallbacks} sprite fallbacks, ${catches.caught.length} caught, ${catches.shinyCaught.length} shiny caught, shiny sprites ${shinyKinds.dedicated} dedicated / ${shinyKinds.species} species fallback / ${shinyKinds.normal} normal fallback${live ? ", live box order matches" : ""}.`);
